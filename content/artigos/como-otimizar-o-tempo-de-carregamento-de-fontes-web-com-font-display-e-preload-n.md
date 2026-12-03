@@ -10,7 +10,7 @@ imageAlt: "Como usar font-display e preload para acelerar fontes no Next.js"
 imageAuthor: "Nik"
 ---
 
-# Como otimizar o tempo de carregamento de fontes web com font-display e preload no Next.js
+# Como usar font-display e preload para acelerar fontes no Next.js
 
 ## Por que a velocidade das fontes importa?
 
@@ -116,11 +116,7 @@ Abra o Chrome DevTools (na aba Network → Font) para confirmar que a fonte foi 
 - **Configure o cache de longo prazo**: Defina o cabeçalho HTTP `Cache-Control: public, max-age=31536000, immutable` no servidor para evitar redownloads desnecessários.
 - **Simule conexões lentas**: Utilize a aba Network das ferramentas de desenvolvedor para testar a exibição do fallback em conexões 3G ou 2G.
 
-[IMAGEM]
- tipo: diagrama
- assunto: fluxo de carregamento de fontes com preload e font-display swap
- motivo: visualiza como o preload entrega a fonte antes do fallback e o swap realiza a troca sem bloqueio
-[/IMAGEM]
+
 
 ## Conclusão
 
