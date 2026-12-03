@@ -42,8 +42,3 @@ Para montar um pipeline de RAG, são imprescindíveis os seguintes componentes:
 
 Implementar um pipeline de RAG pode ser desafiador, mas, com os componentes corretos e um passo a passo bem definido, é possível construir um sistema eficaz para buscas internas de documentos corporativos.
 
-[IMAGEM]
-tipo: diagrama
-assunto: Arquitetura de um pipeline de RAG
-motivo: Ilustra a arquitetura básica de um pipeline de RAG
-[/IMAGEM]
