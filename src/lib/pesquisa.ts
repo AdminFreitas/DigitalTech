@@ -1,8 +1,10 @@
+import { createServerFn } from "@tanstack/react-start";
+import { sql } from "@/lib/db";
 import { listarArtigos } from "@/lib/content";
 import { NOTICIAS } from "@/components/noticias/dados";
 import { FERRAMENTAS } from "@/lib/ferramentas-lista";
 
-export type TipoResultado = "Artigo" | "Ferramenta" | "Notícia";
+export type TipoResultado = "Artigo" | "Ferramenta" | "Notícia" | "Radar Tech";
 
 export interface ResultadoBusca {
   tipo: TipoResultado;
@@ -86,3 +88,38 @@ export function pesquisar(texto: string, limite = 8): ResultadoBusca[] {
     .slice(0, limite)
     .map(({ pontos, ...resto }) => resto);
 }
+
+
+/** Pesquisa atualizações públicas do Radar no servidor, respeitando o status editorial. */
+export const pesquisarRadar = createServerFn({ method: "GET" })
+  .validator((query: string) => query.trim().slice(0, 120))
+  .handler(async ({ data: query }) => {
+    if (query.length < 2) return [];
+
+    try {
+      const pattern = "%" + query + "%";
+      const rows = await sql\`
+        SELECT id::text AS id, title, resumo
+        FROM radar_updates
+        WHERE status = 'aprovado'
+          AND (
+            title ILIKE \${pattern}
+            OR resumo ILIKE \${pattern}
+            OR categoria ILIKE \${pattern}
+            OR topic ILIKE \${pattern}
+          )
+        ORDER BY data_atualizacao DESC, id DESC
+        LIMIT 5
+      \`;
+
+      return rows.map((row) => ({
+        tipo: "Radar Tech" as const,
+        titulo: String(row.title ?? ""),
+        resumo: String(row.resumo ?? ""),
+        url: "/radar-tech/" + row.id,
+      }));
+    } catch (error) {
+      console.error("Falha na pesquisa do Radar Tech:", error);
+      return [];
+    }
+  });

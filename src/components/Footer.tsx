@@ -148,6 +148,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link to="/noticias">Notícias</Link>
+                  <Link to="/radar-tech">Radar Tech</Link>
                 </li>
                 <li>
                   <Link to="/contato">Contato</Link>

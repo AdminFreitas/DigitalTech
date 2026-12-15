@@ -22,6 +22,7 @@ export function Header() {
 
   const links = [
     { href: "/noticias", label: "Notícias" },
+    { href: "/radar-tech", label: "Radar Tech" },
     { href: "/artigos", label: "Artigos" },
     { href: "/ferramentas", label: "Ferramentas" },
     { href: "/#categorias", label: "Categorias" },

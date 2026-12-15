@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
-import { pesquisar } from "@/lib/pesquisa";
+import { pesquisar, pesquisarRadar, type ResultadoBusca } from "@/lib/pesquisa";
 import { searchSuggestions } from "@/data/searchSuggestions";
 
 type Props = {
@@ -13,13 +13,42 @@ const CORES_TIPO: Record<string, string> = {
   Artigo: "text-[color:var(--primary-cyan)] bg-[color:var(--primary-cyan)]/10",
   Notícia: "text-[color:var(--secondary-jade)] bg-[color:var(--secondary-jade)]/10",
   Ferramenta: "text-[color:var(--accent-amber)] bg-[color:var(--accent-amber)]/10",
+  "Radar Tech": "text-cyan-300 bg-cyan-400/10",
 };
 
 export function SearchModal({ open, onClose }: Props) {
   const [query, setQuery] = useState("");
+  const [radarResults, setRadarResults] = useState<ResultadoBusca[]>([]);
   const navigate = useNavigate();
 
-  const results = useMemo(() => pesquisar(query), [query]);
+  useEffect(() => {
+    const term = query.trim();
+    if (term.length < 2) {
+      setRadarResults([]);
+      return;
+    }
+
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      pesquisarRadar({ data: term })
+        .then((items) => {
+          if (active) setRadarResults(items);
+        })
+        .catch(() => {
+          if (active) setRadarResults([]);
+        });
+    }, 250);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [query]);
+
+  const results = useMemo(
+    () => [...pesquisar(query), ...radarResults].slice(0, 8),
+    [query, radarResults],
+  );
 
   if (!open) return null;
 

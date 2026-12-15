@@ -6,7 +6,9 @@ import { SpeedInsights } from "@vercel/speed-insights/react";
 import { formatarData } from "@/lib/content";
 import { getArtigos } from "@/lib/artigos";
 import { getNoticias } from "@/lib/noticias";
-import { pesquisar } from "@/lib/pesquisa";
+import { getRadarUpdates } from "@/lib/radar";
+import { pesquisar, pesquisarRadar, type ResultadoBusca } from "@/lib/pesquisa";
+import { RadarHomeSection } from "@/components/radar/RadarHomeSection";
 import type { Noticia } from "@/components/noticias/dados";
 import { NewsCardPequeno } from "@/components/noticias/NewsCard";
 import Shuffle from "@/components/Shuffle";
@@ -90,7 +92,11 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: async () => {
-    const [artigosRows, noticiasRows] = await Promise.all([getArtigos(), getNoticias()]);
+    const [artigosRows, noticiasRows, radar] = await Promise.all([
+      getArtigos(),
+      getNoticias(),
+      getRadarUpdates({ data: { limit: 3, offset: 0 } }),
+    ]);
 
     const artigos = artigosRows.map((a) => {
       const dataISO =
@@ -111,7 +117,7 @@ export const Route = createFileRoute("/")({
 
     const noticias: Noticia[] = noticiasRows.slice(0, 4).map(paraNoticia);
 
-    return { artigos, noticias };
+    return { artigos, noticias, radar };
   },
   component: Home,
 });
@@ -473,12 +479,42 @@ function SafeSearch() {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
-  const results = useMemo(() => pesquisar(q), [q]);
+  const [radarResults, setRadarResults] = useState<ResultadoBusca[]>([]);
+
+  useEffect(() => {
+    const term = q.trim();
+    if (term.length < 2) {
+      setRadarResults([]);
+      return;
+    }
+
+    let active = true;
+    const timeout = window.setTimeout(() => {
+      pesquisarRadar({ data: term })
+        .then((items) => {
+          if (active) setRadarResults(items);
+        })
+        .catch(() => {
+          if (active) setRadarResults([]);
+        });
+    }, 250);
+
+    return () => {
+      active = false;
+      window.clearTimeout(timeout);
+    };
+  }, [q]);
+
+  const results = useMemo(
+    () => [...pesquisar(q), ...radarResults].slice(0, 8),
+    [q, radarResults],
+  );
 
   const CORES_TIPO: Record<string, string> = {
     Artigo: "text-[color:var(--primary-cyan)] bg-[color:var(--primary-cyan)]/10",
     Notícia: "text-[color:var(--secondary-jade)] bg-[color:var(--secondary-jade)]/10",
     Ferramenta: "text-[color:var(--accent-amber)] bg-[color:var(--accent-amber)]/10",
+    "Radar Tech": "text-cyan-300 bg-cyan-400/10",
   };
 
   const irPara = (url: string) => {
@@ -971,7 +1007,7 @@ function Footer() {
 }
 
 function Home() {
-  const { artigos: artigosDB, noticias } = Route.useLoaderData();
+  const { artigos: artigosDB, noticias, radar } = Route.useLoaderData();
   const artigosPublicados: Article[] = artigosDB.map((a, i) => ({
     ...a,
     cover: COVER_GRADIENTS[i % COVER_GRADIENTS.length],
@@ -985,6 +1021,7 @@ function Home() {
         <Hero totalArtigos={artigosPublicados.length} />
         <ArticlesFeatured featured={featured} />
         <LatestNews noticias={noticias} />
+        <RadarHomeSection result={radar} />
         <Tools />
         <ArticlesRecent recent={recent} />
         <Categories />
