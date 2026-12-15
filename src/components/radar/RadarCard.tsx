@@ -1,10 +1,12 @@
+import { Link } from "@tanstack/react-router";
 import type { RadarUpdateSummary } from "@/types/radar";
 import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao } from "@/lib/radar-format";
 
 export function RadarCard({ item }: { item: RadarUpdateSummary }) {
   return (
-    <a
-      href={"/radar-tech/" + item.id}
+    <Link
+      to="/radar-tech/$id"
+      params={{ id: item.id }}
       className="group block rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5 transition hover:-translate-y-0.5 hover:border-[color:var(--primary-cyan)]/50"
     >
       <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
@@ -30,6 +32,6 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
       <span className="mt-4 inline-flex text-sm font-medium text-[color:var(--primary-cyan)]">
         Ver análise →
       </span>
-    </a>
+    </Link>
   );
 }

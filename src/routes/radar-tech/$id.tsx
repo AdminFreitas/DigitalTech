@@ -80,7 +80,7 @@ function RadarTechDetailPage() {
           Não foi possível carregar esta atualização. Tente novamente mais tarde.
         </p>
         <Link
-          to="/radar-tech/"
+          to="/radar-tech"
           className="mt-6 inline-block text-sm text-[color:var(--primary-cyan)] hover:underline"
         >
           ← Voltar ao Radar Tech
@@ -114,7 +114,7 @@ function RadarTechDetailPage() {
     <main className="min-h-screen bg-[var(--bg-primary)]">
       <article className="mx-auto max-w-3xl px-6 pb-24 pt-[var(--header-clearance)]">
         <Link
-          to="/radar-tech/"
+          to="/radar-tech"
           className="text-sm text-[color:var(--primary-cyan)] hover:underline"
         >
           ← Radar Tech
@@ -184,7 +184,7 @@ function RadarTechDetailPage() {
 
         <div className="mt-12 border-t border-[var(--glass-border)] pt-8">
           <Link
-            to="/radar-tech/"
+            to="/radar-tech"
             className="text-sm font-medium text-[color:var(--primary-cyan)] hover:underline"
           >
             ← Ver todas as atualizações

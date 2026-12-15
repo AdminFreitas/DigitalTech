@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router";
 import type { RadarListResult } from "@/types/radar";
 import { RadarCard } from "./RadarCard";
 
@@ -16,12 +17,12 @@ export function RadarHomeSection({ result }: { result: RadarListResult }) {
             Acompanhe assuntos de tecnologia identificados e analisados a partir de fontes públicas.
           </p>
         </div>
-        <a
-          href="/radar-tech"
+        <Link
+          to="/radar-tech"
           className="text-sm font-semibold text-[color:var(--primary-cyan)] hover:underline"
         >
           Acessar Radar Tech →
-        </a>
+        </Link>
       </div>
 
       {!result.ok ? (

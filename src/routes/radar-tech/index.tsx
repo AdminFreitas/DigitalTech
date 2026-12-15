@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRadarUpdates } from "@/lib/radar";
 import { RadarCard } from "@/components/radar/RadarCard";
+import { formatarDataRadar } from "@/lib/radar-format";
 
 const PAGE_SIZE = 12;
 
@@ -71,6 +72,11 @@ function RadarTechPage() {
           As atualizações são exibidas após validação editorial automatizada. Consulte as fontes de
           cada análise.
         </p>
+        {result.ok && result.items[0] && (
+          <p className="mt-2 text-xs text-[var(--text-muted)]">
+            Última atualização: {formatarDataRadar(result.items[0].data_atualizacao)}
+          </p>
+        )}
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
