@@ -20,8 +20,9 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
             SELECT e->>'imagem_url'
             FROM jsonb_array_elements(COALESCE(radar_updates.evidencias, '[]'::jsonb))
               WITH ORDINALITY AS item(e, ordem)
-            WHERE NULLIF(e->>'imagem_url', '') IS NOT NULL
-            ORDER BY CASE WHEN e->>'tipo' = 'imagem_item_visual' THEN 0 ELSE 1 END, ordem
+            WHERE e->>'tipo' = 'imagem_item_visual'
+              AND NULLIF(e->>'imagem_url', '') IS NOT NULL
+            ORDER BY ordem
             LIMIT 1
           ) AS imagem_url
         FROM radar_updates
