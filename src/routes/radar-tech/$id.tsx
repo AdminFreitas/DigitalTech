@@ -36,7 +36,13 @@ export const Route = createFileRoute("/radar-tech/$id")({
         { property: "og:description", content: item.resumo },
         { property: "og:url", content: url },
         { property: "og:site_name", content: "DIGITALTECH" },
-        { name: "twitter:card", content: "summary" },
+        { name: "twitter:card", content: "summary_large_image" },
+        ...(item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)?.imagem_url
+          ? [
+              { property: "og:image", content: item.evidencias.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)!.imagem_url! },
+              { name: "twitter:image", content: item.evidencias.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)!.imagem_url! },
+            ]
+          : []),
         { name: "twitter:title", content: item.title },
         { name: "twitter:description", content: item.resumo },
       ],
@@ -49,6 +55,9 @@ export const Route = createFileRoute("/radar-tech/$id")({
             "@type": "Article",
             headline: item.title,
             description: item.resumo,
+            image: item.evidencias
+              .filter((e) => e.tipo === "imagem_item_visual" && e.imagem_url)
+              .map((e) => e.imagem_url),
             datePublished: published,
             dateModified: published,
             mainEntityOfPage: url,
@@ -93,6 +102,7 @@ function RadarTechDetailPage() {
   if (!item) return null;
 
   const evidencias = Array.isArray(item.evidencias) ? item.evidencias : [];
+  const imagens = evidencias.filter((e) => e.tipo === "imagem_item_visual" && e.imagem_url);
   const fontes = Array.isArray(item.fontes) ? item.fontes : [];
   const sourceMap = new Map(evidencias.map((e) => [e.url, e]));
   const links = [...new Set(fontes)]
@@ -139,6 +149,26 @@ function RadarTechDetailPage() {
             Atualizado em {formatarDataRadar(item.data_atualizacao)}
           </time>
         </header>
+
+        {imagens.length > 0 && (
+          <section aria-label="Imagens dos produtos mencionados" className="mt-8 grid gap-5 sm:grid-cols-2">
+            {imagens.map((imagem, index) => (
+              <figure key={imagem.produto || imagem.imagem_url || index} className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)]">
+                <img
+                  src={imagem.imagem_url!}
+                  alt={imagem.imagem_alt || imagem.produto || item.title}
+                  loading={index < 2 ? "eager" : "lazy"}
+                  decoding="async"
+                  className="aspect-[4/3] w-full object-contain bg-white"
+                />
+                <figcaption className="p-3 text-sm text-[var(--text-secondary)]">
+                  {imagem.produto || imagem.imagem_alt || "Imagem ilustrativa"}
+                  {imagem.imagem_fonte && <span className="block text-xs text-[var(--text-muted)]">Imagem: {imagem.imagem_fonte}</span>}
+                </figcaption>
+              </figure>
+            ))}
+          </section>
+        )}
 
         <section className="mt-9">
           <h2 className="mb-5 font-display text-xl font-semibold text-[var(--text-primary)]">
