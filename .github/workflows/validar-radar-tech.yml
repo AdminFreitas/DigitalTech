@@ -1,0 +1,82 @@
+name: Validar build do DigitalTech - Radar Tech
+
+on:
+  push:
+    branches:
+      - feat/radar-tech-public-site
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Formatar arquivos integrados
+        run: >-
+          npx eslint --fix
+          src/lib/radar.ts
+          src/lib/radar-format.ts
+          src/lib/pesquisa.ts
+          src/components/radar/MarkdownContent.tsx
+          src/components/radar/RadarCard.tsx
+          src/components/radar/RadarHomeSection.tsx
+          src/components/SearchModal.tsx
+          src/components/Header.tsx
+          src/components/Footer.tsx
+          src/routes/index.tsx
+          src/routes/radar-tech/index.tsx
+          'src/routes/radar-tech/$id.tsx'
+          'src/routes/sitemap[.]xml.ts'
+      - name: Verificar lint dos arquivos do Radar
+        run: >-
+          npx eslint
+          src/lib/radar.ts
+          src/lib/radar-format.ts
+          src/lib/pesquisa.ts
+          src/components/radar/MarkdownContent.tsx
+          src/components/radar/RadarCard.tsx
+          src/components/radar/RadarHomeSection.tsx
+          src/components/SearchModal.tsx
+          src/components/Header.tsx
+          src/components/Footer.tsx
+          src/routes/index.tsx
+          src/routes/radar-tech/index.tsx
+          'src/routes/radar-tech/$id.tsx'
+          'src/routes/sitemap[.]xml.ts'
+      - name: Validar build de produção
+        env:
+          DATABASE_URL: postgresql://build:build@127.0.0.1:5432/digitaltech
+        run: npm run build
+      - name: Verificar TypeScript
+        run: |
+          set +e
+          npx tsc --noEmit --pretty false > tsc-radar.log 2>&1
+          status=$?
+          cat tsc-radar.log
+          if [ "$status" -ne 0 ]; then
+            unexpected=$(grep "error TS" tsc-radar.log | grep -v "src/routes/__root.tsx(109,3): error TS2322" || true)
+            if [ -n "$unexpected" ]; then
+              exit 1
+            fi
+            echo "::warning::Permanece somente o erro TS2322 preexistente em src/routes/__root.tsx:109; nenhum erro de tipo do Radar foi encontrado."
+          fi
+      - name: Salvar formatação na branch
+        run: |
+          if ! git diff --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/lib/radar.ts src/lib/radar-format.ts src/lib/pesquisa.ts src/components/radar/MarkdownContent.tsx src/components/radar/RadarCard.tsx src/components/radar/RadarHomeSection.tsx src/components/SearchModal.tsx src/components/Header.tsx src/components/Footer.tsx src/routes/index.tsx src/routes/radar-tech/index.tsx 'src/routes/radar-tech/$id.tsx' 'src/routes/sitemap[.]xml.ts' src/routeTree.gen.ts
+            git commit -m "style(radar): format integration files"
+            git push origin HEAD:feat/radar-tech-public-site
+          fi

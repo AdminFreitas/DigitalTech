@@ -22,6 +22,7 @@ export function Header() {
 
   const links = [
     { href: "/noticias", label: "Notícias" },
+    { href: "/radar-tech", label: "Radar Tech" },
     { href: "/artigos", label: "Artigos" },
     { href: "/ferramentas", label: "Ferramentas" },
     { href: "/#categorias", label: "Categorias" },
@@ -61,15 +62,15 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          aria-label="Pesquisar"
-          title="Pesquisar"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--text-secondary)] transition-all duration-300 hover:border-[color:var(--primary-cyan)] hover:text-[var(--text-primary)]"
-        >
-          <Search className="h-5 w-5" />
-        </button>
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Pesquisar"
+            title="Pesquisar"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--text-secondary)] transition-all duration-300 hover:border-[color:var(--primary-cyan)] hover:text-[var(--text-primary)]"
+          >
+            <Search className="h-5 w-5" />
+          </button>
         </div>
 
         <button
@@ -105,11 +106,7 @@ export function Header() {
           </ul>
         </div>
       )}
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-      />
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }
-

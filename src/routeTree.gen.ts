@@ -53,6 +53,8 @@ import { Route as FerramentasValidadorCpfCnpjRouteImport } from './routes/ferram
 import { Route as NoticiasIndexRouteImport } from './routes/noticias/index'
 import { Route as NoticiasSlugRouteImport } from './routes/noticias/$slug'
 import { Route as ProjetosIndexRouteImport } from './routes/projetos/index'
+import { Route as RadarTechIndexRouteImport } from './routes/radar-tech/index'
+import { Route as RadarTechIdRouteImport } from './routes/radar-tech/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -286,6 +288,16 @@ const ProjetosIndexRoute = ProjetosIndexRouteImport.update({
   path: '/projetos/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RadarTechIndexRoute = RadarTechIndexRouteImport.update({
+  id: '/radar-tech/',
+  path: '/radar-tech/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RadarTechIdRoute = RadarTechIdRouteImport.update({
+  id: '/radar-tech/$id',
+  path: '/radar-tech/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -328,10 +340,12 @@ export interface FileRoutesByFullPath {
   '/ferramentas/uuid': typeof FerramentasUuidRoute
   '/ferramentas/validador-cpf-cnpj': typeof FerramentasValidadorCpfCnpjRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
+  '/radar-tech/$id': typeof RadarTechIdRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
+  '/radar-tech/': typeof RadarTechIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -373,10 +387,12 @@ export interface FileRoutesByTo {
   '/ferramentas/uuid': typeof FerramentasUuidRoute
   '/ferramentas/validador-cpf-cnpj': typeof FerramentasValidadorCpfCnpjRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
+  '/radar-tech/$id': typeof RadarTechIdRoute
   '/artigos': typeof ArtigosIndexRoute
   '/ferramentas': typeof FerramentasIndexRoute
   '/noticias': typeof NoticiasIndexRoute
   '/projetos': typeof ProjetosIndexRoute
+  '/radar-tech': typeof RadarTechIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -420,10 +436,12 @@ export interface FileRoutesById {
   '/ferramentas/uuid': typeof FerramentasUuidRoute
   '/ferramentas/validador-cpf-cnpj': typeof FerramentasValidadorCpfCnpjRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
+  '/radar-tech/$id': typeof RadarTechIdRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
+  '/radar-tech/': typeof RadarTechIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -468,10 +486,12 @@ export interface FileRouteTypes {
     | '/ferramentas/uuid'
     | '/ferramentas/validador-cpf-cnpj'
     | '/noticias/$slug'
+    | '/radar-tech/$id'
     | '/artigos/'
     | '/ferramentas/'
     | '/noticias/'
     | '/projetos/'
+    | '/radar-tech/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -513,10 +533,12 @@ export interface FileRouteTypes {
     | '/ferramentas/uuid'
     | '/ferramentas/validador-cpf-cnpj'
     | '/noticias/$slug'
+    | '/radar-tech/$id'
     | '/artigos'
     | '/ferramentas'
     | '/noticias'
     | '/projetos'
+    | '/radar-tech'
   id:
     | '__root__'
     | '/'
@@ -559,10 +581,12 @@ export interface FileRouteTypes {
     | '/ferramentas/uuid'
     | '/ferramentas/validador-cpf-cnpj'
     | '/noticias/$slug'
+    | '/radar-tech/$id'
     | '/artigos/'
     | '/ferramentas/'
     | '/noticias/'
     | '/projetos/'
+    | '/radar-tech/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -576,9 +600,11 @@ export interface RootRouteChildren {
   ArtigosSlugRoute: typeof ArtigosSlugRoute
   CategoriasCategoriaRoute: typeof CategoriasCategoriaRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
+  RadarTechIdRoute: typeof RadarTechIdRoute
   ArtigosIndexRoute: typeof ArtigosIndexRoute
   NoticiasIndexRoute: typeof NoticiasIndexRoute
   ProjetosIndexRoute: typeof ProjetosIndexRoute
+  RadarTechIndexRoute: typeof RadarTechIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -891,6 +917,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetosIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/radar-tech/': {
+      id: '/radar-tech/'
+      path: '/radar-tech'
+      fullPath: '/radar-tech/'
+      preLoaderRoute: typeof RadarTechIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/radar-tech/$id': {
+      id: '/radar-tech/$id'
+      path: '/radar-tech/$id'
+      fullPath: '/radar-tech/$id'
+      preLoaderRoute: typeof RadarTechIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -977,9 +1017,11 @@ const rootRouteChildren: RootRouteChildren = {
   ArtigosSlugRoute: ArtigosSlugRoute,
   CategoriasCategoriaRoute: CategoriasCategoriaRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,
+  RadarTechIdRoute: RadarTechIdRoute,
   ArtigosIndexRoute: ArtigosIndexRoute,
   NoticiasIndexRoute: NoticiasIndexRoute,
   ProjetosIndexRoute: ProjetosIndexRoute,
+  RadarTechIndexRoute: RadarTechIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
