@@ -15,7 +15,15 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
 
     try {
       const rows = await sql`
-        SELECT id::text AS id, title, resumo, categoria, classificacao, data_atualizacao
+        SELECT id::text AS id, title, resumo, categoria, classificacao, data_atualizacao,
+          (
+            SELECT e->>'imagem_url'
+            FROM jsonb_array_elements(COALESCE(radar_updates.evidencias, '[]'::jsonb))
+              WITH ORDINALITY AS item(e, ordem)
+            WHERE NULLIF(e->>'imagem_url', '') IS NOT NULL
+            ORDER BY CASE WHEN e->>'tipo' = 'imagem_item_visual' THEN 0 ELSE 1 END, ordem
+            LIMIT 1
+          ) AS imagem_url
         FROM radar_updates
         WHERE status = 'aprovado'
         ORDER BY data_atualizacao DESC, id DESC
@@ -57,7 +65,12 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
               'titulo', e->>'titulo',
               'fonte', e->>'fonte',
               'data_fonte', e->>'data_fonte',
-              'imagem_url', e->>'imagem_url'
+              'imagem_url', e->>'imagem_url',
+              'produto', e->>'produto',
+              'imagem_alt', e->>'imagem_alt',
+              'imagem_fonte', e->>'imagem_fonte',
+              'imagem_credito_url', e->>'imagem_credito_url',
+              'tipo', e->>'tipo'
             ))
             FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS e
             WHERE NULLIF(e->>'url', '') IS NOT NULL
