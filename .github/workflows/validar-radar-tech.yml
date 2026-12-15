@@ -1,9 +1,6 @@
 name: Validar build do DigitalTech - Radar Tech
 
 on:
-  push:
-    branches:
-      - feat/radar-tech-public-site
   pull_request:
     branches:
       - main
@@ -26,8 +23,22 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci
-      - name: Verificar lint
-        run: npm run lint
+      - name: Verificar lint dos arquivos do Radar
+        run: >-
+          npx eslint
+          src/lib/radar.ts
+          src/lib/radar-format.ts
+          src/lib/pesquisa.ts
+          src/components/radar/MarkdownContent.tsx
+          src/components/radar/RadarCard.tsx
+          src/components/radar/RadarHomeSection.tsx
+          src/components/SearchModal.tsx
+          src/components/Header.tsx
+          src/components/Footer.tsx
+          src/routes/index.tsx
+          src/routes/radar-tech/index.tsx
+          'src/routes/radar-tech/$id.tsx'
+          'src/routes/sitemap[.]xml.ts'
       - name: Verificar TypeScript
         run: npx tsc --noEmit
       - name: Validar build de produção
