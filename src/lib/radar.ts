@@ -73,7 +73,7 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
               'tipo', e->>'tipo'
             ))
             FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS e
-            WHERE NULLIF(e->>'url', '') IS NOT NULL
+            WHERE NULLIF(e->>'url', '') IS NOT NULL OR NULLIF(e->>'imagem_url', '') IS NOT NULL
           ), '[]'::jsonb) AS evidencias,
           COALESCE(r.fontes, '[]'::jsonb) AS fontes,
           r.data_atualizacao,
