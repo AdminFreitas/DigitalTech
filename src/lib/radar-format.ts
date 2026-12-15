@@ -1,6 +1,6 @@
 export function formatarDataRadar(value: string | Date | null | undefined): string {
   if (!value) return "Data não informada";
-  const date = new Date(value);
+  const date = value instanceof Date ? value : new Date(value);
   if (Number.isNaN(date.getTime())) return "Data não informada";
   return date.toLocaleDateString("pt-BR", {
     day: "2-digit",
@@ -32,4 +32,9 @@ export function urlFonteSegura(value: string | null | undefined): string | null 
   } catch {
     return null;
   }
+}
+
+export function isoDateTimeRadar(value: string | Date): string | undefined {
+  const date = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
 }

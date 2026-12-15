@@ -1,5 +1,5 @@
 import type { RadarUpdateSummary } from "@/types/radar";
-import { formatarDataRadar, rotuloClassificacao } from "@/lib/radar-format";
+import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao } from "@/lib/radar-format";
 
 export function RadarCard({ item }: { item: RadarUpdateSummary }) {
   return (
@@ -19,7 +19,7 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
         {item.title}
       </h3>
       <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">{item.resumo}</p>
-      <time dateTime={new Date(item.data_atualizacao).toISOString()} className="mt-4 block text-xs text-[var(--text-muted)]">
+      <time dateTime={isoDateTimeRadar(item.data_atualizacao)} className="mt-4 block text-xs text-[var(--text-muted)]">
         Atualizado em {formatarDataRadar(item.data_atualizacao)}
       </time>
       <span className="mt-4 inline-flex text-sm font-medium text-[color:var(--primary-cyan)]">

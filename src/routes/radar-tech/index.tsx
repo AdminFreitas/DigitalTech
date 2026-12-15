@@ -10,6 +10,11 @@ export const Route = createFileRoute("/radar-tech/")({
   }),
   loader: async ({ search }) =>
     getRadarUpdates({ data: { limit: PAGE_SIZE, offset: (search.pagina - 1) * PAGE_SIZE } }),
+  pendingComponent: () => (
+    <main className="mx-auto min-h-screen max-w-6xl px-6 pt-[var(--header-clearance)]">
+      <p className="text-sm text-[var(--text-secondary)]">Carregando Radar Tech...</p>
+    </main>
+  ),
   head: () => ({
     meta: [
       { title: "Radar Tech — Tendências de tecnologia | DIGITALTECH" },

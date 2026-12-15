@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getRadarUpdateById } from "@/lib/radar";
-import { formatarDataRadar, rotuloClassificacao, urlFonteSegura } from "@/lib/radar-format";
+import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao, urlFonteSegura } from "@/lib/radar-format";
 import { MarkdownContent } from "@/components/radar/MarkdownContent";
 
 export const Route = createFileRoute("/radar-tech/$id")({
@@ -9,6 +9,11 @@ export const Route = createFileRoute("/radar-tech/$id")({
     if (result.ok && !result.item) throw notFound();
     return result;
   },
+  pendingComponent: () => (
+    <main className="mx-auto min-h-screen max-w-3xl px-6 pt-[var(--header-clearance)]">
+      <p className="text-sm text-[var(--text-secondary)]">Carregando atualização...</p>
+    </main>
+  ),
   head: ({ loaderData, params }) => {
     const item = loaderData?.ok ? loaderData.item : null;
     if (!item) {
@@ -16,7 +21,7 @@ export const Route = createFileRoute("/radar-tech/$id")({
     }
 
     const url = "https://digitaltech.digital/radar-tech/" + params.id;
-    const published = new Date(item.data_atualizacao).toISOString();
+    const published = isoDateTimeRadar(item.data_atualizacao);
     return {
       meta: [
         { title: item.title + " — Radar Tech | DIGITALTECH" },
@@ -104,7 +109,7 @@ function RadarTechDetailPage() {
             {item.title}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">{item.resumo}</p>
-          <time dateTime={new Date(item.data_atualizacao).toISOString()} className="mt-5 block text-sm text-[var(--text-muted)]">
+          <time dateTime={isoDateTimeRadar(item.data_atualizacao)} className="mt-5 block text-sm text-[var(--text-muted)]">
             Atualizado em {formatarDataRadar(item.data_atualizacao)}
           </time>
         </header>
