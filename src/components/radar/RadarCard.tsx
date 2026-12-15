@@ -1,14 +1,25 @@
 import { Link } from "@tanstack/react-router";
 import type { RadarUpdateSummary } from "@/types/radar";
-import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao } from "@/lib/radar-format";
+import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao, urlFonteSegura } from "@/lib/radar-format";
 
 export function RadarCard({ item }: { item: RadarUpdateSummary }) {
+  const imagemUrl = item.imagem_url ? urlFonteSegura(item.imagem_url) : null;
+
   return (
     <Link
       to="/radar-tech/$id"
       params={{ id: item.id }}
       className="group block rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5 transition hover:-translate-y-0.5 hover:border-[color:var(--primary-cyan)]/50"
     >
+      {imagemUrl && (
+        <img
+          src={imagemUrl}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          className="mb-4 aspect-[16/9] w-full rounded-xl object-cover"
+        />
+      )}
       <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
         {item.categoria && (
           <span className="rounded-full bg-[color:var(--primary-cyan)]/10 px-2.5 py-1 text-[color:var(--primary-cyan)]">
