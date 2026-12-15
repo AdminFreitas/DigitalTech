@@ -113,10 +113,7 @@ function RadarTechDetailPage() {
   return (
     <main className="min-h-screen bg-[var(--bg-primary)]">
       <article className="mx-auto max-w-3xl px-6 pb-24 pt-[var(--header-clearance)]">
-        <Link
-          to="/radar-tech"
-          className="text-sm text-[color:var(--primary-cyan)] hover:underline"
-        >
+        <Link to="/radar-tech" className="text-sm text-[color:var(--primary-cyan)] hover:underline">
           ← Radar Tech
         </Link>
 
