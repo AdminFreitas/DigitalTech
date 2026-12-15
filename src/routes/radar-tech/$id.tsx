@@ -102,7 +102,7 @@ function RadarTechDetailPage() {
   if (!item) return null;
 
   const evidencias = Array.isArray(item.evidencias) ? item.evidencias : [];
-  const imagens = evidencias.filter((e) => e.tipo === "imagem_item_visual" && e.imagem_url);
+  const imagens = evidencias.filter((e) => e.tipo === "imagem_item_visual" && urlFonteSegura(e.imagem_url || ""));
   const fontes = Array.isArray(item.fontes) ? item.fontes : [];
   const sourceMap = new Map(evidencias.map((e) => [e.url, e]));
   const links = [...new Set(fontes)]
@@ -155,7 +155,7 @@ function RadarTechDetailPage() {
             {imagens.map((imagem, index) => (
               <figure key={imagem.produto || imagem.imagem_url || index} className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)]">
                 <img
-                  src={imagem.imagem_url!}
+                  src={urlFonteSegura(imagem.imagem_url || "") || undefined}
                   alt={imagem.imagem_alt || imagem.produto || item.title}
                   loading={index < 2 ? "eager" : "lazy"}
                   decoding="async"
