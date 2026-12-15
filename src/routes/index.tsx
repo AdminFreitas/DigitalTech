@@ -549,7 +549,7 @@ function SafeSearch() {
           type="search"
           name="busca"
           maxLength={120}
-          placeholder="Buscar artigos…"
+          placeholder="Buscar conteúdo..."
           value={q}
           onChange={(e) => setQ(e.target.value)}
           onFocus={() => setOpen(true)}
