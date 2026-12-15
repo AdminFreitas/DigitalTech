@@ -1,10 +1,9 @@
 name: Validar build do DigitalTech - Radar Tech
 
 on:
-  pull_request:
+  push:
     branches:
-      - main
-  workflow_dispatch:
+      - feat/radar-tech-public-site
 
 permissions:
   contents: read
