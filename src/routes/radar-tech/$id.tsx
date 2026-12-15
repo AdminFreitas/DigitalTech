@@ -27,6 +27,9 @@ export const Route = createFileRoute("/radar-tech/$id")({
 
     const url = "https://digitaltech.digital/radar-tech/" + params.id;
     const published = isoDateTimeRadar(item.data_atualizacao);
+    const coverImage = urlFonteSegura(
+      item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)?.imagem_url || "",
+    );
     return {
       meta: [
         { title: item.title + " — Radar Tech | DIGITALTECH" },
@@ -37,10 +40,10 @@ export const Route = createFileRoute("/radar-tech/$id")({
         { property: "og:url", content: url },
         { property: "og:site_name", content: "DIGITALTECH" },
         { name: "twitter:card", content: "summary_large_image" },
-        ...(item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)?.imagem_url
+        ...(coverImage
           ? [
-              { property: "og:image", content: item.evidencias.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)!.imagem_url! },
-              { name: "twitter:image", content: item.evidencias.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)!.imagem_url! },
+              { property: "og:image" as const, content: coverImage },
+              { name: "twitter:image" as const, content: coverImage },
             ]
           : []),
         { name: "twitter:title", content: item.title },
@@ -57,7 +60,8 @@ export const Route = createFileRoute("/radar-tech/$id")({
             description: item.resumo,
             image: item.evidencias
               .filter((e) => e.tipo === "imagem_item_visual" && e.imagem_url)
-              .map((e) => e.imagem_url),
+              .map((e) => urlFonteSegura(e.imagem_url || ""))
+              .filter((image): image is string => Boolean(image)),
             datePublished: published,
             dateModified: published,
             mainEntityOfPage: url,
