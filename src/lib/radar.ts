@@ -38,7 +38,10 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
 export const getRadarUpdateById = createServerFn({ method: "GET" })
   .validator((id: string) => id)
   .handler(async ({ data }): Promise<RadarDetailResult> => {
-    if (!/^\d+$/.test(data)) return { ok: true, item: null };
+    const id = Number(data);
+    if (!/^\d+$/.test(data) || !Number.isSafeInteger(id) || id <= 0) {
+      return { ok: true, item: null };
+    }
 
     try {
       const rows = await sql`
@@ -65,7 +68,7 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
           r.data_atualizacao,
           r.created_at
         FROM radar_updates r
-        WHERE r.id = ${Number(data)}
+        WHERE r.id = ${id}
           AND r.status = 'aprovado'
         LIMIT 1
       `;

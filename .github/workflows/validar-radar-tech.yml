@@ -1,9 +1,13 @@
 name: Validar build do DigitalTech - Radar Tech
 
 on:
+  push:
+    branches:
+      - feat/radar-tech-public-site
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,6 +28,8 @@ jobs:
         run: npm ci
       - name: Verificar lint
         run: npm run lint
+      - name: Verificar TypeScript
+        run: npx tsc --noEmit
       - name: Validar build de produção
         env:
           DATABASE_URL: postgresql://build:build@127.0.0.1:5432/digitaltech
