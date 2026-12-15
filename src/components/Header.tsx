@@ -22,6 +22,7 @@ export function Header() {
 
   const links = [
     { href: "/noticias", label: "Notícias" },
+    { href: "/radar-tech", label: "Radar Tech" },
     { href: "/artigos", label: "Artigos" },
     { href: "/ferramentas", label: "Ferramentas" },
     { href: "/#categorias", label: "Categorias" },
@@ -61,26 +62,27 @@ export function Header() {
         </nav>
 
         <div className="hidden md:flex items-center gap-3">
-        <button
-          type="button"
-          onClick={() => setSearchOpen(true)}
-          aria-label="Pesquisar"
-          title="Pesquisar"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--text-secondary)] transition-all duration-300 hover:border-[color:var(--primary-cyan)] hover:text-[var(--text-primary)]"
-        >
-          <Search className="h-5 w-5" />
-        </button>
+          <button
+            type="button"
+            onClick={() => setSearchOpen(true)}
+            aria-label="Pesquisar"
+            title="Pesquisar"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--glass-border)] text-[var(--text-secondary)] transition-all duration-300 hover:border-[color:var(--primary-cyan)] hover:text-[var(--text-primary)]"
+          >
+            <Search className="h-5 w-5" />
+          </button>
         </div>
 
         <button
+          type="button"
           aria-label="Abrir menu"
           aria-expanded={open}
+          aria-controls="mobile-navigation"
           onClick={() => setOpen((v) => !v)}
           className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--glass-border)] text-[var(--text-secondary)]"
         >
           <span className="sr-only">Menu</span>
-
-          <div className="space-y-1">
+          <div className="space-y-1" aria-hidden="true">
             <span className="block h-px w-5 bg-current" />
             <span className="block h-px w-5 bg-current" />
             <span className="block h-px w-5 bg-current" />
@@ -89,7 +91,10 @@ export function Header() {
       </div>
 
       {open && (
-        <div className="md:hidden border-t border-[var(--glass-border)] bg-[rgba(11,16,32,0.95)] backdrop-blur-xl">
+        <div
+          id="mobile-navigation"
+          className="md:hidden border-t border-[var(--glass-border)] bg-[rgba(11,16,32,0.95)] backdrop-blur-xl"
+        >
           <ul className="mx-auto max-w-6xl px-6 py-4 space-y-3 text-[15px]">
             {links.map((l) => (
               <li key={l.label}>
@@ -105,11 +110,7 @@ export function Header() {
           </ul>
         </div>
       )}
-      <SearchModal
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-      />
+      <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
 }
-
