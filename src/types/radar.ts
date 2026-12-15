@@ -5,6 +5,12 @@ export interface RadarUpdateSummary {
   categoria: string;
   classificacao: string;
   data_atualizacao: string | Date;
+  imagem_url?: string | null;
+  produto?: string | null;
+  imagem_alt?: string | null;
+  imagem_fonte?: string | null;
+  imagem_credito_url?: string | null;
+  tipo?: string | null;
 }
 
 export interface RadarEvidence {
