@@ -21,7 +21,6 @@ export interface RadarEvidence {
   imagem_credito_url?: string | null;
   imagem_licenca?: string | null;
   imagem_licenca_url?: string | null;
-  imagem_licenca?: string | null;
   tipo?: string | null;
 }
 
