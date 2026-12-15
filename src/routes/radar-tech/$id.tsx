@@ -163,7 +163,25 @@ function RadarTechDetailPage() {
                 />
                 <figcaption className="p-3 text-sm text-[var(--text-secondary)]">
                   {imagem.produto || imagem.imagem_alt || "Imagem ilustrativa"}
-                  {imagem.imagem_fonte && <span className="block text-xs text-[var(--text-muted)]">Imagem: {imagem.imagem_fonte}</span>}
+                  {imagem.imagem_autor && (
+                    <span className="block text-xs text-[var(--text-muted)]">
+                      Crédito: {urlFonteSegura(imagem.imagem_credito_url || "") ? (
+                        <a href={urlFonteSegura(imagem.imagem_credito_url || "")!} target="_blank" rel="noopener noreferrer" className="underline">
+                          {imagem.imagem_autor}
+                        </a>
+                      ) : imagem.imagem_autor}
+                    </span>
+                  )}
+                  {imagem.imagem_licenca && (
+                    <span className="block text-xs text-[var(--text-muted)]">
+                      Licença: {urlFonteSegura(imagem.imagem_licenca_url || "") ? (
+                        <a href={urlFonteSegura(imagem.imagem_licenca_url || "")!} target="_blank" rel="noopener noreferrer" className="underline">
+                          {imagem.imagem_licenca.toUpperCase()}
+                        </a>
+                      ) : imagem.imagem_licenca.toUpperCase()}
+                    </span>
+                  )}
+                  {imagem.imagem_fonte && <span className="block text-xs text-[var(--text-muted)]">Fonte: {imagem.imagem_fonte}</span>}
                 </figcaption>
               </figure>
             ))}
