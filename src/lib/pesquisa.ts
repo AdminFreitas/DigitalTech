@@ -89,7 +89,6 @@ export function pesquisar(texto: string, limite = 8): ResultadoBusca[] {
     .map(({ pontos, ...resto }) => resto);
 }
 
-
 /** Pesquisa atualizações públicas do Radar no servidor, respeitando o status editorial. */
 export const pesquisarRadar = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 120))

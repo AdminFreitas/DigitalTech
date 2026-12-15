@@ -18,8 +18,13 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
       <h3 className="mt-4 font-display text-lg font-semibold text-[var(--text-primary)] transition group-hover:text-[color:var(--primary-cyan)]">
         {item.title}
       </h3>
-      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">{item.resumo}</p>
-      <time dateTime={isoDateTimeRadar(item.data_atualizacao)} className="mt-4 block text-xs text-[var(--text-muted)]">
+      <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+        {item.resumo}
+      </p>
+      <time
+        dateTime={isoDateTimeRadar(item.data_atualizacao)}
+        className="mt-4 block text-xs text-[var(--text-muted)]"
+      >
         Atualizado em {formatarDataRadar(item.data_atualizacao)}
       </time>
       <span className="mt-4 inline-flex text-sm font-medium text-[color:var(--primary-cyan)]">

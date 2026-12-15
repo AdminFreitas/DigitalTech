@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 
 function renderInline(text: string): ReactNode[] {
-  const pattern = /(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*(.+?)\*\*|\u0060(.+?)\u0060|\*(.+?)\*)/g;
+  const pattern =
+    /(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)|\*\*(.+?)\*\*|\u0060(.+?)\u0060|\*(.+?)\*)/g;
   const nodes: ReactNode[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -14,21 +15,38 @@ function renderInline(text: string): ReactNode[] {
       let safeUrl: string | null = null;
       try {
         const parsed = new URL(match[3]);
-        if (parsed.protocol === "https:" || parsed.protocol === "http:") safeUrl = parsed.toString();
+        if (parsed.protocol === "https:" || parsed.protocol === "http:")
+          safeUrl = parsed.toString();
       } catch {
         safeUrl = null;
       }
       nodes.push(
         safeUrl ? (
-          <a key={key++} href={safeUrl} target="_blank" rel="noopener noreferrer" className="text-[color:var(--primary-cyan)] underline">
+          <a
+            key={key++}
+            href={safeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-[color:var(--primary-cyan)] underline"
+          >
             {match[2]}
           </a>
-        ) : match[2],
+        ) : (
+          match[2]
+        ),
       );
     } else if (match[4]) {
-      nodes.push(<strong key={key++} className="text-[var(--text-primary)]">{match[4]}</strong>);
+      nodes.push(
+        <strong key={key++} className="text-[var(--text-primary)]">
+          {match[4]}
+        </strong>,
+      );
     } else if (match[5]) {
-      nodes.push(<code key={key++} className="rounded bg-[var(--bg-card)] px-1.5 py-0.5 text-[13px]">{match[5]}</code>);
+      nodes.push(
+        <code key={key++} className="rounded bg-[var(--bg-card)] px-1.5 py-0.5 text-[13px]">
+          {match[5]}
+        </code>,
+      );
     } else if (match[6]) {
       nodes.push(<em key={key++}>{match[6]}</em>);
     }
@@ -42,7 +60,9 @@ function renderInline(text: string): ReactNode[] {
 
 /** Renderizador Markdown limitado: cria elementos React e nunca injeta HTML recebido do agente. */
 export function MarkdownContent({ markdown }: { markdown: string }) {
-  const lines = String(markdown ?? "").replace(/\r/g, "").split("\n");
+  const lines = String(markdown ?? "")
+    .replace(/\r/g, "")
+    .split("\n");
   const blocks: ReactNode[] = [];
   let index = 0;
 
@@ -62,7 +82,10 @@ export function MarkdownContent({ markdown }: { markdown: string }) {
       }
       index += 1;
       blocks.push(
-        <pre key={blocks.length} className="overflow-x-auto rounded-xl bg-[var(--bg-card)] p-4 text-sm">
+        <pre
+          key={blocks.length}
+          className="overflow-x-auto rounded-xl bg-[var(--bg-card)] p-4 text-sm"
+        >
           <code>{code.join("\n")}</code>
         </pre>,
       );
@@ -73,7 +96,10 @@ export function MarkdownContent({ markdown }: { markdown: string }) {
     if (heading) {
       const Heading = heading[1].length === 1 ? "h2" : "h3";
       blocks.push(
-        <Heading key={blocks.length} className="font-display text-xl font-semibold text-[var(--text-primary)]">
+        <Heading
+          key={blocks.length}
+          className="font-display text-xl font-semibold text-[var(--text-primary)]"
+        >
           {renderInline(heading[2])}
         </Heading>,
       );
@@ -88,8 +114,13 @@ export function MarkdownContent({ markdown }: { markdown: string }) {
         index += 1;
       }
       blocks.push(
-        <blockquote key={blocks.length} className="border-l-2 border-[var(--primary-cyan)]/50 pl-4 text-[var(--text-secondary)]">
-          {quote.map((part, i) => <p key={i}>{renderInline(part)}</p>)}
+        <blockquote
+          key={blocks.length}
+          className="border-l-2 border-[var(--primary-cyan)]/50 pl-4 text-[var(--text-secondary)]"
+        >
+          {quote.map((part, i) => (
+            <p key={i}>{renderInline(part)}</p>
+          ))}
         </blockquote>,
       );
       continue;
@@ -106,8 +137,13 @@ export function MarkdownContent({ markdown }: { markdown: string }) {
       }
       const List = unordered ? "ul" : "ol";
       blocks.push(
-        <List key={blocks.length} className={unordered ? "list-disc space-y-1 pl-6" : "list-decimal space-y-1 pl-6"}>
-          {items.map((item, i) => <li key={i}>{renderInline(item)}</li>)}
+        <List
+          key={blocks.length}
+          className={unordered ? "list-disc space-y-1 pl-6" : "list-decimal space-y-1 pl-6"}
+        >
+          {items.map((item, i) => (
+            <li key={i}>{renderInline(item)}</li>
+          ))}
         </List>,
       );
       continue;
@@ -130,5 +166,9 @@ export function MarkdownContent({ markdown }: { markdown: string }) {
     blocks.push(<p key={blocks.length}>{renderInline(paragraph.join(" "))}</p>);
   }
 
-  return <div className="space-y-4 text-[15px] leading-relaxed text-[var(--text-secondary)]">{blocks}</div>;
+  return (
+    <div className="space-y-4 text-[15px] leading-relaxed text-[var(--text-secondary)]">
+      {blocks}
+    </div>
+  );
 }

@@ -16,7 +16,10 @@ export function RadarHomeSection({ result }: { result: RadarListResult }) {
             Acompanhe assuntos de tecnologia identificados e analisados a partir de fontes públicas.
           </p>
         </div>
-        <a href="/radar-tech" className="text-sm font-semibold text-[color:var(--primary-cyan)] hover:underline">
+        <a
+          href="/radar-tech"
+          className="text-sm font-semibold text-[color:var(--primary-cyan)] hover:underline"
+        >
           Acessar Radar Tech →
         </a>
       </div>
@@ -31,7 +34,9 @@ export function RadarHomeSection({ result }: { result: RadarListResult }) {
         </p>
       ) : (
         <div className="grid gap-4 md:grid-cols-3">
-          {result.items.map((item) => <RadarCard key={item.id} item={item} />)}
+          {result.items.map((item) => (
+            <RadarCard key={item.id} item={item} />
+          ))}
         </div>
       )}
     </section>

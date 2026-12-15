@@ -21,7 +21,8 @@ export const Route = createFileRoute("/radar-tech/")({
       { title: "Radar Tech — Tendências de tecnologia | DIGITALTECH" },
       {
         name: "description",
-        content: "Tendências e sinais de tecnologia identificados a partir de fontes públicas e analisados pelo Radar Tech.",
+        content:
+          "Tendências e sinais de tecnologia identificados a partir de fontes públicas e analisados pelo Radar Tech.",
       },
       { property: "og:type", content: "website" },
       { property: "og:title", content: "Radar Tech — DIGITALTECH" },
@@ -63,16 +64,21 @@ function RadarTechPage() {
           Radar Tech
         </h1>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
-          Tendências e assuntos relevantes do universo da tecnologia, identificados a partir de fontes públicas e apresentados com contexto, evidências e classificação editorial.
+          Tendências e assuntos relevantes do universo da tecnologia, identificados a partir de
+          fontes públicas e apresentados com contexto, evidências e classificação editorial.
         </p>
         <p className="mt-4 text-xs text-[var(--text-muted)]">
-          As atualizações são exibidas após validação editorial automatizada. Consulte as fontes de cada análise.
+          As atualizações são exibidas após validação editorial automatizada. Consulte as fontes de
+          cada análise.
         </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-6 pb-24">
         {!result.ok ? (
-          <div role="alert" className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-6 text-sm text-[var(--text-secondary)]">
+          <div
+            role="alert"
+            className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-6 text-sm text-[var(--text-secondary)]"
+          >
             O Radar Tech está temporariamente indisponível. Tente novamente mais tarde.
           </div>
         ) : result.items.length === 0 ? (
@@ -87,19 +93,34 @@ function RadarTechPage() {
         ) : (
           <>
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {result.items.map((item) => <RadarCard key={item.id} item={item} />)}
+              {result.items.map((item) => (
+                <RadarCard key={item.id} item={item} />
+              ))}
             </div>
-            <nav aria-label="Paginação do Radar Tech" className="mt-10 flex items-center justify-between">
+            <nav
+              aria-label="Paginação do Radar Tech"
+              className="mt-10 flex items-center justify-between"
+            >
               {pagina > 1 ? (
-                <a href={pagina === 2 ? "/radar-tech" : "/radar-tech?pagina=" + (pagina - 1)} className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-sm text-[var(--text-secondary)] hover:border-[color:var(--primary-cyan)]">
+                <a
+                  href={pagina === 2 ? "/radar-tech" : "/radar-tech?pagina=" + (pagina - 1)}
+                  className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-sm text-[var(--text-secondary)] hover:border-[color:var(--primary-cyan)]"
+                >
                   ← Anterior
                 </a>
-              ) : <span />}
+              ) : (
+                <span />
+              )}
               {result.hasMore ? (
-                <a href={"/radar-tech?pagina=" + (pagina + 1)} className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-sm text-[var(--text-secondary)] hover:border-[color:var(--primary-cyan)]">
+                <a
+                  href={"/radar-tech?pagina=" + (pagina + 1)}
+                  className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-sm text-[var(--text-secondary)] hover:border-[color:var(--primary-cyan)]"
+                >
                   Próxima →
                 </a>
-              ) : <span />}
+              ) : (
+                <span />
+              )}
             </nav>
           </>
         )}

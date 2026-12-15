@@ -1,6 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { getRadarUpdateById } from "@/lib/radar";
-import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao, urlFonteSegura } from "@/lib/radar-format";
+import {
+  formatarDataRadar,
+  isoDateTimeRadar,
+  rotuloClassificacao,
+  urlFonteSegura,
+} from "@/lib/radar-format";
 import { MarkdownContent } from "@/components/radar/MarkdownContent";
 
 export const Route = createFileRoute("/radar-tech/$id")({
@@ -49,7 +54,11 @@ export const Route = createFileRoute("/radar-tech/$id")({
             mainEntityOfPage: url,
             articleSection: item.categoria,
             inLanguage: "pt-BR",
-            publisher: { "@type": "Organization", name: "DIGITALTECH", url: "https://digitaltech.digital" },
+            publisher: {
+              "@type": "Organization",
+              name: "DIGITALTECH",
+              url: "https://digitaltech.digital",
+            },
           }),
         },
       ],
@@ -64,10 +73,16 @@ function RadarTechDetailPage() {
   if (!result.ok) {
     return (
       <main className="mx-auto min-h-screen max-w-3xl px-6 pt-[var(--header-clearance)] pb-20">
-        <p role="alert" className="rounded-xl border border-amber-400/30 p-5 text-sm text-[var(--text-secondary)]">
+        <p
+          role="alert"
+          className="rounded-xl border border-amber-400/30 p-5 text-sm text-[var(--text-secondary)]"
+        >
           Não foi possível carregar esta atualização. Tente novamente mais tarde.
         </p>
-        <Link to="/radar-tech/" className="mt-6 inline-block text-sm text-[color:var(--primary-cyan)] hover:underline">
+        <Link
+          to="/radar-tech/"
+          className="mt-6 inline-block text-sm text-[color:var(--primary-cyan)] hover:underline"
+        >
           ← Voltar ao Radar Tech
         </Link>
       </main>
@@ -91,46 +106,75 @@ function RadarTechDetailPage() {
         date: evidence?.data_fonte || null,
       };
     })
-    .filter((source): source is { url: string; title: string; date: string | null } => Boolean(source));
+    .filter((source): source is { url: string; title: string; date: string | null } =>
+      Boolean(source),
+    );
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)]">
       <article className="mx-auto max-w-3xl px-6 pb-24 pt-[var(--header-clearance)]">
-        <Link to="/radar-tech/" className="text-sm text-[color:var(--primary-cyan)] hover:underline">
+        <Link
+          to="/radar-tech/"
+          className="text-sm text-[color:var(--primary-cyan)] hover:underline"
+        >
           ← Radar Tech
         </Link>
 
         <header className="mt-8 border-b border-[var(--glass-border)] pb-8">
           <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
-            {item.categoria && <span className="rounded-full bg-[color:var(--primary-cyan)]/10 px-2.5 py-1 text-[color:var(--primary-cyan)]">{item.categoria}</span>}
-            <span className="text-[var(--text-muted)]">{rotuloClassificacao(item.classificacao)}</span>
+            {item.categoria && (
+              <span className="rounded-full bg-[color:var(--primary-cyan)]/10 px-2.5 py-1 text-[color:var(--primary-cyan)]">
+                {item.categoria}
+              </span>
+            )}
+            <span className="text-[var(--text-muted)]">
+              {rotuloClassificacao(item.classificacao)}
+            </span>
           </div>
           <h1 className="mt-4 font-display text-3xl font-bold leading-tight text-[var(--text-primary)] md:text-5xl">
             {item.title}
           </h1>
           <p className="mt-4 text-lg leading-relaxed text-[var(--text-secondary)]">{item.resumo}</p>
-          <time dateTime={isoDateTimeRadar(item.data_atualizacao)} className="mt-5 block text-sm text-[var(--text-muted)]">
+          <time
+            dateTime={isoDateTimeRadar(item.data_atualizacao)}
+            className="mt-5 block text-sm text-[var(--text-muted)]"
+          >
             Atualizado em {formatarDataRadar(item.data_atualizacao)}
           </time>
         </header>
 
         <section className="mt-9">
-          <h2 className="mb-5 font-display text-xl font-semibold text-[var(--text-primary)]">Análise</h2>
+          <h2 className="mb-5 font-display text-xl font-semibold text-[var(--text-primary)]">
+            Análise
+          </h2>
           <MarkdownContent markdown={item.descricao || item.resumo} />
         </section>
 
         <section className="mt-12 border-t border-[var(--glass-border)] pt-8">
-          <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">Fontes e evidências</h2>
+          <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
+            Fontes e evidências
+          </h2>
           {links.length === 0 ? (
-            <p className="mt-3 text-sm text-[var(--text-secondary)]">As fontes desta atualização não estão disponíveis.</p>
+            <p className="mt-3 text-sm text-[var(--text-secondary)]">
+              As fontes desta atualização não estão disponíveis.
+            </p>
           ) : (
             <ul className="mt-4 space-y-3">
               {links.map((source) => (
                 <li key={source.url} className="rounded-xl border border-[var(--glass-border)] p-4">
-                  <a href={source.url} target="_blank" rel="noopener noreferrer" className="font-medium text-[color:var(--primary-cyan)] hover:underline">
+                  <a
+                    href={source.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-medium text-[color:var(--primary-cyan)] hover:underline"
+                  >
                     {source.title}
                   </a>
-                  {source.date && <p className="mt-1 text-xs text-[var(--text-muted)]">Data da fonte: {source.date}</p>}
+                  {source.date && (
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      Data da fonte: {source.date}
+                    </p>
+                  )}
                   <p className="mt-1 break-all text-xs text-[var(--text-muted)]">{source.url}</p>
                 </li>
               ))}
@@ -139,7 +183,10 @@ function RadarTechDetailPage() {
         </section>
 
         <div className="mt-12 border-t border-[var(--glass-border)] pt-8">
-          <Link to="/radar-tech/" className="text-sm font-medium text-[color:var(--primary-cyan)] hover:underline">
+          <Link
+            to="/radar-tech/"
+            className="text-sm font-medium text-[color:var(--primary-cyan)] hover:underline"
+          >
             ← Ver todas as atualizações
           </Link>
         </div>

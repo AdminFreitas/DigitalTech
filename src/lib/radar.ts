@@ -10,9 +10,7 @@ import type {
 export const getRadarUpdates = createServerFn({ method: "GET" })
   .validator((input: { limit?: number; offset?: number }) => input)
   .handler(async ({ data }): Promise<RadarListResult> => {
-    const limit = Number.isInteger(data.limit)
-      ? Math.min(Math.max(Number(data.limit), 1), 50)
-      : 12;
+    const limit = Number.isInteger(data.limit) ? Math.min(Math.max(Number(data.limit), 1), 50) : 12;
     const offset = Number.isInteger(data.offset) ? Math.max(Number(data.offset), 0) : 0;
 
     try {
