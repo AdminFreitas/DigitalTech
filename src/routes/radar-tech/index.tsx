@@ -8,8 +8,9 @@ export const Route = createFileRoute("/radar-tech/")({
   validateSearch: (search: Record<string, unknown>) => ({
     pagina: Math.max(1, Math.floor(Number(search.pagina) || 1)),
   }),
-  loader: async ({ search }) =>
-    getRadarUpdates({ data: { limit: PAGE_SIZE, offset: (search.pagina - 1) * PAGE_SIZE } }),
+  loaderDeps: ({ search }) => ({ pagina: search.pagina }),
+  loader: async ({ deps }) =>
+    getRadarUpdates({ data: { limit: PAGE_SIZE, offset: (deps.pagina - 1) * PAGE_SIZE } }),
   pendingComponent: () => (
     <main className="mx-auto min-h-screen max-w-6xl px-6 pt-[var(--header-clearance)]">
       <p className="text-sm text-[var(--text-secondary)]">Carregando Radar Tech...</p>
