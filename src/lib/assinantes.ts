@@ -13,39 +13,37 @@ type CadastroAssinante = {
 export const cadastrarAssinante = createServerFn({ method: "POST" })
   .validator((data: CadastroAssinante) => data)
   .handler(async ({ data }) => {
-    const { nome, email, telefone, receberEmail, receberWhatsapp, origem } = data;
+    const nome = (data.nome || "").trim();
+    const email = data.email?.trim().toLowerCase() || null;
+    const telefone = data.telefone?.replace(/\D/g, "") || null;
+    const receberEmail = Boolean(data.receberEmail);
+    const receberWhatsapp = Boolean(data.receberWhatsapp);
 
-    // Verificar se já existe
-    if (email) {
-      const existe = await sql`
-        SELECT id FROM assinantes WHERE email = ${email} LIMIT 1
-      `;
-      if (existe.length > 0) {
-        return { ok: false, mensagem: "Este e-mail já está cadastrado." };
-      }
+    if (!nome || (!email && !telefone) || (!receberEmail && !receberWhatsapp)) {
+      return { ok: false, mensagem: "Informe nome, um contato e ao menos uma forma de recebimento." };
     }
 
-    if (telefone) {
-      const existe = await sql`
-        SELECT id FROM assinantes WHERE telefone = ${telefone} LIMIT 1
-      `;
-      if (existe.length > 0) {
-        return { ok: false, mensagem: "Este número já está cadastrado." };
-      }
-    }
-
-    await sql`
-      INSERT INTO assinantes (nome, email, telefone, receber_email, receber_whatsapp, origem, confirmado)
+    // A role do site não tem SELECT em assinantes. A unicidade é garantida
+    // pelo PostgreSQL (e-mail e telefone); a resposta não revela dados existentes.
+    const rows = await sql`
+      INSERT INTO assinantes
+        (nome, email, telefone, receber_email, receber_whatsapp, origem, confirmado)
       VALUES (
         ${nome},
-        ${email ?? null},
-        ${telefone ?? null},
+        ${email},
+        ${telefone},
         ${receberEmail},
         ${receberWhatsapp},
-        ${origem ?? "footer"},
+        ${data.origem ?? "footer"},
         true
       )
+      ON CONFLICT DO NOTHING
+      RETURNING id
     `;
+
+    if (rows.length === 0) {
+      return { ok: false, mensagem: "Este contato já está cadastrado." };
+    }
 
     return { ok: true, mensagem: "Inscrição realizada com sucesso!" };
   });
