@@ -17,7 +17,10 @@ export interface RadarEvidence {
   produto?: string | null;
   imagem_alt?: string | null;
   imagem_fonte?: string | null;
+  imagem_autor?: string | null;
   imagem_credito_url?: string | null;
+  imagem_licenca?: string | null;
+  imagem_licenca_url?: string | null;
   imagem_licenca?: string | null;
   tipo?: string | null;
 }
