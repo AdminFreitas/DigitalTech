@@ -98,7 +98,7 @@ export const pesquisarRadar = createServerFn({ method: "GET" })
 
     try {
       const pattern = "%" + query + "%";
-      const rows = await sql\`
+      const rows = await sql`
         SELECT id::text AS id, title, resumo
         FROM radar_updates
         WHERE status = 'aprovado'
@@ -110,7 +110,7 @@ export const pesquisarRadar = createServerFn({ method: "GET" })
           )
         ORDER BY data_atualizacao DESC, id DESC
         LIMIT 5
-      \`;
+      `;
 
       return rows.map((row) => ({
         tipo: "Radar Tech" as const,

@@ -39,9 +39,9 @@ export const Route = createFileRoute("/sitemap.xml")({
 
         try {
           const [artigos, noticias, radar] = await Promise.all([
-            sql\`SELECT slug, data_publicacao FROM artigos WHERE status = 'publicado' AND slug IS NOT NULL\`,
-            sql\`SELECT slug, data_publicacao FROM noticias WHERE status = 'publicado' AND slug IS NOT NULL\`,
-            sql\`SELECT id::text AS id, data_atualizacao FROM radar_updates WHERE status = 'aprovado'\`,
+            sql`SELECT slug, data_publicacao FROM artigos WHERE status = 'publicado' AND slug IS NOT NULL`,
+            sql`SELECT slug, data_publicacao FROM noticias WHERE status = 'publicado' AND slug IS NOT NULL`,
+            sql`SELECT id::text AS id, data_atualizacao FROM radar_updates WHERE status = 'aprovado'`,
           ]);
 
           for (const row of artigos) {
