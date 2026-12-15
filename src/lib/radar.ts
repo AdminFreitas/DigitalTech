@@ -75,8 +75,8 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
               'imagem_licenca', e->>'imagem_licenca',
               'imagem_licenca_url', e->>'imagem_licenca_url',
               'tipo', e->>'tipo'
-            ))
-            FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS e
+            ) ORDER BY ev.ordem)
+            FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) WITH ORDINALITY AS ev(e, ordem)
             WHERE NULLIF(e->>'url', '') IS NOT NULL OR NULLIF(e->>'imagem_url', '') IS NOT NULL
           ), '[]'::jsonb) AS evidencias,
           COALESCE(r.fontes, '[]'::jsonb) AS fontes,
