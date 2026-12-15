@@ -64,12 +64,6 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
   }))
   .handler(async ({ data }) => {
     const offset = (data.page - 1) * PAGE_SIZE;
-    const publicFilter = sql`
-      status = 'aprovado'
-      AND COALESCE(verificacao_factual->>'estado', '') = 'ok'
-      AND COALESCE(verificacao_factual->>'aprovada', 'false') = 'true'
-    `;
-
     try {
       const [rows, totals] = await Promise.all([
         sql`
@@ -77,7 +71,9 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
                  justificativa_editorial, evidencias, fontes, data_atualizacao,
                  periodo_analisado, indicadores, limitacoes, created_at
           FROM radar_updates
-          WHERE ${publicFilter}
+          WHERE status = 'aprovado'
+            AND COALESCE(verificacao_factual->>'estado', '') = 'ok'
+            AND COALESCE(verificacao_factual->>'aprovada', 'false') = 'true'
           ORDER BY data_atualizacao DESC, id DESC
           LIMIT ${PAGE_SIZE} OFFSET ${offset}
         `,
