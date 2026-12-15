@@ -6,10 +6,11 @@ import { formatarDataRadar } from "@/lib/radar-format";
 const PAGE_SIZE = 12;
 
 export const Route = createFileRoute("/radar-tech/")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    pagina: Math.max(1, Math.floor(Number(search.pagina) || 1)),
-  }),
-  loaderDeps: ({ search }) => ({ pagina: search.pagina }),
+  validateSearch: (search: Record<string, unknown>) => {
+    const pagina = Math.max(1, Math.floor(Number(search.pagina) || 1));
+    return pagina > 1 ? { pagina } : {};
+  },
+  loaderDeps: ({ search }) => ({ pagina: search.pagina ?? 1 }),
   loader: async ({ deps }) =>
     getRadarUpdates({ data: { limit: PAGE_SIZE, offset: (deps.pagina - 1) * PAGE_SIZE } }),
   pendingComponent: () => (
@@ -53,7 +54,7 @@ export const Route = createFileRoute("/radar-tech/")({
 
 function RadarTechPage() {
   const result = Route.useLoaderData();
-  const { pagina } = Route.useSearch();
+  const { pagina = 1 } = Route.useSearch();
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)]">
