@@ -9,6 +9,15 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
       params={{ id: item.id }}
       className="group block rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5 transition hover:-translate-y-0.5 hover:border-[color:var(--primary-cyan)]/50"
     >
+      {item.imagem_url && (
+        <img
+          src={item.imagem_url}
+          alt={item.title}
+          loading="lazy"
+          decoding="async"
+          className="mb-4 aspect-[16/9] w-full rounded-xl object-cover"
+        />
+      )}
       <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
         {item.categoria && (
           <span className="rounded-full bg-[color:var(--primary-cyan)]/10 px-2.5 py-1 text-[color:var(--primary-cyan)]">
