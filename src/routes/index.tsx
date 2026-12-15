@@ -506,7 +506,7 @@ function SafeSearch() {
   }, [q]);
 
   const results = useMemo(
-    () => [...pesquisar(q), ...radarResults].slice(0, 8),
+    () => [...pesquisar(q).slice(0, 6), ...radarResults].slice(0, 8),
     [q, radarResults],
   );
 

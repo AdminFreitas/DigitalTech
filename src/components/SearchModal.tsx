@@ -46,7 +46,7 @@ export function SearchModal({ open, onClose }: Props) {
   }, [query]);
 
   const results = useMemo(
-    () => [...pesquisar(query), ...radarResults].slice(0, 8),
+    () => [...pesquisar(query).slice(0, 6), ...radarResults].slice(0, 8),
     [query, radarResults],
   );
 

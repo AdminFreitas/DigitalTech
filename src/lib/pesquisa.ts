@@ -103,10 +103,10 @@ export const pesquisarRadar = createServerFn({ method: "GET" })
         FROM radar_updates
         WHERE status = 'aprovado'
           AND (
-            title ILIKE \${pattern}
-            OR resumo ILIKE \${pattern}
-            OR categoria ILIKE \${pattern}
-            OR topic ILIKE \${pattern}
+            title ILIKE ${pattern}
+            OR resumo ILIKE ${pattern}
+            OR categoria ILIKE ${pattern}
+            OR topic ILIKE ${pattern}
           )
         ORDER BY data_atualizacao DESC, id DESC
         LIMIT 5
