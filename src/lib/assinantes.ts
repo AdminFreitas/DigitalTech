@@ -23,26 +23,21 @@ export const cadastrarAssinante = createServerFn({ method: "POST" })
       return { ok: false, mensagem: "Informe nome, um contato e ao menos uma forma de recebimento." };
     }
 
-    // A role do site não tem SELECT em assinantes. A unicidade é garantida
-    // pelo PostgreSQL (e-mail e telefone); a resposta não revela dados existentes.
+    // A role do site não consulta nem grava diretamente a tabela de assinantes.
+    // A função SQL SECURITY DEFINER valida os dados e executa INSERT controlado.
     const rows = await sql`
-      INSERT INTO assinantes
-        (nome, email, telefone, receber_email, receber_whatsapp, origem, confirmado)
-      VALUES (
+      SELECT public.dt_register_subscriber(
         ${nome},
         ${email},
         ${telefone},
         ${receberEmail},
         ${receberWhatsapp},
-        ${data.origem ?? "footer"},
-        true
-      )
-      ON CONFLICT DO NOTHING
-      RETURNING id
+        ${data.origem ?? "footer"}
+      ) AS inserted
     `;
 
-    if (rows.length === 0) {
-      return { ok: false, mensagem: "Este contato já está cadastrado." };
+    if (!rows[0]?.inserted) {
+      return { ok: false, mensagem: "Este contato já está cadastrado ou os dados são inválidos." };
     }
 
     return { ok: true, mensagem: "Inscrição realizada com sucesso!" };
