@@ -80,7 +80,9 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
         sql`
           SELECT COUNT(*)::int AS total
           FROM radar_updates
-          WHERE ${publicFilter}
+          WHERE status = 'aprovado'
+            AND COALESCE(verificacao_factual->>'estado', '') = 'ok'
+            AND COALESCE(verificacao_factual->>'aprovada', 'false') = 'true'
         `,
       ]);
 
