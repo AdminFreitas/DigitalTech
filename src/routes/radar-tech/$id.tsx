@@ -5,6 +5,7 @@ import {
   isoDateTimeRadar,
   rotuloClassificacao,
   urlFonteSegura,
+  urlImagemSegura,
 } from "@/lib/radar-format";
 import { MarkdownContent } from "@/components/radar/MarkdownContent";
 
@@ -27,6 +28,9 @@ export const Route = createFileRoute("/radar-tech/$id")({
 
     const url = "https://digitaltech.digital/radar-tech/" + params.id;
     const published = isoDateTimeRadar(item.data_atualizacao);
+    const imagemCapa = urlImagemSegura(
+      item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)?.imagem_url,
+    );
     return {
       meta: [
         { title: item.title + " — Radar Tech | DIGITALTECH" },
@@ -36,7 +40,19 @@ export const Route = createFileRoute("/radar-tech/$id")({
         { property: "og:description", content: item.resumo },
         { property: "og:url", content: url },
         { property: "og:site_name", content: "DIGITALTECH" },
-        { name: "twitter:card", content: "summary" },
+        ...(imagemCapa
+          ? [
+              { property: "og:image", content: imagemCapa },
+              {
+                property: "og:image:alt",
+                content:
+                  item.evidencias?.find((e) => e.tipo === "imagem_item_visual")?.imagem_alt ||
+                  item.title,
+              },
+              { name: "twitter:image", content: imagemCapa },
+            ]
+          : []),
+        { name: "twitter:card", content: imagemCapa ? "summary_large_image" : "summary" },
         { name: "twitter:title", content: item.title },
         { name: "twitter:description", content: item.resumo },
       ],
@@ -93,6 +109,10 @@ function RadarTechDetailPage() {
   if (!item) return null;
 
   const evidencias = Array.isArray(item.evidencias) ? item.evidencias : [];
+  const imagens = evidencias
+    .filter((e) => e.tipo === "imagem_item_visual")
+    .map((e) => ({ ...e, imagemSegura: urlImagemSegura(e.imagem_url) }))
+    .filter((e) => Boolean(e.imagemSegura));
   const fontes = Array.isArray(item.fontes) ? item.fontes : [];
   const sourceMap = new Map(evidencias.map((e) => [e.url, e]));
   const links = [...new Set(fontes)]
@@ -139,6 +159,68 @@ function RadarTechDetailPage() {
             Atualizado em {formatarDataRadar(item.data_atualizacao)}
           </time>
         </header>
+
+        {imagens.length > 0 && (
+          <section className="mt-9" aria-label="Imagens dos produtos e assuntos citados">
+            <h2 className="mb-5 font-display text-xl font-semibold text-[var(--text-primary)]">
+              Imagens relacionadas
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {imagens.map((imagem, index) => {
+                const creditoUrl = urlImagemSegura(imagem.imagem_credito_url);
+                const licencaUrl = urlImagemSegura(imagem.imagem_licenca_url);
+                return (
+                  <figure
+                    key={imagem.produto || imagem.imagemSegura || index}
+                    className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)]"
+                  >
+                    <img
+                      src={imagem.imagemSegura || ""}
+                      alt={imagem.imagem_alt || imagem.produto || item.title}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="aspect-video w-full object-cover"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                    <figcaption className="space-y-1 p-3 text-xs text-[var(--text-muted)]">
+                      <span className="block font-medium text-[var(--text-secondary)]">
+                        {imagem.produto || imagem.titulo || "Imagem relacionada"}
+                      </span>
+                      <span className="block">
+                        {imagem.imagem_autor || "Autor não informado"}
+                        {imagem.imagem_fonte ? " · " + imagem.imagem_fonte : ""}
+                      </span>
+                      <span className="flex flex-wrap gap-x-3 gap-y-1">
+                        {creditoUrl && (
+                          <a
+                            href={creditoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-[color:var(--primary-cyan)]"
+                          >
+                            Ver origem
+                          </a>
+                        )}
+                        {licencaUrl && (
+                          <a
+                            href={licencaUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-[color:var(--primary-cyan)]"
+                          >
+                            Licença {imagem.imagem_licenca || ""}
+                          </a>
+                        )}
+                      </span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         <section className="mt-9">
           <h2 className="mb-5 font-display text-xl font-semibold text-[var(--text-primary)]">

@@ -15,10 +15,44 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
 
     try {
       const rows = await sql`
-        SELECT id::text AS id, title, resumo, categoria, classificacao, data_atualizacao
-        FROM radar_updates
-        WHERE status = 'aprovado'
-        ORDER BY data_atualizacao DESC, id DESC
+        SELECT
+          r.id::text AS id,
+          r.title,
+          r.resumo,
+          r.categoria,
+          r.classificacao,
+          r.data_atualizacao,
+          COALESCE((
+            SELECT e->>'imagem_url'
+            FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS visual(e)
+            WHERE e->>'tipo' = 'imagem_item_visual'
+              AND NULLIF(e->>'imagem_url', '') IS NOT NULL
+            ORDER BY e->>'produto'
+            LIMIT 1
+          ), '') AS imagem_url,
+          COALESCE((
+            SELECT e->>'imagem_alt'
+            FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS visual(e)
+            WHERE e->>'tipo' = 'imagem_item_visual'
+              AND NULLIF(e->>'imagem_url', '') IS NOT NULL
+            ORDER BY e->>'produto'
+            LIMIT 1
+          ), r.title) AS imagem_alt
+        FROM radar_updates r
+        WHERE r.status = 'aprovado'
+          AND (
+            r.verificacao_factual->>'estado_visual' = 'pronto'
+            OR (
+              r.verificacao_factual->>'estado_visual' IS NULL
+              AND EXISTS (
+                SELECT 1
+                FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS visual(e)
+                WHERE e->>'tipo' = 'imagem_item_visual'
+                  AND NULLIF(e->>'imagem_url', '') IS NOT NULL
+              )
+            )
+          )
+        ORDER BY r.data_atualizacao DESC, r.id DESC
         LIMIT ${limit + 1} OFFSET ${offset}
       `;
 
@@ -57,10 +91,22 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
               'titulo', e->>'titulo',
               'fonte', e->>'fonte',
               'data_fonte', e->>'data_fonte',
-              'imagem_url', e->>'imagem_url'
+              'tipo', e->>'tipo',
+              'produto', e->>'produto',
+              'imagem_url', e->>'imagem_url',
+              'imagem_alt', e->>'imagem_alt',
+              'imagem_fonte', e->>'imagem_fonte',
+              'imagem_autor', e->>'imagem_autor',
+              'imagem_credito_url', e->>'imagem_credito_url',
+              'imagem_licenca', e->>'imagem_licenca',
+              'imagem_licenca_url', e->>'imagem_licenca_url'
             ))
             FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS e
             WHERE NULLIF(e->>'url', '') IS NOT NULL
+               OR (
+                 e->>'tipo' = 'imagem_item_visual'
+                 AND NULLIF(e->>'imagem_url', '') IS NOT NULL
+               )
           ), '[]'::jsonb) AS evidencias,
           COALESCE(r.fontes, '[]'::jsonb) AS fontes,
           r.data_atualizacao,
@@ -68,6 +114,18 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
         FROM radar_updates r
         WHERE r.id = ${id}
           AND r.status = 'aprovado'
+          AND (
+            r.verificacao_factual->>'estado_visual' = 'pronto'
+            OR (
+              r.verificacao_factual->>'estado_visual' IS NULL
+              AND EXISTS (
+                SELECT 1
+                FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS visual(e)
+                WHERE e->>'tipo' = 'imagem_item_visual'
+                  AND NULLIF(e->>'imagem_url', '') IS NOT NULL
+              )
+            )
+          )
         LIMIT 1
       `;
 
