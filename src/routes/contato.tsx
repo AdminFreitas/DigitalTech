@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import logo from "@/assets/logo-robot.webp";
+import { useState, type FormEvent } from "react";
+import { enviarContato } from "@/lib/leads";
 
 export const Route = createFileRoute("/contato")({
   head: () => ({
@@ -20,12 +20,37 @@ export const Route = createFileRoute("/contato")({
 });
 
 function ContatoPage() {
-  const [sent, setSent] = useState(false);
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const p = new URLSearchParams(window.location.search);
-    if (p.get("enviado") === "1") setSent(true);
-  }, []);
+  const [enviando, setEnviando] = useState(false);
+  const [enviado, setEnviado] = useState(false);
+  const [erro, setErro] = useState("");
+
+  async function enviarFormulario(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const dados = new FormData(form);
+    setEnviando(true);
+    setErro("");
+    setEnviado(false);
+
+    try {
+      await enviarContato({
+        data: {
+          nome: String(dados.get("nome") ?? ""),
+          email: String(dados.get("email") ?? ""),
+          assunto: String(dados.get("assunto") ?? ""),
+          mensagem: String(dados.get("mensagem") ?? ""),
+          consentimentoContato: dados.get("consentimento_contato") === "on",
+          honeypot: String(dados.get("_gotcha") ?? ""),
+        },
+      });
+      form.reset();
+      setEnviado(true);
+    } catch (error) {
+      setErro(error instanceof Error ? error.message : "Não foi possível enviar sua mensagem.");
+    } finally {
+      setEnviando(false);
+    }
+  }
 
   return (
     <div className="min-h-screen">
@@ -39,21 +64,25 @@ function ContatoPage() {
           até 3 dias úteis.
         </p>
 
-        {sent && (
-          <div className="mt-8 rounded-xl border border-[color:var(--secondary-jade)]/40 bg-[color:var(--secondary-jade)]/10 p-4 text-[14px] text-[var(--text-primary)]">
+        {enviado && (
+          <div role="status" className="mt-8 rounded-xl border border-[color:var(--secondary-jade)]/40 bg-[color:var(--secondary-jade)]/10 p-4 text-[14px] text-[var(--text-primary)]">
             Mensagem enviada. Obrigado pelo contato — vamos responder em breve.
           </div>
         )}
+        {erro && (
+          <div role="alert" className="mt-8 rounded-xl border border-red-500/40 bg-red-500/10 p-4 text-[14px] text-[var(--text-primary)]">
+            {erro}
+          </div>
+        )}
 
-        <form action="https://formspree.io/f/SEU_ID_AQUI" method="POST" className="mt-10 space-y-5">
-          {/* honeypot anti-spam */}
+        <form onSubmit={enviarFormulario} className="mt-10 space-y-5">
           <input
             type="text"
             name="_gotcha"
             tabIndex={-1}
             autoComplete="off"
-            style={{ position: "absolute", left: "-9999px", width: 1, height: 1, opacity: 0 }}
             aria-hidden="true"
+            className="absolute -left-[9999px] h-px w-px opacity-0"
           />
 
           <Field label="Nome" name="nome" maxLength={80} required />
@@ -70,27 +99,29 @@ function ContatoPage() {
               id="mensagem"
               name="mensagem"
               maxLength={2000}
+              minLength={5}
               required
               rows={6}
               className="w-full rounded-xl border border-[var(--glass-border)] bg-[rgba(22,31,48,0.55)] px-4 py-3 text-[14px] text-[var(--text-primary)] outline-none transition-colors focus:border-[color:var(--primary-cyan)]"
             />
           </div>
 
-          <input
-            type="hidden"
-            name="_next"
-            value={
-              typeof window !== "undefined"
-                ? `${window.location.origin}/contato?enviado=1`
-                : "/contato?enviado=1"
-            }
-          />
+          <label className="flex items-start gap-3 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+            <input
+              type="checkbox"
+              name="consentimento_contato"
+              required
+              className="mt-1"
+            />
+            <span>Autorizo o DigitalTech a utilizar meus dados para responder a esta mensagem.</span>
+          </label>
 
           <button
             type="submit"
-            className="inline-flex items-center justify-center rounded-full bg-[color:var(--primary-cyan)] px-6 py-2.5 text-[14px] font-semibold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5"
+            disabled={enviando}
+            className="inline-flex items-center justify-center rounded-full bg-[color:var(--primary-cyan)] px-6 py-2.5 text-[14px] font-semibold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            Enviar mensagem
+            {enviando ? "Enviando..." : "Enviar mensagem"}
           </button>
         </form>
       </main>
