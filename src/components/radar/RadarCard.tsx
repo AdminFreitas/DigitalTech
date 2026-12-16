@@ -1,6 +1,11 @@
 import { Link } from "@tanstack/react-router";
 import type { RadarUpdateSummary } from "@/types/radar";
-import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao, urlImagemSegura } from "@/lib/radar-format";
+import {
+  formatarDataRadar,
+  isoDateTimeRadar,
+  rotuloClassificacao,
+  urlImagemSegura,
+} from "@/lib/radar-format";
 
 export function RadarCard({ item }: { item: RadarUpdateSummary }) {
   const imagem = urlImagemSegura(item.imagem_url);
@@ -32,7 +37,9 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
               {item.categoria}
             </span>
           )}
-          <span className="text-[var(--text-muted)]">{rotuloClassificacao(item.classificacao)}</span>
+          <span className="text-[var(--text-muted)]">
+            {rotuloClassificacao(item.classificacao)}
+          </span>
         </div>
         <h3 className="mt-4 font-display text-lg font-semibold text-[var(--text-primary)] transition group-hover:text-[color:var(--primary-cyan)]">
           {item.title}
