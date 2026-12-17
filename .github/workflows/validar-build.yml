@@ -1,0 +1,31 @@
+name: Validar build do DigitalTech
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Instalar dependências
+        run: npm ci
+
+      - name: Validar build de produção
+        env:
+          DATABASE_URL: postgresql://build:build@127.0.0.1:5432/digitaltech
+        run: npm run build
