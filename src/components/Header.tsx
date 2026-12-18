@@ -1,9 +1,34 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu as MenuIcon, Search } from "lucide-react";
 import { GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger } from "@/components/liquid-glass/glass-menu";
 import { SearchModal } from "@/components/SearchModal";
 import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
+
+const SWEEP_COLORS = ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"];
+
+function navigateWithSweep(href: string, source: Element) {
+  const destination = new URL(href, window.location.href);
+
+  // External links, same-page anchors and the current URL keep their native behavior.
+  if (
+    destination.origin !== window.location.origin ||
+    (destination.pathname === window.location.pathname &&
+      destination.search === window.location.search)
+  ) {
+    if (destination.href !== window.location.href) window.location.assign(destination.href);
+    return;
+  }
+
+  const played = sweepPage({
+    ...sweepFrom(source, "top"),
+    colors: SWEEP_COLORS,
+    work: new Promise((resolve) => window.setTimeout(resolve, 300)),
+    change: () => window.location.assign(destination.href),
+  });
+
+  if (!played) window.location.assign(destination.href);
+}
 
 export function Header() {
   const ref = useRef<HTMLElement>(null);
@@ -21,17 +46,49 @@ export function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const navigateWithSweep = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    event.preventDefault();
-    const played = sweepPage({
-      ...sweepFrom(event.currentTarget, "top"),
-      colors: ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"],
-      work: new Promise((resolve) => window.setTimeout(resolve, 300)),
-      change: () => window.location.assign(href),
-    });
-    if (!played) window.location.assign(href);
-  };
+  // One delegated handler gives the same transition to internal links throughout the site:
+  // cards, article links, category links, header navigation and footer navigation.
+  useEffect(() => {
+    const onDocumentClick = (event: MouseEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+
+      const anchor = target.closest<HTMLAnchorElement>("a[href]");
+      if (
+        !anchor ||
+        anchor.hasAttribute("download") ||
+        (anchor.target && anchor.target !== "_self")
+      ) {
+        return;
+      }
+
+      const destination = new URL(anchor.href, window.location.href);
+      if (
+        destination.origin !== window.location.origin ||
+        (destination.pathname === window.location.pathname &&
+          destination.search === window.location.search)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      navigateWithSweep(destination.href, anchor);
+    };
+
+    document.addEventListener("click", onDocumentClick, true);
+    return () => document.removeEventListener("click", onDocumentClick, true);
+  }, []);
 
   const links = [
     { href: "/noticias", label: "Notícias" },
@@ -66,7 +123,6 @@ export function Header() {
               <li key={l.label}>
                 <a
                   href={l.href}
-                  onClick={(event) => navigateWithSweep(event, l.href)}
                   className="transition-colors duration-300 hover:text-[var(--text-primary)]"
                 >
                   {l.label}
@@ -100,7 +156,10 @@ export function Header() {
               </GlassMenuItem>
               <GlassMenuSeparator />
               {links.map((link) => (
-                <GlassMenuItem key={link.label} onSelect={() => window.location.assign(link.href)}>
+                <GlassMenuItem
+                  key={link.label}
+                  onSelect={() => navigateWithSweep(link.href, ref.current ?? document.body)}
+                >
                   {link.label}
                 </GlassMenuItem>
               ))}
