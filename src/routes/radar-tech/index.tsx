@@ -34,7 +34,7 @@ export const Route = createFileRoute("/radar-tech/")({
       },
       { name: "robots", content: "index,follow" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/radar-tech" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/radar-tech" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -43,7 +43,7 @@ export const Route = createFileRoute("/radar-tech/")({
           "@type": "CollectionPage",
           name: "Radar Tech",
           description: "Tendências e sinais de tecnologia analisados a partir de fontes públicas.",
-          url: "https://digitaltech.digital/radar-tech",
+          url: "https://www.digitaltech.digital/radar-tech",
           inLanguage: "pt-BR",
         }),
       },

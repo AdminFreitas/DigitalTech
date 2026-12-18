@@ -15,9 +15,9 @@ export const Route = createFileRoute("/sobre")({
         property: "og:description",
         content: "Quem escreve o DIGITALTECH e como o conteúdo é apurado.",
       },
-      { property: "og:url", content: "/sobre" },
+      { property: "og:url", content: "https://www.digitaltech.digital/sobre" },
     ],
-    links: [{ rel: "canonical", href: "/sobre" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/sobre" }],
   }),
   component: SobrePage,
 });
@@ -55,11 +55,12 @@ function SobrePage() {
           temas.
         </Section>
 
-        <Section title="O que publicamos">
-          Artigos técnicos e explicativos sobre programação, engenharia de software, IA e
-          segurança, além de notícias curtas sobre tecnologia com indicação clara da fonte
-          original. Não somos um veículo de imprensa credenciado — somos um portal independente de
-          conteúdo técnico e opinião.
+        <Section title="Propósito e proposta editorial">
+          O propósito do DigitalTech é explicar tecnologia de forma acessível e objetiva,
+          aproximando leitores de conceitos, ferramentas e acontecimentos relevantes. Publicamos
+          artigos técnicos e explicativos sobre programação, engenharia de software, IA e segurança,
+          além de notícias curtas com indicação clara da fonte original. Somos um portal
+          independente de conteúdo técnico e opinião.
         </Section>
 
         <Section title="Como apuramos">

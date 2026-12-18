@@ -2,11 +2,61 @@ export const GTM_ID = "GTM-PZC3627S";
 export const CONSENT_STORAGE_KEY = "dt-consent";
 export const CONSENT_OPEN_EVENT = "dt:open-consent";
 
+export type ConsentPreferences = {
+  version: 1;
+  analytics: boolean;
+  advertising: boolean;
+  updatedAt: string;
+  expiresAt: number;
+};
+
+export const consentSettings = (
+  preferences: Pick<ConsentPreferences, "analytics" | "advertising">,
+) => ({
+  functionality_storage: "granted",
+  security_storage: "granted",
+  analytics_storage: preferences.analytics ? "granted" : "denied",
+  ad_storage: preferences.advertising ? "granted" : "denied",
+  ad_user_data: preferences.advertising ? "granted" : "denied",
+  ad_personalization: preferences.advertising ? "granted" : "denied",
+});
+
 export const consentDefaultScript = `
 window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',wait_for_update:500});
-try{if(localStorage.getItem('${CONSENT_STORAGE_KEY}')==='granted'){gtag('consent','update',{ad_storage:'granted',ad_user_data:'granted',ad_personalization:'granted',analytics_storage:'granted'});}}catch(e){}
+function gtag(){window.dataLayer.push(arguments);}
+gtag('consent','default',{
+  functionality_storage:'granted',
+  security_storage:'granted',
+  ad_storage:'denied',
+  ad_user_data:'denied',
+  ad_personalization:'denied',
+  analytics_storage:'denied',
+  wait_for_update:500
+});
+try {
+  var raw = localStorage.getItem('${CONSENT_STORAGE_KEY}');
+  if (raw === 'granted' || raw === 'denied') {
+    var legacyAllowed = raw === 'granted';
+    gtag('consent','update',{
+      analytics_storage:legacyAllowed ? 'granted' : 'denied',
+      ad_storage:legacyAllowed ? 'granted' : 'denied',
+      ad_user_data:legacyAllowed ? 'granted' : 'denied',
+      ad_personalization:legacyAllowed ? 'granted' : 'denied'
+    });
+  } else {
+    var saved = JSON.parse(raw || 'null');
+    if (saved && saved.version === 1 && saved.expiresAt > Date.now()) {
+      gtag('consent','update',{
+        functionality_storage:'granted',
+        security_storage:'granted',
+        analytics_storage:saved.analytics ? 'granted' : 'denied',
+        ad_storage:saved.advertising ? 'granted' : 'denied',
+        ad_user_data:saved.advertising ? 'granted' : 'denied',
+        ad_personalization:saved.advertising ? 'granted' : 'denied'
+      });
+    }
+  }
+} catch(e) {}
 `;
 
 export const gtmScript = `

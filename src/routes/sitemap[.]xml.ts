@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { sql } from "@/lib/db";
 
-const BASE_URL = "https://digitaltech.digital";
+const BASE_URL = "https://www.digitaltech.digital";
 
 interface SitemapEntry {
   path: string;
@@ -32,6 +32,9 @@ export const Route = createFileRoute("/sitemap.xml")({
       GET: async () => {
         const entries: SitemapEntry[] = [
           { path: "/", changefreq: "weekly", priority: "1.0" },
+          { path: "/artigos", changefreq: "daily", priority: "0.8" },
+          { path: "/noticias", changefreq: "daily", priority: "0.8" },
+          { path: "/ferramentas", changefreq: "monthly", priority: "0.7" },
           { path: "/contato", changefreq: "yearly", priority: "0.5" },
           { path: "/servicos", changefreq: "monthly", priority: "0.8" },
           { path: "/sobre", changefreq: "yearly", priority: "0.5" },

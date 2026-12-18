@@ -45,7 +45,7 @@ export const Route = createFileRoute("/artigos/$slug")({
   },
   head: async ({ params }) => {
     const row = await getArtigoPorSlug({ data: params.slug });
-    const url = `https://digitaltech.digital/artigos/${params.slug}`;
+    const url = `https://www.digitaltech.digital/artigos/${params.slug}`;
     if (!row) {
       return { meta: [{ title: "Artigo não encontrado — DIGITALTECH" }] };
     }

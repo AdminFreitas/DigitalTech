@@ -30,15 +30,33 @@ export const Route = createFileRoute("/categorias/$categoria")({
       noticias: noticiasResult.noticias,
     };
   },
-  head: ({ loaderData }) => ({
-    meta: [
-      {
-        title: loaderData?.categoria
-          ? `${loaderData.categoria.nome} — DIGITALTECH`
-          : "Categoria não encontrada — DIGITALTECH",
-      },
-    ],
-  }),
+  head: ({ loaderData }) => {
+    const categoria = loaderData?.categoria;
+    if (!categoria) {
+      return {
+        meta: [
+          { title: "Categoria não encontrada — DigitalTech" },
+          { name: "robots", content: "noindex,follow" },
+        ],
+      };
+    }
+
+    const canonicalUrl =
+      "https://www.digitaltech.digital/categorias/" + encodeURIComponent(categoria.slug);
+    const description = "Artigos e notícias sobre " + categoria.nome + " no DigitalTech.";
+    return {
+      meta: [
+        { title: categoria.nome + " — DigitalTech" },
+        { name: "description", content: description },
+        { property: "og:type", content: "website" },
+        { property: "og:title", content: categoria.nome + " — DigitalTech" },
+        { property: "og:description", content: description },
+        { property: "og:url", content: canonicalUrl },
+        { name: "twitter:card", content: "summary" },
+      ],
+      links: [{ rel: "canonical", href: canonicalUrl }],
+    };
+  },
   component: CategoriaPage,
 });
 

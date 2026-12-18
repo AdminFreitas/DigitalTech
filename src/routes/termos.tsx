@@ -7,9 +7,14 @@ export const Route = createFileRoute("/termos")({
       { title: "Termos de Uso — DIGITALTECH" },
       { name: "description", content: "Termos de uso do portal DIGITALTECH." },
       { property: "og:title", content: "Termos de Uso — DIGITALTECH" },
-      { property: "og:url", content: "/termos" },
+      {
+        property: "og:description",
+        content:
+          "Condições de acesso, utilização, direitos autorais e responsabilidades no DigitalTech.",
+      },
+      { property: "og:url", content: "https://www.digitaltech.digital/termos" },
     ],
-    links: [{ rel: "canonical", href: "/termos" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/termos" }],
   }),
   component: TermosPage,
 });
@@ -39,7 +44,7 @@ function TermosPage() {
           Termos de Uso
         </h1>
         <p className="mt-3 text-[14px] text-[var(--text-secondary)]">
-          Última atualização: 15 de julho de 2026
+          Última atualização: 18 de dezembro de 2026
         </p>
 
         <Section title="1. Aceitação">
@@ -55,7 +60,7 @@ function TermosPage() {
 
         <Section title="3. Ferramentas gratuitas">
           As ferramentas disponibilizadas em{" "}
-          <Link to="/" className="text-[color:var(--primary-cyan)]">
+          <Link to="/ferramentas" className="text-[color:var(--primary-cyan)]">
             /ferramentas
           </Link>{" "}
           são oferecidas "como estão", sem garantia de disponibilidade contínua. Não nos
@@ -68,14 +73,14 @@ function TermosPage() {
         </Section>
 
         <Section title="5. Publicidade e afiliados">
-          Este site pode exibir anúncios de terceiros (ex: Google AdSense) e links de afiliados.
-          Isso não altera nossa avaliação editorial do conteúdo — recomendações de produtos
-          refletem uso ou pesquisa real, independentemente de comissão.
+          O portal poderá exibir publicidade de terceiros ou links de afiliados quando esses
+          recursos estiverem efetivamente habilitados. A publicidade deverá ser identificável e não
+          representa, por si só, recomendação ou endosso editorial do DigitalTech.
         </Section>
 
         <Section title="6. Alterações">
-          Estes termos podem ser atualizados a qualquer momento; a data no topo desta página
-          reflete a versão vigente.
+          Estes termos podem ser atualizados a qualquer momento; a data no topo desta página reflete
+          a versão vigente.
         </Section>
 
         <Section title="7. Lei aplicável">

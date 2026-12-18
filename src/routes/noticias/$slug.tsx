@@ -45,7 +45,7 @@ export const Route = createFileRoute("/noticias/$slug")({
   head: ({ loaderData }) => {
     const noticia = loaderData?.noticia;
     if (!noticia) return { meta: [{ title: "Notícia não encontrada — DIGITALTECH" }] };
-    const url = `https://digitaltech.digital/noticias/${noticia.slug}`;
+    const url = `https://www.digitaltech.digital/noticias/${noticia.slug}`;
     return {
       meta: [
         { title: `${noticia.titulo} — DIGITALTECH` },

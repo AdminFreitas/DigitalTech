@@ -11,9 +11,18 @@ export const Route = createFileRoute("/artigos/")({
       {
         name: "description",
         content:
-          "Todos os artigos do DIGITALTECH sobre IA, programação, banco de dados e cibersegurança.",
+          "Todos os artigos do DigitalTech sobre inteligência artificial, programação, banco de dados e cibersegurança.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: "Artigos — DigitalTech" },
+      {
+        property: "og:description",
+        content: "Explore artigos técnicos e explicativos sobre tecnologia.",
+      },
+      { property: "og:url", content: "https://www.digitaltech.digital/artigos" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/artigos" }],
   }),
   loader: async () => {
     const [rows, categoriasRaiz] = await Promise.all([getArtigos(), getCategoriasComFilhas()]);

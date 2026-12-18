@@ -35,10 +35,11 @@ export const registrarLeadServico = createServerFn({ method: "POST" })
     const rows = await sql`
       WITH novo_contato AS (
         INSERT INTO public.crm_contacts
-          (display_name, email, phone, source, lifecycle_stage, notes)
+          (display_name, email, phone, source, lifecycle_stage, notes, privacy_consent, privacy_consent_at, privacy_consent_source)
         VALUES
           (${data.nome}, ${data.email}, ${data.telefone || null}, 'site_servicos', 'lead',
-           'Solicitação enviada pelo formulário de serviços do DigitalTech.')
+           'Solicitação enviada pelo formulário de serviços do DigitalTech.',
+           ${data.consentimento}, NOW(), 'site_contato')
         RETURNING id
       )
       INSERT INTO public.crm_opportunities

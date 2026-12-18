@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://digitaltech.digital/sitemap.xml
+Sitemap: https://www.digitaltech.digital/sitemap.xml
