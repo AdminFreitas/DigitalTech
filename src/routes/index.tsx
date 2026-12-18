@@ -222,7 +222,7 @@ const categories = [
 ];
 
 const projects = [
-  { name: "Tech em 1 Minuto", desc: "Newsletter curta sobre o que importou na semana." },
+  { name: "Radar Tech", desc: "Acompanhe tendências e sinais relevantes do universo da tecnologia.", href: "/radar-tech" },
   { name: "DT Decks", desc: "Slides técnicos gratuitos para apresentações." },
   { name: "DT Snippets", desc: "Biblioteca de trechos de código testados em produção." },
 ];
@@ -830,34 +830,42 @@ function Categories() {
 }
 
 function CategoryCard({ cat }: { cat: { name: string; sub: string[] } }) {
-  const [open, setOpen] = useState(false);
   const onMove = useSpotlight();
+  const categorySlugs: Record<string, string> = {
+    "Inteligência Artificial": "inteligencia-artificial",
+    "Engenharia de Software": "engenharia-de-software",
+    Dados: "dados",
+    Cibersegurança: "ciberseguranca",
+    "Cloud & DevOps": "cloud-devops",
+    Carreira: "carreira",
+  };
+
   return (
-    <div
+    <Link
+      to="/categorias/$categoria"
+      params={{ categoria: categorySlugs[cat.name] ?? cat.name.toLowerCase().normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") }}
       onMouseMove={onMove}
-      className="hover-spot card-border rounded-2xl bg-[rgba(22,31,48,0.55)] p-5 backdrop-blur-md"
+      aria-label={"Explorar o tema " + cat.name}
+      className="hover-spot card-border group block rounded-2xl bg-[rgba(22,31,48,0.55)] p-5 backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--primary-cyan)]"
     >
-      <h3 className="font-display text-[16px] font-semibold text-[var(--text-primary)]">
-        {cat.name}
-      </h3>
+      <div className="flex items-center justify-between gap-3">
+        <h3 className="font-display text-[16px] font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[color:var(--primary-cyan)]">
+          {cat.name}
+        </h3>
+        <ArrowRight className="h-4 w-4 shrink-0 text-[var(--primary-cyan)] transition-transform group-hover:translate-x-1" />
+      </div>
       <ul className="mt-3 space-y-1.5 text-[13.5px] text-[var(--text-secondary)]">
-        {(open ? cat.sub : cat.sub.slice(0, 3)).map((s) => (
+        {cat.sub.map((s) => (
           <li key={s} className="flex items-center gap-2">
             <span className="h-1 w-1 rounded-full bg-[color:var(--secondary-jade)]" />
-            <span className="transition-colors">{s}</span>
+            <span>{s}</span>
           </li>
         ))}
       </ul>
-      {cat.sub.length > 3 && (
-        <button
-          onClick={() => setOpen((v) => !v)}
-          aria-expanded={open}
-          className="mt-3 text-[12px] uppercase tracking-wider text-[color:var(--primary-cyan)] hover:text-white transition-colors"
-        >
-          {open ? "Ver menos ▴" : "Ver mais ▾"}
-        </button>
-      )}
-    </div>
+      <span className="mt-4 inline-flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider text-[color:var(--primary-cyan)]">
+        Explorar tema <ArrowRight className="h-3 w-3" />
+      </span>
+    </Link>
   );
 }
 
@@ -870,25 +878,47 @@ function Projects() {
     <section id="projetos" className="mx-auto max-w-6xl px-6 pb-24">
       <SectionHeader eyebrow="Projetos" title="Coisas que estamos construindo" />
       <div ref={ref} className="fade-in grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {projects.map((p) => (
-          <div
-            key={p.name}
-            onMouseMove={onMove}
-            className="hover-spot card-border rounded-2xl bg-[rgba(22,31,48,0.55)] p-5 backdrop-blur-md cursor-default"
-          >
-            <div className="flex items-center justify-between">
-              <h3 className="font-display text-[16px] font-semibold text-[var(--text-primary)]">
-                {p.name}
-              </h3>
-              <span className="rounded-full border border-[color:var(--accent-amber)]/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[color:var(--accent-amber)]">
-                Em breve
-              </span>
+        {projects.map((p) => {
+          const card = (
+            <>
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="font-display text-[16px] font-semibold text-[var(--text-primary)]">
+                  {p.name}
+                </h3>
+                {"href" in p ? (
+                  <ArrowRight className="h-4 w-4 shrink-0 text-[var(--primary-cyan)]" />
+                ) : (
+                  <span className="rounded-full border border-[color:var(--accent-amber)]/40 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[color:var(--accent-amber)]">
+                    Em breve
+                  </span>
+                )}
+              </div>
+              <p className="mt-2 text-[13.5px] text-[var(--text-secondary)] leading-relaxed">
+                {p.desc}
+              </p>
+            </>
+          );
+
+          return "href" in p && p.href ? (
+            <Link
+              key={p.name}
+              to={p.href}
+              onMouseMove={onMove}
+              className="hover-spot card-border group block rounded-2xl bg-[rgba(22,31,48,0.55)] p-5 backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[color:var(--primary-cyan)]"
+              aria-label="Acessar Radar Tech"
+            >
+              {card}
+            </Link>
+          ) : (
+            <div
+              key={p.name}
+              onMouseMove={onMove}
+              className="hover-spot card-border rounded-2xl bg-[rgba(22,31,48,0.55)] p-5 backdrop-blur-md cursor-default"
+            >
+              {card}
             </div>
-            <p className="mt-2 text-[13.5px] text-[var(--text-secondary)] leading-relaxed">
-              {p.desc}
-            </p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
