@@ -30,9 +30,9 @@ export const Route = createFileRoute("/")({
           "IA, programação, banco de dados, cibersegurança e ferramentas — conteúdo em primeiro lugar.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://digitaltech.digital/" },
+      { property: "og:url", content: "https://www.digitaltech.digital/" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -40,12 +40,12 @@ export const Route = createFileRoute("/")({
           "@context": "https://schema.org",
           "@type": "WebSite",
           name: "DIGITALTECH",
-          url: "https://digitaltech.digital/",
+          url: "https://www.digitaltech.digital/",
           inLanguage: "pt-BR",
           author: {
             "@type": "Person",
             name: "Michel Freitas",
-            url: "https://digitaltech.digital/",
+            url: "https://www.digitaltech.digital/",
           },
         }),
       },

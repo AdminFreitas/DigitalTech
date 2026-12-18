@@ -15,9 +15,9 @@ export const Route = createFileRoute("/sobre")({
         property: "og:description",
         content: "Quem escreve o DIGITALTECH e como o conteúdo é apurado.",
       },
-      { property: "og:url", content: "https://digitaltech.digital/sobre" },
+      { property: "og:url", content: "https://www.digitaltech.digital/sobre" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/sobre" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/sobre" }],
   }),
   component: SobrePage,
 });

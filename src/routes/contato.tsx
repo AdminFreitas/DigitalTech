@@ -16,9 +16,9 @@ export const Route = createFileRoute("/contato")({
       },
       { property: "og:title", content: "Contato e Orçamentos | DigitalTech" },
       { property: "og:description", content: "Fale com o DigitalTech sobre seu projeto." },
-      { property: "og:url", content: "https://digitaltech.digital/contato" },
+      { property: "og:url", content: "https://www.digitaltech.digital/contato" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/contato" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/contato" }],
   }),
   component: ContatoPage,
 });

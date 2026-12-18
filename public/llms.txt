@@ -3,7 +3,7 @@
 > Portal brasileiro independente sobre tecnologia: IA, engenharia de software, dados e cibersegurança.
 
 Author: Michel Freitas
-Site: https://digitaltech.digital/
+Site: https://www.digitaltech.digital/
 Language: pt-BR
 License: Conteúdo proprietário. Indexação para busca permitida. Reprodução requer atribuição e link canônico.
 
@@ -16,4 +16,4 @@ License: Conteúdo proprietário. Indexação para busca permitida. Reprodução
 - Carreira em tech
 
 ## Contato
-https://digitaltech.digital/contato
+https://www.digitaltech.digital/contato

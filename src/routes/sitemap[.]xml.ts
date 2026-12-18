@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import type {} from "@tanstack/react-start";
 import { sql } from "@/lib/db";
 
-const BASE_URL = "https://digitaltech.digital";
+const BASE_URL = "https://www.digitaltech.digital";
 
 interface SitemapEntry {
   path: string;
