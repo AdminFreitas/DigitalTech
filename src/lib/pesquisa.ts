@@ -96,7 +96,7 @@ export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
           a.data_publicacao,
           (
             SELECT COUNT(*)
-            FROM unnest(${termos}::text[]) AS termo
+            FROM unnest(${termos}::text[]) AS t(termo)
             WHERE translate(lower(COALESCE(a.titulo, '')), ${ACENTOS}, ${SEM_ACENTOS})
               LIKE '%' || termo || '%'
           ) AS relevancia
@@ -105,7 +105,7 @@ export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
         WHERE a.status = 'publicado'
           AND NOT EXISTS (
             SELECT 1
-            FROM unnest(${termos}::text[]) AS termo
+            FROM unnest(${termos}::text[]) AS t(termo)
             WHERE translate(lower(concat_ws(' ',
               a.titulo,
               a.resumo,
@@ -146,7 +146,7 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
           n.data_publicacao,
           (
             SELECT COUNT(*)
-            FROM unnest(${termos}::text[]) AS termo
+            FROM unnest(${termos}::text[]) AS t(termo)
             WHERE translate(lower(COALESCE(n.titulo, '')), ${ACENTOS}, ${SEM_ACENTOS})
               LIKE '%' || termo || '%'
           ) AS relevancia
@@ -154,7 +154,7 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
         WHERE n.status = 'publicado'
           AND NOT EXISTS (
             SELECT 1
-            FROM unnest(${termos}::text[]) AS termo
+            FROM unnest(${termos}::text[]) AS t(termo)
             WHERE translate(lower(concat_ws(' ',
               n.titulo,
               n.resumo,
