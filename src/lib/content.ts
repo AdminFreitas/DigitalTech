@@ -20,7 +20,12 @@ export interface ArtigoMeta {
 
 export interface Artigo extends ArtigoMeta {
   html: string;
+  searchText: string;
 }
+
+export type ArtigoBusca = Pick<ArtigoMeta, "slug" | "title" | "category" | "excerpt"> & {
+  content: string;
+};
 
 function parseFrontmatter(raw: string): { data: Record<string, unknown>; content: string } {
   const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -56,6 +61,7 @@ const todosArtigos: Artigo[] = Object.entries(rawFiles)
       readTime: (data.readTime as string) || "",
       published: data.published !== false,
       html: marked(content) as string,
+      searchText: content,
     };
   })
   .filter((a) => a.published)
@@ -63,6 +69,16 @@ const todosArtigos: Artigo[] = Object.entries(rawFiles)
 
 export function listarArtigos(): ArtigoMeta[] {
   return todosArtigos.map(({ html: _, ...meta }) => meta);
+}
+
+export function listarArtigosParaBusca(): ArtigoBusca[] {
+  return todosArtigos.map(({ slug, title, category, excerpt, searchText }) => ({
+    slug,
+    title,
+    category,
+    excerpt,
+    content: searchText,
+  }));
 }
 
 export function buscarArtigo(slug: string): Artigo | undefined {
