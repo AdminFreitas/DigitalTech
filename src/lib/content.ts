@@ -68,7 +68,7 @@ const todosArtigos: Artigo[] = Object.entries(rawFiles)
   .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 
 export function listarArtigos(): ArtigoMeta[] {
-  return todosArtigos.map(({ html: _, ...meta }) => meta);
+  return todosArtigos.map(({ html: _html, searchText: _searchText, ...meta }) => meta);
 }
 
 export function listarArtigosParaBusca(): ArtigoBusca[] {
