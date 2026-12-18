@@ -48,7 +48,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden lg:block">
+        <nav aria-label="Principal" className="hidden xl:block">
           <ul className="flex items-center gap-8 text-[13px] text-[var(--text-secondary)]">
             {links.map((l) => (
               <li key={l.label}>
@@ -63,7 +63,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -75,7 +75,7 @@ export function Header() {
           </button>
         </div>
 
-        <div className="lg:hidden">
+        <div className="xl:hidden">
           <GlassMenu tempo="quick">
             <GlassMenuTrigger aria-label="Abrir menu" className="w-12 px-0">
               <MenuIcon className="h-5 w-5" />
