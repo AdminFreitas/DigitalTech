@@ -11,9 +11,18 @@ export const Route = createFileRoute("/noticias/")({
       { title: "Notícias — DIGITALTECH" },
       {
         name: "description",
-        content: "Cobertura de tecnologia, IA, engenharia e segurança, com fonte sempre indicada.",
+        content: "Notícias de tecnologia, inteligência artificial, engenharia e segurança, com indicação das fontes originais.",
       },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: "Notícias — DigitalTech" },
+      {
+        property: "og:description",
+        content: "Acompanhe notícias e atualizações do setor de tecnologia.",
+      },
+      { property: "og:url", content: "https://digitaltech.digital/noticias" },
+      { name: "twitter:card", content: "summary" },
     ],
+    links: [{ rel: "canonical", href: "https://digitaltech.digital/noticias" }],
   }),
   loader: async () => {
     const [rows, cats] = await Promise.all([getNoticias(), getCategorias()]);

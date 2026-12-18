@@ -29,9 +29,9 @@ export const Route = createFileRoute("/")({
           "IA, programação, banco de dados, cibersegurança e ferramentas — conteúdo em primeiro lugar.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: "https://digitaltech.digital/" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: "https://digitaltech.digital/" }],
     scripts: [
       {
         type: "application/ld+json",
@@ -843,9 +843,9 @@ function CategoryCard({ cat }: { cat: { name: string; sub: string[] } }) {
         {(open ? cat.sub : cat.sub.slice(0, 3)).map((s) => (
           <li key={s} className="flex items-center gap-2">
             <span className="h-1 w-1 rounded-full bg-[color:var(--secondary-jade)]" />
-            <a href="#" className="hover:text-[var(--text-primary)] transition-colors">
+            <span className="transition-colors">
               {s}
-            </a>
+            </span>
           </li>
         ))}
       </ul>
@@ -940,9 +940,9 @@ function Footer() {
         <div className="footer-links">
           <ul className="flex flex-wrap gap-x-6 gap-y-2 text-[13px] text-[var(--text-secondary)]">
             <li>
-              <a href="#" className="transition-colors hover:text-[var(--text-primary)]">
+              <Link to="/sobre" className="transition-colors hover:text-[var(--text-primary)]">
                 Sobre
-              </a>
+              </Link>
             </li>
             <li>
               <Link to="/contato" className="transition-colors hover:text-[var(--text-primary)]">
@@ -958,9 +958,9 @@ function Footer() {
               </Link>
             </li>
             <li>
-              <a href="#" className="transition-colors hover:text-[var(--text-primary)]">
+              <Link to="/termos" className="transition-colors hover:text-[var(--text-primary)]">
                 Termos de Uso
-              </a>
+              </Link>
             </li>
           </ul>
         </div>
