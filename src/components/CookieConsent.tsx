@@ -138,7 +138,7 @@ export function CookieConsent() {
               className="text-[color:var(--primary-cyan)] underline underline-offset-2"
             >
               Política de Privacidade
-            </Link>.
+            </Link>
           </p>
         </div>
 

@@ -7,7 +7,7 @@ export const Route = createFileRoute("/termos")({
       { title: "Termos de Uso — DIGITALTECH" },
       { name: "description", content: "Termos de uso do portal DIGITALTECH." },
       { property: "og:title", content: "Termos de Uso — DIGITALTECH" },
-            {
+      {
         property: "og:description",
         content:
           "Condições de acesso, utilização, direitos autorais e responsabilidades no DigitalTech.",
@@ -74,13 +74,13 @@ function TermosPage() {
 
         <Section title="5. Publicidade e afiliados">
           O portal poderá exibir publicidade de terceiros ou links de afiliados quando esses
-          recursos estiverem efetivamente habilitados. A publicidade deverá ser identificável e
-          não representa, por si só, recomendação ou endosso editorial do DigitalTech.
+          recursos estiverem efetivamente habilitados. A publicidade deverá ser identificável e não
+          representa, por si só, recomendação ou endosso editorial do DigitalTech.
         </Section>
 
         <Section title="6. Alterações">
-          Estes termos podem ser atualizados a qualquer momento; a data no topo desta página
-          reflete a versão vigente.
+          Estes termos podem ser atualizados a qualquer momento; a data no topo desta página reflete
+          a versão vigente.
         </Section>
 
         <Section title="7. Lei aplicável">

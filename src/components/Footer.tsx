@@ -187,7 +187,7 @@ export function Footer() {
                   escolhido. Posso solicitar o cancelamento a qualquer momento. Consulte a{" "}
                   <Link to="/politica-de-privacidade" className="underline">
                     Política de Privacidade
-                  </Link>.
+                  </Link>
                 </span>
               </label>
 
