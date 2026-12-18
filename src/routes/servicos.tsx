@@ -90,7 +90,8 @@ export const Route = createFileRoute("/servicos")({
   component: ServicosPage,
 });
 
-function ServicosPage() {\n  const whatsappLink = (servico: string) => `https://wa.me/5521983333376?text=${encodeURIComponent(`Olá! Tenho interesse em ${servico}. Encontrei o DigitalTech pelo site e gostaria de solicitar uma avaliação.`)}`;
+function ServicosPage() {
+  const whatsappLink = (servico: string) => `https://wa.me/5521983333376?text=${encodeURIComponent(`Olá! Tenho interesse em ${servico}. Encontrei o DigitalTech pelo site e gostaria de solicitar uma avaliação.`)}`;
   return (
     <div className="min-h-screen">
       <main>
