@@ -206,10 +206,16 @@ const fallback: Record<GlassMaterial, string> = {
 
 const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
 const Lens = () => (
-  <svg {...svg} className="size-[18px] shrink-0 opacity-60">
-    <circle cx="11" cy="11" r="7" />
-    <path d="m20 20-3.5-3.5" />
-  </svg>
+  <span
+    aria-hidden="true"
+    className="relative grid size-7 shrink-0 place-items-center overflow-hidden rounded-full border border-white/35 bg-[linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.10)_48%,rgba(0,212,255,.18))] shadow-[inset_0_1px_1px_rgba(255,255,255,.72),inset_0_-1px_2px_rgba(0,70,110,.16),0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-xl transition-[border-color,box-shadow] duration-200 group-hover/lens:border-white/60 group-hover/lens:shadow-[inset_0_1px_1px_rgba(255,255,255,.85),0_0_12px_rgba(0,212,255,.24)]"
+  >
+    <span className="pointer-events-none absolute inset-[1px] rounded-full bg-[radial-gradient(ellipse_at_30%_16%,rgba(255,255,255,.78),transparent_48%)]" />
+    <svg {...svg} className="relative size-[16px] opacity-90 drop-shadow-[0_1px_1px_rgba(0,0,0,.35)]">
+      <circle cx="11" cy="11" r="7" />
+      <path d="m20 20-3.5-3.5" />
+    </svg>
+  </span>
 )
 
 // Letters compare without case or accents (ç = c, İ = i), so "sik" finds "Şikâyet".
@@ -559,7 +565,16 @@ export function GlassSearch({
         <GlassLayer material={material} tint={tint} blur={blur} swell={false} droplet={apart ? 'apart' : 'merged'} restHeight={HEIGHT} optics={glass} />
         <div ref={clip} className="absolute inset-x-0 top-0 h-12 overflow-hidden rounded-[inherit]">
           <div className="flex h-12 items-center gap-2.5 pl-4 transition-[padding] ease-[cubic-bezier(.2,.8,.2,1)] motion-reduce:transition-none" style={{ paddingRight: apart ? room + 8 : 14, transitionDuration: `${apart ? time.rowMs : time.rowBackMs}ms` }}>
-            <Lens />
+            <button
+              type="button"
+              aria-label="Focar pesquisa"
+              title="Focar pesquisa"
+              onPointerDown={(event) => event.preventDefault()}
+              onClick={() => controller.focus()}
+              className="group/lens grid size-8 shrink-0 cursor-pointer place-items-center rounded-full outline-none transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D4FF]"
+            >
+              <Lens />
+            </button>
             {chosen && (
               <button
                 type="button"
