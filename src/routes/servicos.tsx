@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { getServiceContactUrl, trackServiceWhatsAppClick } from "@/lib/contato";
 import {
   ArrowRight,
   Check,
@@ -91,7 +92,7 @@ export const Route = createFileRoute("/servicos")({
 });
 
 function ServicosPage() {
-  const whatsappLink = (servico: string) => `https://wa.me/5521983333376?text=${encodeURIComponent(`Olá! Tenho interesse em ${servico}. Encontrei o DigitalTech pelo site e gostaria de solicitar uma avaliação.`)}`;
+
   return (
     <div className="min-h-screen">
       <main>
@@ -115,7 +116,8 @@ function ServicosPage() {
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <a
-                  href={whatsappLink("um serviço DigitalTech")}
+                  href={getServiceContactUrl("um serviço DigitalTech")}
+                  onClick={() => trackServiceWhatsAppClick("um serviço DigitalTech")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-cyan)] px-6 py-3 text-sm font-bold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5"
@@ -170,7 +172,8 @@ function ServicosPage() {
                     ))}
                   </ul>
                   <a
-                    href={whatsappLink(servico.titulo)}
+                    href={getServiceContactUrl(servico.titulo)}
+                    onClick={() => trackServiceWhatsAppClick(servico.titulo)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary-cyan)] transition-colors hover:text-white"
@@ -216,7 +219,8 @@ function ServicosPage() {
               </p>
             </div>
             <a
-              href={whatsappLink("um projeto personalizado")}
+              href={getServiceContactUrl("um projeto personalizado")}
+              onClick={() => trackServiceWhatsAppClick("um projeto personalizado")}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--primary-cyan)] px-6 py-3 text-sm font-bold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5"
