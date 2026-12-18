@@ -24,6 +24,7 @@ export function Header() {
     { href: "/noticias", label: "Notícias" },
     { href: "/radar-tech", label: "Radar Tech" },
     { href: "/artigos", label: "Artigos" },
+    { href: "/servicos", label: "Serviços" },
     { href: "/ferramentas", label: "Ferramentas" },
     { href: "/#categorias", label: "Categorias" },
     { href: "/#faq", label: "FAQ" },
