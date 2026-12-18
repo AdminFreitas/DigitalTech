@@ -46,7 +46,7 @@ export function Header() {
         label: "Artigos",
         icon: <BookOpen />,
         search: async (query) =>
-          pesquisar(query, 16)
+          pesquisar(query, 100)
             .filter((item) => item.tipo === "Artigo")
             .map((item) => ({
               value: item.url,
@@ -59,7 +59,7 @@ export function Header() {
         label: "Notícias",
         icon: <Newspaper />,
         search: async (query) =>
-          pesquisar(query, 16)
+          pesquisar(query, 100)
             .filter((item) => item.tipo === "Notícia")
             .map((item) => ({
               value: item.url,
@@ -86,7 +86,7 @@ export function Header() {
         label: "Ferramentas",
         icon: <Wrench />,
         search: async (query) =>
-          pesquisar(query, 16)
+          pesquisar(query, 100)
             .filter((item) => item.tipo === "Ferramenta")
             .map((item) => ({
               value: item.url,
