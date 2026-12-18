@@ -67,7 +67,7 @@ export const cadastrarAssinante = createServerFn({ method: "POST" })
     }
 
     await sql`
-      INSERT INTO assinantes (nome, email, telefone, receber_email, receber_whatsapp, origem, confirmado)
+      INSERT INTO assinantes (nome, email, telefone, receber_email, receber_whatsapp, origem, confirmado, consentimento, consentimento_em, consentimento_origem)
       VALUES (
         ${data.nome},
         ${data.email ?? null},
@@ -75,7 +75,10 @@ export const cadastrarAssinante = createServerFn({ method: "POST" })
         ${data.receberEmail},
         ${data.receberWhatsapp},
         ${data.origem},
-        true
+        true,
+        ${data.consentimento},
+        NOW(),
+        ${data.origem}
       )
     `;
 
