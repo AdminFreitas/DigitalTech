@@ -1006,6 +1006,40 @@ function Footer() {
   );
 }
 
+function ServicesHomeSection() {
+  const cards = [
+    { titulo: "Sites e landing pages", descricao: "Presença digital profissional para seu negócio.", icone: Globe2 },
+    { titulo: "Automação Python", descricao: "Menos tarefas repetitivas nos seus processos.", icone: Workflow },
+    { titulo: "Banco de dados", descricao: "Informações organizadas e consultas SQL.", icone: Database },
+    { titulo: "Sistemas web", descricao: "Aplicações avaliadas conforme sua necessidade.", icone: Code2 },
+  ];
+  return (
+    <section className="mx-auto max-w-6xl px-6 pb-24">
+      <div className="overflow-hidden rounded-3xl border border-[rgba(0,212,255,0.24)] bg-[linear-gradient(120deg,rgba(0,212,255,0.09),rgba(22,31,48,0.62)_58%,rgba(61,220,151,0.05))] p-6 md:p-9">
+        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--primary-cyan)]">Soluções DigitalTech</p>
+            <h2 className="mt-3 font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">Precisa de uma solução tecnológica?</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[var(--text-secondary)]">Conheça os serviços e encontre um caminho para tirar seu projeto do papel.</p>
+          </div>
+          <Link to="/servicos" className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-[var(--primary-cyan)] hover:text-white">
+            Conhecer todos os serviços <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
+        <div className="mt-7 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {cards.map(({ titulo, descricao, icone: Icone }) => (
+            <Link key={titulo} to="/servicos" className="group rounded-xl border border-[var(--glass-border)] bg-[rgba(11,16,32,0.42)] p-4 transition-colors hover:border-[rgba(0,212,255,0.4)]">
+              <Icone className="h-5 w-5 text-[var(--primary-cyan)]" />
+              <h3 className="mt-3 text-sm font-semibold text-[var(--text-primary)]">{titulo}</h3>
+              <p className="mt-1 text-xs leading-relaxed text-[var(--text-secondary)]">{descricao}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   const { artigos: artigosDB, noticias, radar } = Route.useLoaderData();
   const artigosPublicados: Article[] = artigosDB.map((a, i) => ({
@@ -1022,6 +1056,7 @@ function Home() {
         <ArticlesFeatured featured={featured} />
         <LatestNews noticias={noticias} />
         <RadarHomeSection result={radar} />
+        <ServicesHomeSection />
         <Tools />
         <ArticlesRecent recent={recent} />
         <Categories />
