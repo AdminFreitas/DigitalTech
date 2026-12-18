@@ -834,7 +834,7 @@ function CategoryCard({ cat }: { cat: { name: string; sub: string[] } }) {
   const categorySlugs: Record<string, string> = {
     "Inteligência Artificial": "inteligencia-artificial",
     "Engenharia de Software": "engenharia-de-software",
-    Dados: "dados",
+    Dados: "banco-de-dados",
     Cibersegurança: "ciberseguranca",
     "Cloud & DevOps": "cloud-devops",
     Carreira: "carreira",
