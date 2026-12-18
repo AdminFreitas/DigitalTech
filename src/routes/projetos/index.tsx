@@ -1,6 +1,24 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/projetos/")({
+  head: () => ({
+    meta: [
+      { title: "Projetos em desenvolvimento — DigitalTech" },
+      {
+        name: "description",
+        content:
+          "Página institucional em construção. Projetos e aplicações do DigitalTech serão apresentados quando estiverem disponíveis.",
+      },
+      { name: "robots", content: "noindex,follow" },
+      { property: "og:title", content: "Projetos em desenvolvimento — DigitalTech" },
+      {
+        property: "og:description",
+        content: "Diretório de projetos do DigitalTech em construção.",
+      },
+      { property: "og:url", content: "https://digitaltech.digital/projetos" },
+    ],
+    links: [{ rel: "canonical", href: "https://digitaltech.digital/projetos" }],
+  }),
   component: ProjetosPage,
 });
 
@@ -16,9 +34,8 @@ function ProjetosPage() {
       </h1>
 
       <p className="mt-4 max-w-2xl text-[15px] text-[var(--text-secondary)]">
-        Nesta página serão apresentados os projetos desenvolvidos pela
-        DIGITALTECH, incluindo aplicações web, ferramentas, automações,
-        inteligência artificial e projetos open source.
+        Esta página está em construção. Projetos e aplicações serão apresentados
+        aqui somente quando estiverem disponíveis para consulta ou utilização.
       </p>
 
       <div className="mt-12 rounded-2xl border border-[var(--glass-border)] bg-[rgba(22,31,48,0.55)] p-8 backdrop-blur-md">

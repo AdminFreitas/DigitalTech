@@ -71,11 +71,12 @@ function PrivacyPage() {
             <li>
               Quando você envia o formulário de contato ou orçamento: nome, e-mail, telefone,
               serviço de interesse e mensagem. O código do site registra esses dados no CRM
-              armazenado no Neon PostgreSQL.
+              armazenado no Neon PostgreSQL, junto da autorização, data e origem do consentimento.
             </li>
             <li>
               Quando você se inscreve na área de novidades: nome informado, e-mail ou
-              telefone/WhatsApp, canal escolhido e autorização para receber comunicações.
+              telefone/WhatsApp, canal escolhido, autorização para receber comunicações, data e
+              origem do consentimento.
             </li>
             <li>
               Dados técnicos de requisição, como endereço IP, navegador, horário e páginas

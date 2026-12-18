@@ -1,6 +1,25 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/ferramentas/")({
+  head: () => ({
+    meta: [
+      { title: "Ferramentas gratuitas para desenvolvedores — DigitalTech" },
+      {
+        name: "description",
+        content:
+          "Utilize ferramentas gratuitas de texto, SEO, desenvolvimento, geração de dados e segurança diretamente no navegador.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:title", content: "Ferramentas gratuitas — DigitalTech" },
+      {
+        property: "og:description",
+        content: "Ferramentas online para desenvolvedores e tarefas do dia a dia.",
+      },
+      { property: "og:url", content: "https://digitaltech.digital/ferramentas" },
+      { name: "twitter:card", content: "summary" },
+    ],
+    links: [{ rel: "canonical", href: "https://digitaltech.digital/ferramentas" }],
+  }),
   component: FerramentasPage,
 });
 
