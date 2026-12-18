@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
-import { Search } from "lucide-react";
+import { Menu as MenuIcon, Search } from "lucide-react";
+import { GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger } from "@/components/liquid-glass/glass-menu";
 import { SearchModal } from "@/components/SearchModal";
 
 export function Header() {
@@ -47,7 +48,7 @@ export function Header() {
           </span>
         </Link>
 
-        <nav aria-label="Principal" className="hidden md:block">
+        <nav aria-label="Principal" className="hidden lg:block">
           <ul className="flex items-center gap-8 text-[13px] text-[var(--text-secondary)]">
             {links.map((l) => (
               <li key={l.label}>
@@ -62,7 +63,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden lg:flex items-center gap-3">
           <button
             type="button"
             onClick={() => setSearchOpen(true)}
@@ -74,39 +75,27 @@ export function Header() {
           </button>
         </div>
 
-        <button
-          aria-label="Abrir menu"
-          aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
-          className="md:hidden inline-flex h-9 w-9 items-center justify-center rounded-md border border-[var(--glass-border)] text-[var(--text-secondary)]"
-        >
-          <span className="sr-only">Menu</span>
-
-          <div className="space-y-1">
-            <span className="block h-px w-5 bg-current" />
-            <span className="block h-px w-5 bg-current" />
-            <span className="block h-px w-5 bg-current" />
-          </div>
-        </button>
+        <div className="lg:hidden">
+          <GlassMenu tempo="quick">
+            <GlassMenuTrigger aria-label="Abrir menu" className="w-12 px-0">
+              <MenuIcon className="h-5 w-5" />
+            </GlassMenuTrigger>
+            <GlassMenuContent align="end" className="max-h-[min(70vh,32rem)] min-w-64 overflow-y-auto">
+              <GlassMenuItem onSelect={() => setSearchOpen(true)}>
+                <Search className="h-4 w-4" />
+                Pesquisar
+              </GlassMenuItem>
+              <GlassMenuSeparator />
+              {links.map((link) => (
+                <GlassMenuItem key={link.label} onSelect={() => window.location.assign(link.href)}>
+                  {link.label}
+                </GlassMenuItem>
+              ))}
+            </GlassMenuContent>
+          </GlassMenu>
+        </div>
       </div>
 
-      {open && (
-        <div className="md:hidden border-t border-[var(--glass-border)] bg-[rgba(11,16,32,0.95)] backdrop-blur-xl">
-          <ul className="mx-auto max-w-6xl px-6 py-4 space-y-3 text-[15px]">
-            {links.map((l) => (
-              <li key={l.label}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
       <SearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
     </header>
   );
