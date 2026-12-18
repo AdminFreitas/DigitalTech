@@ -19,7 +19,7 @@ export const consentSettings = (preferences: Pick<ConsentPreferences, "analytics
   ad_personalization: preferences.advertising ? "granted" : "denied",
 });
 
-export const consentDefaultScript = `
+export const consentDefaultScript = \`
 window.dataLayer = window.dataLayer || [];
 function gtag(){window.dataLayer.push(arguments);}
 gtag('consent','default',{
@@ -32,31 +32,31 @@ gtag('consent','default',{
   wait_for_update:500
 });
 try {
-  var saved = JSON.parse(localStorage.getItem('${CONSENT_STORAGE_KEY}') || 'null');
-  if (saved && saved.version === 1 && saved.expiresAt > Date.now()) {
+  var raw = localStorage.getItem('\${CONSENT_STORAGE_KEY}');
+  if (raw === 'granted' || raw === 'denied') {
+    var legacyAllowed = raw === 'granted';
     gtag('consent','update',{
-      functionality_storage:'granted',
-      security_storage:'granted',
-      analytics_storage:saved.analytics ? 'granted' : 'denied',
-      ad_storage:saved.advertising ? 'granted' : 'denied',
-      ad_user_data:saved.advertising ? 'granted' : 'denied',
-      ad_personalization:saved.advertising ? 'granted' : 'denied'
+      analytics_storage:legacyAllowed ? 'granted' : 'denied',
+      ad_storage:legacyAllowed ? 'granted' : 'denied',
+      ad_user_data:legacyAllowed ? 'granted' : 'denied',
+      ad_personalization:legacyAllowed ? 'granted' : 'denied'
     });
   } else {
-    var legacy = localStorage.getItem('${CONSENT_STORAGE_KEY}');
-    if (legacy === 'granted' || legacy === 'denied') {
-      var allowed = legacy === 'granted';
+    var saved = JSON.parse(raw || 'null');
+    if (saved && saved.version === 1 && saved.expiresAt > Date.now()) {
       gtag('consent','update',{
-        analytics_storage:allowed ? 'granted' : 'denied',
-        ad_storage:allowed ? 'granted' : 'denied',
-        ad_user_data:allowed ? 'granted' : 'denied',
-        ad_personalization:allowed ? 'granted' : 'denied'
+        functionality_storage:'granted',
+        security_storage:'granted',
+        analytics_storage:saved.analytics ? 'granted' : 'denied',
+        ad_storage:saved.advertising ? 'granted' : 'denied',
+        ad_user_data:saved.advertising ? 'granted' : 'denied',
+        ad_personalization:saved.advertising ? 'granted' : 'denied'
       });
     }
   }
 } catch(e) {}
-`;
+\`;
 
-export const gtmScript = `
-if(/(^|\\\\.)digitaltech\\\\.digital$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${GTM_ID}');}
-`;
+export const gtmScript = \`
+if(/(^|\\\\.)digitaltech\\\\.digital$/.test(location.hostname)){(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','\${GTM_ID}');}
+\`;
