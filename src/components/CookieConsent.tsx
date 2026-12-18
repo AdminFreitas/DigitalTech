@@ -62,6 +62,12 @@ export function CookieConsent() {
     if (saved) {
       setAnalytics(saved.analytics);
       setAdvertising(saved.advertising);
+      window.gtag?.("consent", "update", consentSettings(saved));
+      try {
+        window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(saved));
+      } catch {
+        // A escolha já foi aplicada em memória; o painel continuará disponível para alteração.
+      }
     } else {
       setVisible(true);
     }
