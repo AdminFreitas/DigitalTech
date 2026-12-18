@@ -1,8 +1,12 @@
-import { useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { cadastrarAssinante } from "@/lib/assinantes";
 import { Link } from "@tanstack/react-router";
 import { Github, Linkedin, Instagram, Youtube, MessageCircle, Mail, ArrowUp } from "lucide-react";
 import { CONSENT_OPEN_EVENT } from "@/lib/gtm";
+import { Field, FieldLabel } from "@ui-sdk/react/field";
+import { GlassActionButton } from "@/components/liquid-glass/glass-action-button";
+import { GlassInput, GlassInputError } from "@/components/liquid-glass/glass-input";
+import { followGlass } from "@/components/liquid-glass/glass-layer";
 
 type Canal = "email" | "whatsapp";
 
@@ -38,26 +42,32 @@ export function Footer() {
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const [missing, setMissing] = useState(false);
+  const [mismatch, setMismatch] = useState(false);
+  const room = missing || mismatch;
+  const slot = useRef<HTMLDivElement>(null);
 
+  useLayoutEffect(() => {
+    if (slot.current) followGlass(slot.current);
+  }, [room]);
+
+  const submitInscricao = async (): Promise<boolean> => {
     if (!valor.trim()) {
       setErro("Preencha o campo obrigatório.");
-      return;
+      return false;
     }
-    if (canal === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor)) {
+    if (canal === "email" && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(valor)) {
       setErro("E-mail inválido.");
-      return;
+      return false;
     }
     if (!consentimento) {
       setErro("Autorize o uso dos dados para receber as comunicações.");
-      return;
+      return false;
     }
 
     setErro("");
     setEnviado(false);
     setEnviando(true);
-
     try {
       const resultado = await cadastrarAssinante({
         data: {
@@ -70,20 +80,26 @@ export function Footer() {
           origem: "footer",
         },
       });
-
       if (resultado.ok) {
         setEnviado(true);
         setValor("");
         setNome("");
         setConsentimento(false);
-      } else {
-        setErro(resultado.mensagem);
+        return true;
       }
+      setErro(resultado.mensagem);
+      return false;
     } catch {
       setErro("Não foi possível concluir a inscrição. Tente novamente.");
+      return false;
     } finally {
       setEnviando(false);
     }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    await submitInscricao();
   };
 
   const scrollTopo = () => window.scrollTo({ top: 0, behavior: "smooth" });
@@ -106,7 +122,7 @@ export function Footer() {
               </p>
             </div>
 
-            <form className="space-y-3" onSubmit={handleSubmit}>
+            <form className="space-y-3 @container" onSubmit={handleSubmit}>
               <div className="flex w-fit overflow-hidden rounded-lg border border-[var(--glass-border)]">
                 <button
                   type="button"
@@ -140,38 +156,67 @@ export function Footer() {
                 </button>
               </div>
 
-              <div className="flex flex-col gap-2 sm:flex-row">
-                <label className="sr-only" htmlFor="footer-nome">
-                  Nome (opcional)
-                </label>
+              <div className="flex flex-col gap-3 @md:flex-row @md:items-start">
+                <label className="sr-only" htmlFor="footer-nome">Nome (opcional)</label>
                 <input
                   id="footer-nome"
                   value={nome}
                   onChange={(e) => setNome(e.target.value)}
                   placeholder="Seu nome (opcional)"
                   maxLength={100}
-                  className="flex-1 rounded-lg border border-[var(--glass-border)] bg-transparent px-4 py-3 text-sm"
+                  className="h-12 min-w-0 flex-1 rounded-xl border border-[var(--glass-border)] bg-transparent px-4 text-sm"
                 />
-                <label className="sr-only" htmlFor="footer-contato">
-                  {canal === "email" ? "Seu e-mail" : "Seu WhatsApp"}
-                </label>
-                <input
-                  id="footer-contato"
-                  value={valor}
-                  onChange={(e) => setValor(e.target.value)}
-                  type={canal === "email" ? "email" : "tel"}
-                  placeholder={canal === "email" ? "Seu e-mail" : "Seu WhatsApp"}
-                  required
-                  maxLength={160}
-                  className="flex-1 rounded-lg border border-[var(--glass-border)] bg-transparent px-4 py-3 text-sm"
-                />
-                <button
-                  type="submit"
-                  disabled={enviando}
-                  className="rounded-lg border border-[var(--glass-border)] px-6 py-3 font-semibold disabled:opacity-60"
+                <Field name="contato" className="relative min-w-0 @md:flex-1">
+                  <FieldLabel className="sr-only">
+                    {canal === "email" ? "Seu e-mail" : "Seu WhatsApp"}
+                  </FieldLabel>
+                  <GlassInput
+                    id="footer-contato"
+                    name="contato"
+                    value={valor}
+                    onValueChange={(next) => setValor(next)}
+                    type={canal === "email" ? "email" : "tel"}
+                    placeholder={canal === "email" ? "Seu e-mail" : "Seu WhatsApp"}
+                    required
+                    maxLength={160}
+                    size="lg"
+                    clearLabel={canal === "email" ? "Limpar e-mail" : "Limpar WhatsApp"}
+                    start={canal === "email" ? <Mail className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
+                    className="w-full"
+                  />
+                  <div className="absolute inset-x-0 top-full mt-2">
+                    <GlassInputError match="valueMissing" onShownChange={setMissing}>
+                      Preencha o campo obrigatório.
+                    </GlassInputError>
+                    {canal === "email" && (
+                      <GlassInputError match="typeMismatch" onShownChange={setMismatch}>
+                        Informe um endereço de e-mail válido.
+                      </GlassInputError>
+                    )}
+                  </div>
+                </Field>
+                <div
+                  ref={slot}
+                  className={`@max-md:self-center transition-transform duration-[250ms] ease-[cubic-bezier(0.2,0.8,0.2,1)] motion-reduce:transition-none ${room ? "@max-md:translate-y-11" : ""}`}
                 >
-                  {enviando ? "Enviando..." : "Inscrever"}
-                </button>
+                  <GlassActionButton
+                    type="button"
+                    size="lg"
+                    material="tinted"
+                    className={canal === "whatsapp" ? "bg-[#25D366] text-[#075E54]" : "bg-[var(--primary-cyan)] text-[var(--bg-primary)]"}
+                    pendingLabel="Inscrevendo..."
+                    successLabel="Inscrição registrada"
+                    errorLabel="Falha ao inscrever — tente novamente"
+                    disabled={enviando}
+                    icon={canal === "whatsapp" ? <MessageCircle className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                    onAction={async () => {
+                      const ok = await submitInscricao();
+                      if (!ok) throw new Error("Inscrição não concluída");
+                    }}
+                  >
+                    Inscrever
+                  </GlassActionButton>
+                </div>
               </div>
 
               <label className="flex items-start gap-2 text-xs leading-relaxed text-[var(--text-secondary)]">
