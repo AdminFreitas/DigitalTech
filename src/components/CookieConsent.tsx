@@ -138,8 +138,7 @@ export function CookieConsent() {
               className="text-[color:var(--primary-cyan)] underline underline-offset-2"
             >
               Política de Privacidade
-            </Link>
-.
+            </Link>.
           </p>
         </div>
 
@@ -157,8 +156,8 @@ export function CookieConsent() {
             <label className="flex items-start justify-between gap-4">
               <span>
                 <span className="block text-sm font-medium text-[var(--text-primary)]">
-  Estatísticos
-</span>
+                  Estatísticos
+                </span>
                 <span className="block text-xs text-[var(--text-secondary)]">
                   Permitem medir visitas e compreender o uso do portal.
                 </span>
@@ -173,8 +172,8 @@ export function CookieConsent() {
             <label className="flex items-start justify-between gap-4">
               <span>
                 <span className="block text-sm font-medium text-[var(--text-primary)]">
-  Publicidade
-</span>
+                  Publicidade
+                </span>
                 <span className="block text-xs text-[var(--text-secondary)]">
                   Permitem armazenamento e utilização de dados para medição e personalização de
                   anúncios.
@@ -190,7 +189,7 @@ export function CookieConsent() {
           </div>
         )}
 
-                {error && (
+        {error && (
           <p role="alert" className="text-xs text-red-400">
             {error}
           </p>

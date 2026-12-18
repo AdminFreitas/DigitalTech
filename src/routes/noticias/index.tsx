@@ -11,7 +11,8 @@ export const Route = createFileRoute("/noticias/")({
       { title: "Notícias — DIGITALTECH" },
       {
         name: "description",
-        content: "Notícias de tecnologia, inteligência artificial, engenharia e segurança, com indicação das fontes originais.",
+        content:
+          "Notícias de tecnologia, IA, engenharia e segurança, com indicação das fontes originais.",
       },
       { property: "og:type", content: "website" },
       { property: "og:title", content: "Notícias — DigitalTech" },

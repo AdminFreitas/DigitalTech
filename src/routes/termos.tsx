@@ -7,7 +7,11 @@ export const Route = createFileRoute("/termos")({
       { title: "Termos de Uso — DIGITALTECH" },
       { name: "description", content: "Termos de uso do portal DIGITALTECH." },
       { property: "og:title", content: "Termos de Uso — DIGITALTECH" },
-      { property: "og:description", content: "Condições de acesso, utilização, direitos autorais e responsabilidades no DigitalTech." },
+            {
+        property: "og:description",
+        content:
+          "Condições de acesso, utilização, direitos autorais e responsabilidades no DigitalTech.",
+      },
       { property: "og:url", content: "https://digitaltech.digital/termos" },
     ],
     links: [{ rel: "canonical", href: "https://digitaltech.digital/termos" }],

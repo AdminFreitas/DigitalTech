@@ -1,15 +1,7 @@
 import { useState } from "react";
 import { cadastrarAssinante } from "@/lib/assinantes";
 import { Link } from "@tanstack/react-router";
-import {
-  Github,
-  Linkedin,
-  Instagram,
-  Youtube,
-  MessageCircle,
-  Mail,
-  ArrowUp,
-} from "lucide-react";
+import { Github, Linkedin, Instagram, Youtube, MessageCircle, Mail, ArrowUp } from "lucide-react";
 import { CONSENT_OPEN_EVENT } from "@/lib/gtm";
 
 type Canal = "email" | "whatsapp";

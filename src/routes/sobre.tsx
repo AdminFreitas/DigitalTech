@@ -58,8 +58,8 @@ function SobrePage() {
         <Section title="Propósito e proposta editorial">
           O propósito do DigitalTech é explicar tecnologia de forma acessível e objetiva,
           aproximando leitores de conceitos, ferramentas e acontecimentos relevantes. Publicamos
-          artigos técnicos e explicativos sobre programação, engenharia de software, IA e
-          segurança, além de notícias curtas com indicação clara da fonte original. Somos um portal
+          artigos técnicos e explicativos sobre programação, engenharia de software, IA e segurança,
+          além de notícias curtas com indicação clara da fonte original. Somos um portal
           independente de conteúdo técnico e opinião.
         </Section>
 

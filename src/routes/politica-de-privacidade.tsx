@@ -94,24 +94,24 @@ function PrivacyPage() {
           atendimento solicitado, administrar inscrições autorizadas e proteger o portal contra
           abuso. Tecnologias de análise e publicidade somente devem ser utilizadas conforme a
           escolha registrada no painel e a configuração efetiva das tags. As bases legais dependem
-          da finalidade concreta e podem incluir procedimentos solicitados pelo titular,
-          execução de relação, consentimento ou legítimo interesse quando juridicamente cabível.
-          O DigitalTech não vende dados pessoais.
+          da finalidade concreta e podem incluir procedimentos solicitados pelo titular, execução de
+          relação, consentimento ou legítimo interesse quando juridicamente cabível. O DigitalTech
+          não vende dados pessoais.
         </Section>
 
         <Section title="4. Infraestrutura e compartilhamento">
-          O site é hospedado na Vercel e utiliza Neon PostgreSQL para armazenar registros de contato,
-          CRM e inscrições. O código carrega o Google Tag Manager com o identificador GTM-PZC3627S
-          em produção. A configuração interna do contêiner não é integralmente visível neste
-          repositório; portanto, a presença efetiva de tags do Google Analytics, Google Ads ou
-          AdSense depende das configurações da conta do GTM e das respectivas contas Google.
-          Prestadores podem tratar dados conforme seus próprios termos e políticas.
+          O site é hospedado na Vercel e utiliza Neon PostgreSQL para armazenar registros de contato, CRM e inscrições.
+          O código carrega o Google Tag Manager com o identificador GTM-PZC3627S em produção.
+          A configuração interna do contêiner não é integralmente visível neste repositório;
+          portanto, a presença efetiva de tags do Google Analytics, Google Ads ou AdSense depende
+          das configurações da conta do GTM e das respectivas contas Google. Prestadores podem
+          tratar dados conforme seus próprios termos e políticas.
           <p className="mt-3">
             O código implementa Google Consent Mode com estado padrão negado para armazenamento de
             análise e publicidade e atualiza esses estados conforme as preferências. No modo
             avançado, tags compatíveis podem transmitir sinais sem cookies quando o armazenamento
-            está negado. Isso não significa que Analytics ou AdSense estejam necessariamente
-            ativos ou aprovados.
+            está negado. Isso não significa que Analytics ou AdSense estejam necessariamente ativos
+            ou aprovados.
           </p>
         </Section>
 
@@ -119,8 +119,8 @@ function PrivacyPage() {
           O painel separa tecnologias necessárias, estatísticas e publicidade. As categorias de
           estatística e publicidade começam negadas e só são atualizadas conforme a escolha do
           visitante. Você pode aceitar todas, rejeitar as opcionais ou configurar cada categoria
-          separadamente. A escolha é armazenada localmente por até 180 dias e pode ser alterada
-          pelo link “Preferências de cookies” no rodapé. O armazenamento local da preferência não
+          separadamente. A escolha é armazenada localmente por até 180 dias e pode ser alterada pelo
+          link “Preferências de cookies” no rodapé. O armazenamento local da preferência não
           substitui a configuração correta das tags no Google Tag Manager.
         </Section>
 
@@ -129,8 +129,8 @@ function PrivacyPage() {
           finalidade, cumprir obrigações aplicáveis e tratar pedidos de cancelamento ou exclusão.
           Registros técnicos e backups também seguem as políticas de retenção dos provedores. Não
           declaramos um prazo único para logs sem confirmação da configuração do serviço. O
-          DigitalTech adota controles técnicos disponíveis na aplicação e nos provedores, mas
-          nenhum sistema conectado à internet pode garantir segurança absoluta.
+          DigitalTech adota controles técnicos disponíveis na aplicação e nos provedores, mas nenhum
+          sistema conectado à internet pode garantir segurança absoluta.
         </Section>
 
         <Section title="7. Direitos dos titulares">
@@ -140,8 +140,8 @@ function PrivacyPage() {
           <Link to="/contato" className="text-[color:var(--primary-cyan)]">
             Contato
           </Link>
-          . Poderemos solicitar informações razoáveis para confirmar sua identidade antes de
-          atender ao pedido.
+          . Poderemos solicitar informações razoáveis para confirmar sua identidade antes de atender
+          ao pedido.
         </Section>
 
         <Section title="8. Alterações nesta política">
