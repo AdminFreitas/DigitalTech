@@ -6,7 +6,6 @@ import { SearchModal } from "@/components/SearchModal";
 
 export function Header() {
   const ref = useRef<HTMLElement>(null);
-  const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
