@@ -83,9 +83,9 @@ export const Route = createFileRoute("/servicos")({
         content: "Soluções digitais para profissionais e pequenos negócios. Apresente seu projeto ao DigitalTech.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://digitaltech.digital/servicos" },
+      { property: "og:url", content: "https://www.digitaltech.digital/servicos" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/servicos" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/servicos" }],
   }),
   component: ServicosPage,
 });

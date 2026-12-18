@@ -20,10 +20,10 @@ export const Route = createFileRoute("/noticias/")({
         property: "og:description",
         content: "Acompanhe notícias e atualizações do setor de tecnologia.",
       },
-      { property: "og:url", content: "https://digitaltech.digital/noticias" },
+      { property: "og:url", content: "https://www.digitaltech.digital/noticias" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/noticias" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/noticias" }],
   }),
   loader: async () => {
     const [rows, cats] = await Promise.all([getNoticias(), getCategorias()]);

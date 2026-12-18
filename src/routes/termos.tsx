@@ -12,9 +12,9 @@ export const Route = createFileRoute("/termos")({
         content:
           "Condições de acesso, utilização, direitos autorais e responsabilidades no DigitalTech.",
       },
-      { property: "og:url", content: "https://digitaltech.digital/termos" },
+      { property: "og:url", content: "https://www.digitaltech.digital/termos" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/termos" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/termos" }],
   }),
   component: TermosPage,
 });

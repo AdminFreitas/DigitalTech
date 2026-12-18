@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logo from "@/assets/logo-robot.webp";
 
-const canonicalUrl = "https://digitaltech.digital/politica-de-privacidade";
+const canonicalUrl = "https://www.digitaltech.digital/politica-de-privacidade";
 
 export const Route = createFileRoute("/politica-de-privacidade")({
   head: () => ({

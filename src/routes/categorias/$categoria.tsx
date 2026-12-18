@@ -42,7 +42,7 @@ export const Route = createFileRoute("/categorias/$categoria")({
     }
 
     const canonicalUrl =
-      "https://digitaltech.digital/categorias/" + encodeURIComponent(categoria.slug);
+      "https://www.digitaltech.digital/categorias/" + encodeURIComponent(categoria.slug);
     const description = "Artigos e notícias sobre " + categoria.nome + " no DigitalTech.";
     return {
       meta: [
