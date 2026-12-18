@@ -98,7 +98,9 @@ export function CookieConsent() {
     try {
       window.localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify(preferences));
     } catch {
-      setError("Não foi possível salvar sua escolha neste navegador. Verifique as configurações de armazenamento e tente novamente.");
+      setError(
+        "Não foi possível salvar sua escolha neste navegador. Verifique as configurações de armazenamento e tente novamente.",
+      );
       return;
     }
 
@@ -136,7 +138,8 @@ export function CookieConsent() {
               className="text-[color:var(--primary-cyan)] underline underline-offset-2"
             >
               Política de Privacidade
-            </Link>.
+            </Link>
+.
           </p>
         </div>
 
@@ -153,7 +156,9 @@ export function CookieConsent() {
             </div>
             <label className="flex items-start justify-between gap-4">
               <span>
-                <span className="block text-sm font-medium text-[var(--text-primary)]">Estatísticos</span>
+                <span className="block text-sm font-medium text-[var(--text-primary)]">
+  Estatísticos
+</span>
                 <span className="block text-xs text-[var(--text-secondary)]">
                   Permitem medir visitas e compreender o uso do portal.
                 </span>
@@ -167,9 +172,12 @@ export function CookieConsent() {
             </label>
             <label className="flex items-start justify-between gap-4">
               <span>
-                <span className="block text-sm font-medium text-[var(--text-primary)]">Publicidade</span>
+                <span className="block text-sm font-medium text-[var(--text-primary)]">
+  Publicidade
+</span>
                 <span className="block text-xs text-[var(--text-secondary)]">
-                  Permitem armazenamento e utilização de dados para medição e personalização de anúncios.
+                  Permitem armazenamento e utilização de dados para medição e personalização de
+                  anúncios.
                 </span>
               </span>
               <input
@@ -182,7 +190,11 @@ export function CookieConsent() {
           </div>
         )}
 
-        {error && <p role="alert" className="text-xs text-red-400">{error}</p>}
+                {error && (
+          <p role="alert" className="text-xs text-red-400">
+            {error}
+          </p>
+        )}
 
         <div className="flex flex-wrap justify-end gap-2">
           {!customizing ? (

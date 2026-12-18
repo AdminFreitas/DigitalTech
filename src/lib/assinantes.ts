@@ -13,9 +13,15 @@ type CadastroAssinante = {
 
 export const cadastrarAssinante = createServerFn({ method: "POST" })
   .validator((data: CadastroAssinante) => {
-    const nome = String(data.nome ?? "").trim().slice(0, 100);
-    const email = String(data.email ?? "").trim().toLowerCase();
-    const telefone = String(data.telefone ?? "").replace(/[^0-9+]/g, "").slice(0, 20);
+    const nome = String(data.nome ?? "")
+      .trim()
+      .slice(0, 100);
+    const email = String(data.email ?? "")
+      .trim()
+      .toLowerCase();
+    const telefone = String(data.telefone ?? "")
+      .replace(/[^0-9+]/g, "")
+      .slice(0, 20);
 
     if (!data.consentimento) {
       throw new Error("É necessário autorizar o uso dos dados para receber as comunicações.");

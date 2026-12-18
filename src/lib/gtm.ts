@@ -10,7 +10,9 @@ export type ConsentPreferences = {
   expiresAt: number;
 };
 
-export const consentSettings = (preferences: Pick<ConsentPreferences, "analytics" | "advertising">) => ({
+export const consentSettings = (
+  preferences: Pick<ConsentPreferences, "analytics" | "advertising">,
+) => ({
   functionality_storage: "granted",
   security_storage: "granted",
   analytics_storage: preferences.analytics ? "granted" : "denied",
