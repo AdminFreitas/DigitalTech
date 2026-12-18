@@ -1,13 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef } from "react";
-import {
-  BookOpen,
-  Compass,
-  Menu as MenuIcon,
-  Newspaper,
-  Radar,
-  Wrench,
-} from "lucide-react";
+import { BookOpen, Compass, Menu as MenuIcon, Newspaper, Radar, Wrench } from "lucide-react";
 import {
   GlassMenu,
   GlassMenuContent,
@@ -15,10 +8,7 @@ import {
   GlassMenuSeparator,
   GlassMenuTrigger,
 } from "@/components/liquid-glass/glass-menu";
-import {
-  GlassSearch,
-  type GlassSearchLayer,
-} from "@/components/liquid-glass/glass-search";
+import { GlassSearch, type GlassSearchLayer } from "@/components/liquid-glass/glass-search";
 import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
 import { pesquisar, pesquisarRadar } from "@/lib/pesquisa";
 
