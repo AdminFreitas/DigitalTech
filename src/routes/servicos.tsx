@@ -1,12 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  Bot,
   Check,
   Code2,
   Database,
   Globe2,
-  Headset,
   MessageCircle,
   Network,
   Workflow,
