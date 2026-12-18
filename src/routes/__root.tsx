@@ -13,7 +13,7 @@ import { reportLovableError } from "../lib/digital-error-reporting";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 import { CookieConsent } from "../components/CookieConsent";
-import { consentDefaultScript, GTM_ID, gtmScript } from "../lib/gtm";
+import { consentDefaultScript, gtmScript } from "../lib/gtm";
 
 function NotFoundComponent() {
   return (
@@ -116,17 +116,7 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-        {import.meta.env.PROD && (
-          <noscript>
-            <iframe
-              src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
-              height="0"
-              width="0"
-              style={{ display: "none", visibility: "hidden" }}
-              title="Google Tag Manager"
-            />
-          </noscript>
-        )}
+
         {children}
         <Scripts />
       </body>
