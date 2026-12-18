@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { formatarData } from "@/lib/content";
 import { getArtigoPorSlug } from "@/lib/artigos";
+import { ServiceCTA } from "@/components/ServiceCTA";
 
 type ArtigoDb = NonNullable<Awaited<ReturnType<typeof getArtigoPorSlug>>>;
 
@@ -134,6 +135,8 @@ function ArtigoPage() {
           className="mt-10 space-y-4 text-[15px] leading-relaxed text-[var(--text-secondary)] [&_a]:text-[color:var(--primary-cyan)] [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--glass-border)] [&_blockquote]:pl-4 [&_code]:rounded [&_code]:bg-[var(--bg-card)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-[13px] [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-[var(--text-primary)] [&_h3]:mt-8 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-[var(--text-primary)][&_li]:ml-4 [&_ol]:list-decimal [&_ol]:pl-4 [&_p]:mt-4 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[var(--bg-card)] [&_pre]:p-4 [&_pre_code]:bg-transparent [&_pre_code]:p-0 [&_strong]:text-[var(--text-primary)] [&_ul]:list-disc [&_ul]:pl-4"
           dangerouslySetInnerHTML={{ __html: artigo.html }}
         />
+
+        <ServiceCTA context={artigo.category} />
 
         <div className="mt-16 border-t border-[var(--glass-border)] pt-8">
           <Link
