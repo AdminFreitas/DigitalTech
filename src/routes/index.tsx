@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import logo from "@/assets/logo-robot.webp";
 import planet from "@/assets/planet.webp";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Globe2 } from "lucide-react";
 import { formatarData } from "@/lib/content";
 import { getArtigos } from "@/lib/artigos";
 import { getNoticias } from "@/lib/noticias";
