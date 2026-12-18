@@ -210,6 +210,10 @@ export function Footer() {
                     disabled={enviando}
                     icon={canal === "whatsapp" ? <MessageCircle className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
                     onAction={async () => {
+                      const form = slot.current?.closest("form");
+                      if (form && !form.reportValidity()) {
+                        throw new Error("Verifique os campos obrigatórios.");
+                      }
                       const ok = await submitInscricao();
                       if (!ok) throw new Error("Inscrição não concluída");
                     }}
