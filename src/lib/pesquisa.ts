@@ -16,7 +16,7 @@ function normalizar(s: string): string {
   return s
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "");
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
 function pontuar(campos: string[], termos: string[]): number {
@@ -36,7 +36,7 @@ function pontuar(campos: string[], termos: string[]): number {
  * pelas funções de servidor abaixo.
  */
 export function pesquisar(texto: string, limite = 8): ResultadoBusca[] {
-  const termos = normalizar(texto).split(/\\s+/).filter(Boolean);
+  const termos = normalizar(texto).split(/\s+/).filter(Boolean);
   if (termos.length === 0) return [];
 
   const candidatos: (ResultadoBusca & { pontos: number })[] = [];
@@ -83,7 +83,7 @@ const SEM_ACENTOS = "aaaaaeeeeiiiiooooouuuuc";
 export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 120))
   .handler(async ({ data: query }) => {
-    const termos = normalizar(query).split(/\\s+/).filter(Boolean);
+    const termos = normalizar(query).split(/\s+/).filter(Boolean);
     if (termos.length === 0) return [];
 
     try {
@@ -134,7 +134,7 @@ export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
 export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 120))
   .handler(async ({ data: query }) => {
-    const termos = normalizar(query).split(/\\s+/).filter(Boolean);
+    const termos = normalizar(query).split(/\s+/).filter(Boolean);
     if (termos.length === 0) return [];
 
     try {
