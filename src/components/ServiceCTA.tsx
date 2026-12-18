@@ -1,4 +1,5 @@
 import { ArrowRight, MessageCircle } from "lucide-react";
+import { GlassActionButton } from "@/components/liquid-glass/glass-action-button";
 import { getServiceContactUrl, trackServiceWhatsAppClick } from "@/lib/contato";
 
 type ServiceCTAProps = {
@@ -23,16 +24,28 @@ export function ServiceCTA({ context = "um projeto de tecnologia" }: ServiceCTAP
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">
         Conheça os serviços de tecnologia ou conte o que precisa desenvolver. A solicitação passa por uma avaliação de escopo e viabilidade.
       </p>
-      <a
-        href={href}
-        onClick={() => isWhatsApp && trackServiceWhatsAppClick(context)}
-        target={isWhatsApp ? "_blank" : undefined}
-        rel={isWhatsApp ? "noopener noreferrer" : undefined}
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--primary-cyan)] px-5 py-3 text-sm font-bold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5"
-      >
-        {isWhatsApp ? "Conversar pelo WhatsApp" : "Entrar em contato"}
-        {isWhatsApp ? <MessageCircle className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
-      </a>
+      {isWhatsApp ? (
+        <GlassActionButton
+          size="lg"
+          material="tinted"
+          className="mt-5 bg-[#25D366] text-[#075E54]"
+          pendingLabel="Abrindo WhatsApp..."
+          successLabel="WhatsApp aberto"
+          errorLabel="Tentar novamente"
+          icon={<MessageCircle className="h-4 w-4" />}
+          onAction={() => {
+            trackServiceWhatsAppClick(context);
+            window.open(href, "_blank", "noopener,noreferrer");
+            return Promise.resolve();
+          }}
+        >
+          Conversar pelo WhatsApp
+        </GlassActionButton>
+      ) : (
+        <a href={href} className="mt-5 inline-flex items-center gap-2 rounded-full bg-[var(--primary-cyan)] px-5 py-3 text-sm font-bold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5">
+          Entrar em contato <ArrowRight className="h-4 w-4" />
+        </a>
+      )}
     </aside>
   );
 }
