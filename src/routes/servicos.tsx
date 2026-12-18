@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowRight,
   Check,
@@ -90,7 +90,7 @@ export const Route = createFileRoute("/servicos")({
   component: ServicosPage,
 });
 
-function ServicosPage() {
+function ServicosPage() {\n  const whatsappLink = (servico: string) => `https://wa.me/5521983333376?text=${encodeURIComponent(`Olá! Tenho interesse em ${servico}. Encontrei o DigitalTech pelo site e gostaria de solicitar uma avaliação.`)}`;
   return (
     <div className="min-h-screen">
       <main>
@@ -113,12 +113,14 @@ function ServicosPage() {
                 Desenvolvimento de sites, automações e soluções tecnológicas para profissionais e negócios que querem trabalhar melhor e fortalecer sua presença digital.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to="/contato"
+                <a
+                  href={whatsappLink("um serviço DigitalTech")}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 rounded-full bg-[var(--primary-cyan)] px-6 py-3 text-sm font-bold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5"
                 >
-                  Solicitar avaliação do projeto <ArrowRight className="h-4 w-4" />
-                </Link>
+                  Solicitar orçamento no WhatsApp <ArrowRight className="h-4 w-4" />
+                </a>
                 <a
                   href="#servicos"
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[var(--glass-border)] px-6 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[color:var(--primary-cyan)]"
@@ -166,12 +168,14 @@ function ServicosPage() {
                       </li>
                     ))}
                   </ul>
-                  <Link
-                    to="/contato"
+                  <a
+                    href={whatsappLink(servico.titulo)}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary-cyan)] transition-colors hover:text-white"
                   >
-                    Conversar sobre este serviço <ArrowRight className="h-4 w-4" />
-                  </Link>
+                    Solicitar orçamento <ArrowRight className="h-4 w-4" />
+                  </a>
                 </article>
               );
             })}
@@ -210,12 +214,14 @@ function ServicosPage() {
                 Envie os detalhes iniciais. Vamos avaliar a necessidade e verificar a melhor forma de atender ao projeto.
               </p>
             </div>
-            <Link
-              to="/contato"
+            <a
+              href={whatsappLink("um projeto personalizado")}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[var(--primary-cyan)] px-6 py-3 text-sm font-bold text-[var(--bg-primary)] transition-transform hover:-translate-y-0.5"
             >
-              Falar sobre meu projeto <MessageCircle className="h-4 w-4" />
-            </Link>
+              Falar pelo WhatsApp <MessageCircle className="h-4 w-4" />
+            </a>
           </div>
         </section>
 
@@ -237,9 +243,9 @@ function ServicosPage() {
               <h3 className="font-semibold text-[var(--text-primary)]">Ainda tem dúvidas?</h3>
               <p className="mt-1 text-sm text-[var(--text-secondary)]">Entre em contato para explicar sua necessidade.</p>
             </div>
-            <Link to="/contato" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary-cyan)] hover:text-white">
-              Acessar contato <ArrowRight className="h-4 w-4" />
-            </Link>
+            <a href="/contato" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--primary-cyan)] hover:text-white">
+              Enviar uma mensagem pelo formulário <ArrowRight className="h-4 w-4" />
+            </a>
           </div>
         </section>
       </main>
