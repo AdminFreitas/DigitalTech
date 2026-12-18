@@ -15,10 +15,10 @@ export const Route = createFileRoute("/ferramentas/")({
         property: "og:description",
         content: "Ferramentas online para desenvolvedores e tarefas do dia a dia.",
       },
-      { property: "og:url", content: "https://digitaltech.digital/ferramentas" },
+      { property: "og:url", content: "https://www.digitaltech.digital/ferramentas" },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/ferramentas" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/ferramentas" }],
   }),
   component: FerramentasPage,
 });

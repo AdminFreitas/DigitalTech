@@ -15,9 +15,9 @@ export const Route = createFileRoute("/projetos/")({
         property: "og:description",
         content: "Diretório de projetos do DigitalTech em construção.",
       },
-      { property: "og:url", content: "https://digitaltech.digital/projetos" },
+      { property: "og:url", content: "https://www.digitaltech.digital/projetos" },
     ],
-    links: [{ rel: "canonical", href: "https://digitaltech.digital/projetos" }],
+    links: [{ rel: "canonical", href: "https://www.digitaltech.digital/projetos" }],
   }),
   component: ProjetosPage,
 });

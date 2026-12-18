@@ -26,7 +26,7 @@ export const Route = createFileRoute("/radar-tech/$id")({
       return { meta: [{ title: "Radar Tech — DIGITALTECH" }] };
     }
 
-    const url = "https://digitaltech.digital/radar-tech/" + params.id;
+    const url = "https://www.digitaltech.digital/radar-tech/" + params.id;
     const published = isoDateTimeRadar(item.data_atualizacao);
     const imagemCapa = urlImagemSegura(
       item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)?.imagem_url,
@@ -73,7 +73,7 @@ export const Route = createFileRoute("/radar-tech/$id")({
             publisher: {
               "@type": "Organization",
               name: "DIGITALTECH",
-              url: "https://digitaltech.digital",
+              url: "https://www.digitaltech.digital",
             },
           }),
         },
