@@ -61,8 +61,7 @@ function PrivacyPage() {
         <Section title="2. Quais dados coletamos">
           <ul className="list-disc pl-5">
             <li>
-              Dados que você nos envia voluntariamente pelo formulário de contato (nome, e-mail,
-              assunto, mensagem).
+              Dados enviados voluntariamente pelo formulário de contato e orçamento (nome, e-mail, telefone/WhatsApp, serviço de interesse e mensagem).
             </li>
             <li>
               Dados técnicos básicos de navegação (endereço IP, user-agent, páginas visitadas)
@@ -73,15 +72,11 @@ function PrivacyPage() {
         </Section>
 
         <Section title="3. Para que usamos">
-          Responder seu contato, melhorar o conteúdo, prevenir abuso e enviar a newsletter (quando
-          solicitado). Nunca vendemos dados.
+          Responder solicitações, avaliar projetos, organizar oportunidades comerciais no CRM, melhorar o conteúdo, prevenir abuso e enviar a newsletter quando solicitada. Nunca vendemos dados.
         </Section>
 
         <Section title="4. Com quem compartilhamos">
-          Apenas com provedores estritamente necessários: hospedagem (GitHub Pages / Cloudflare),
-          CDN, e provedor de formulário (Formspree). Também usamos serviços do Google (Google
-          Analytics, Google Tag Manager e Google Ads), ativados somente após o consentimento do
-          visitante. Todos sob contrato e em conformidade com a LGPD.
+          Apenas com provedores necessários à operação: hospedagem da aplicação, banco de dados Neon para armazenamento dos contatos e CRM, e serviços do Google (Google Analytics, Google Tag Manager e Google Ads), ativados somente após o consentimento do visitante. O formulário de contato não utiliza mais o Formspree.
         </Section>
 
         <Section title="5. Seus direitos (LGPD)">
@@ -103,8 +98,7 @@ function PrivacyPage() {
         </Section>
 
         <Section title="7. Retenção">
-          Mensagens são guardadas pelo tempo necessário para responder e por até 24 meses para
-          histórico. Logs por até 6 meses.
+          Solicitações comerciais e mensagens são armazenadas no banco de dados do DigitalTech pelo tempo necessário ao atendimento e à manutenção do histórico, observados os prazos legais e os pedidos de exclusão aplicáveis. Logs por até 6 meses.
         </Section>
       </main>
     </div>
