@@ -1,8 +1,9 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { Menu as MenuIcon, Search } from "lucide-react";
 import { GlassMenu, GlassMenuContent, GlassMenuItem, GlassMenuSeparator, GlassMenuTrigger } from "@/components/liquid-glass/glass-menu";
 import { SearchModal } from "@/components/SearchModal";
+import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
 
 export function Header() {
   const ref = useRef<HTMLElement>(null);
@@ -19,6 +20,18 @@ export function Header() {
 
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const navigateWithSweep = (event: ReactMouseEvent<HTMLAnchorElement>, href: string) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const played = sweepPage({
+      ...sweepFrom(event.currentTarget, "top"),
+      colors: ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"],
+      work: new Promise((resolve) => window.setTimeout(resolve, 300)),
+      change: () => window.location.assign(href),
+    });
+    if (!played) window.location.assign(href);
+  };
 
   const links = [
     { href: "/noticias", label: "Notícias" },
@@ -53,6 +66,7 @@ export function Header() {
               <li key={l.label}>
                 <a
                   href={l.href}
+                  onClick={(event) => navigateWithSweep(event, l.href)}
                   className="transition-colors duration-300 hover:text-[var(--text-primary)]"
                 >
                   {l.label}

@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { registrarLeadServico } from "@/lib/leads";
+import { MessageCircle } from "lucide-react";
+import { GlassActionButton } from "@/components/liquid-glass/glass-action-button";
 
 const whatsappUrl =
   "https://wa.me/5521983333376?text=" +
@@ -146,9 +148,21 @@ function ContatoPage() {
 
         <div className="mt-10 border-t border-[var(--glass-border)] pt-7">
           <p className="text-sm text-[var(--text-secondary)]">Prefere conversar diretamente?</p>
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-full border border-[var(--glass-border)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] transition-colors hover:border-[color:var(--primary-cyan)]">
+          <GlassActionButton
+            size="lg"
+            material="tinted"
+            className="mt-3 bg-[#25D366] text-[#075E54]"
+            pendingLabel="Abrindo WhatsApp..."
+            successLabel="WhatsApp aberto"
+            errorLabel="Tentar novamente"
+            icon={<MessageCircle className="h-4 w-4" />}
+            onAction={() => {
+              window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+              return Promise.resolve();
+            }}
+          >
             Conversar pelo WhatsApp
-          </a>
+          </GlassActionButton>
         </div>
       </main>
     </div>
