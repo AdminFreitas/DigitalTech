@@ -208,10 +208,11 @@ const svg = { viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', stroke
 const Lens = () => (
   <span
     aria-hidden="true"
-    className="relative grid size-7 shrink-0 place-items-center overflow-hidden rounded-full border border-white/35 bg-[linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.10)_48%,rgba(0,212,255,.18))] shadow-[inset_0_1px_1px_rgba(255,255,255,.72),inset_0_-1px_2px_rgba(0,70,110,.16),0_2px_8px_rgba(0,0,0,.18)] backdrop-blur-xl transition-[border-color,box-shadow] duration-200 group-hover/lens:border-white/60 group-hover/lens:shadow-[inset_0_1px_1px_rgba(255,255,255,.85),0_0_12px_rgba(0,212,255,.24)]"
+    className="relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full border border-white/55 bg-[radial-gradient(ellipse_at_28%_18%,rgba(255,255,255,.82),rgba(255,255,255,.34)_22%,rgba(110,205,255,.18)_52%,rgba(8,38,68,.48)_100%)] shadow-[inset_0_1.5px_2px_rgba(255,255,255,.9),inset_0_-2px_4px_rgba(0,25,55,.38),0_0_0_1px_rgba(0,212,255,.2),0_3px_10px_rgba(0,0,0,.28),0_0_14px_rgba(0,212,255,.18)] backdrop-blur-2xl transition-all duration-300 group-hover/lens:border-cyan-100/90 group-hover/lens:shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),inset_0_-2px_4px_rgba(0,25,55,.3),0_0_0_1px_rgba(0,212,255,.42),0_0_20px_rgba(0,212,255,.48)]"
   >
-    <span className="pointer-events-none absolute inset-[1px] rounded-full bg-[radial-gradient(ellipse_at_30%_16%,rgba(255,255,255,.78),transparent_48%)]" />
-    <svg {...svg} className="relative size-[16px] opacity-90 drop-shadow-[0_1px_1px_rgba(0,0,0,.35)]">
+    <span className="pointer-events-none absolute -inset-1 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,.55),transparent_34%,rgba(0,212,255,.2)_62%,transparent_78%)]" />
+    <span className="pointer-events-none absolute left-[5px] top-[3px] h-[9px] w-[17px] -rotate-[28deg] rounded-full bg-white/55 blur-[2px]" />
+    <svg {...svg} className="relative size-[17px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,.75)]">
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>
