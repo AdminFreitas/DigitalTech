@@ -135,7 +135,10 @@ function ArtigoPage() {
                   </span>
                 )}
                 {artigo.imageSource && (
-                  <span>{artigo.imageAuthor ? " · " : ""}Fonte: {artigo.imageSource}</span>
+                  <span>
+                    {artigo.imageAuthor ? " · " : ""}
+                    Fonte: {artigo.imageSource}
+                  </span>
                 )}
               </figcaption>
             )}
