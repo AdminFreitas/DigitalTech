@@ -14,6 +14,8 @@ type ArtigoView = {
   readTime: string;
   html: string;
   imageUrl: string | null;
+  imageAlt: string | null;
+  imageSource: string | null;
   imageAuthor: string | null;
   imageAuthorLink: string | null;
 };
@@ -33,6 +35,8 @@ function mapArtigo(row: ArtigoDb): ArtigoView {
     readTime: typeof tempo === "number" ? `${tempo} min` : String(tempo ?? ""),
     html: String(row.conteudo_html ?? ""),
     imageUrl: row.imagem_url ?? null,
+    imageAlt: row.imagem_alt ?? null,
+    imageSource: row.imagem_fonte ?? null,
     imageAuthor: row.imagem_autor ?? null,
     imageAuthorLink: row.imagem_link ?? null,
   };
@@ -108,23 +112,30 @@ function ArtigoPage() {
           <figure className="mt-8">
             <img
               src={artigo.imageUrl}
-              alt={artigo.title}
+              alt={artigo.imageAlt || artigo.title}
               className="w-full rounded-2xl object-cover"
             />
-            {artigo.imageAuthor && (
+            {(artigo.imageAuthor || artigo.imageSource) && (
               <figcaption className="mt-2 text-[12px] text-[var(--text-secondary)]">
-                Foto por{" "}
-                {artigo.imageAuthorLink ? (
-                  <a
-                    href={artigo.imageAuthorLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline"
-                  >
-                    {artigo.imageAuthor}
-                  </a>
-                ) : (
-                  artigo.imageAuthor
+                {artigo.imageAuthor && (
+                  <span>
+                    Crédito:{" "}
+                    {artigo.imageAuthorLink ? (
+                      <a
+                        href={artigo.imageAuthorLink}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline"
+                      >
+                        {artigo.imageAuthor}
+                      </a>
+                    ) : (
+                      artigo.imageAuthor
+                    )}
+                  </span>
+                )}
+                {artigo.imageSource && (
+                  <span>{artigo.imageAuthor ? " · " : ""}Fonte: {artigo.imageSource}</span>
                 )}
               </figcaption>
             )}
