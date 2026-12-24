@@ -41,7 +41,9 @@ export function NewsCardGrande({ n }: { n: Noticia }) {
         <h2 className="font-display font-bold text-[var(--text-primary)] text-[17px] leading-snug group-hover:text-[color:var(--primary-cyan)] transition-colors">
           {n.titulo}
         </h2>
-        <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">{n.resumo}</p>
+        <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">
+          {n.resumo}
+        </p>
         <div className="mt-3 flex items-center gap-2 text-xs text-[var(--text-muted)]">
           <time dateTime={n.dataISO}>{n.data}</time>
           {tempoLeitura && (
