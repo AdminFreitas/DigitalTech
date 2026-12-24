@@ -41,13 +41,16 @@ export const Route = createFileRoute("/sitemap.xml")({
           { path: "/termos", changefreq: "yearly", priority: "0.3" },
           { path: "/politica-de-privacidade", changefreq: "yearly", priority: "0.3" },
           { path: "/radar-tech", changefreq: "daily", priority: "0.8" },
+          { path: "/investigacao-digital", changefreq: "daily", priority: "0.8" },
         ];
 
         try {
-          const [artigos, noticias, radar] = await Promise.all([
+          const [artigos, noticias, radar, investigacoes, subcategorias] = await Promise.all([
             sql`SELECT slug, data_publicacao FROM artigos WHERE status = 'publicado' AND slug IS NOT NULL`,
             sql`SELECT slug, data_publicacao FROM noticias WHERE status = 'publicado' AND slug IS NOT NULL`,
             sql`SELECT id::text AS id, data_atualizacao FROM radar_updates WHERE status = 'aprovado'`,
+            sql`SELECT a.slug, a.data_publicacao FROM artigos a JOIN categorias c ON c.id=a.categoria_id JOIN categorias p ON p.id=c.parent_id WHERE a.status='publicado' AND p.slug='investigacao-digital' AND a.slug IS NOT NULL`,
+            sql`SELECT c.slug FROM categorias c JOIN categorias p ON p.id=c.parent_id WHERE p.slug='investigacao-digital' AND c.ativo=true AND EXISTS (SELECT 1 FROM artigos a WHERE a.categoria_id=c.id AND a.status='publicado')`,
           ]);
 
           for (const row of artigos) {
@@ -66,6 +69,14 @@ export const Route = createFileRoute("/sitemap.xml")({
               changefreq: "weekly",
               priority: "0.6",
             });
+          }
+
+          for (const row of investigacoes) {
+            entries.push({ path: '/investigacao-digital/' + encodeURIComponent(String(row.slug)), lastmod: dateOnly(row.data_publicacao), changefreq: 'monthly', priority: '0.7' });
+          }
+
+          for (const row of subcategorias) {
+            entries.push({ path: '/investigacao-digital/' + encodeURIComponent(String(row.slug)), changefreq: 'weekly', priority: '0.6' });
           }
 
           for (const row of radar) {
