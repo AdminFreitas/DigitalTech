@@ -84,14 +84,6 @@ export const Route = createFileRoute("/sitemap.xml")({
             });
           }
 
-          for (const row of subcategorias) {
-            entries.push({
-              path: "/investigacao-digital/" + encodeURIComponent(String(row.slug)),
-              changefreq: "weekly",
-              priority: "0.6",
-            });
-          }
-
           for (const row of radar) {
             entries.push({
               path: "/radar-tech/" + encodeURIComponent(String(row.id)),
