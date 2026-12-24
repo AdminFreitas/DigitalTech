@@ -8,7 +8,7 @@
     "dev": "vite dev",
     "build": "vite build && npm run typecheck && npm run lint:targeted",
     "typecheck": "tsc --noEmit",
-    "lint:targeted": "eslint src/components/Header.tsx src/lib/content.ts src/lib/pesquisa.ts src/lib/radar.ts src/routes/radar/index.tsx 'src/routes/radar/$id.tsx' && eslint --rule 'prettier/prettier: off' src/components/liquid-glass/glass-search.tsx",
+    "lint:targeted": "eslint src/components/Header.tsx src/lib/content.ts src/lib/pesquisa.ts src/lib/radar.ts src/routes/radar/index.tsx 'src/routes/radar/$id.tsx' && eslint --rule 'prettier/prettier: off' src/components/liquid-glass/glass-search.tsx src/routes/__root.tsx",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
