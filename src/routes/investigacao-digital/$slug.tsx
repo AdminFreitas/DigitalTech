@@ -175,6 +175,7 @@ function Page() {
                   key={item.id}
                   to="/investigacao-digital/$slug"
                   params={{ slug: item.slug }}
+                  search={{ pagina: 1 }}
                   className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] hover:border-[#8b7cff]/60"
                 >
                   {item.imagem_url && (
@@ -242,8 +243,8 @@ function Page() {
     <article className="min-h-screen bg-[var(--bg-primary)] px-6 pb-24 pt-28 text-[var(--text-primary)]">
       <div className="mx-auto max-w-3xl">
         <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-muted)]">
-          <Link to="/investigacao-digital">Investigação Digital</Link> /{" "}
-          <Link to="/investigacao-digital/$slug" params={{ slug: item.subcategoria_slug }}>
+          <Link to="/investigacao-digital" search={{ pagina: 1 }}>Investigação Digital</Link> /{" "}
+          <Link to="/investigacao-digital/$slug" params={{ slug: item.subcategoria_slug }} search={{ pagina: 1 }}>
             {item.subcategoria}
           </Link>
         </nav>
