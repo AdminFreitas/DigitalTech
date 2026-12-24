@@ -72,11 +72,20 @@ export const Route = createFileRoute("/sitemap.xml")({
           }
 
           for (const row of investigacoes) {
-            entries.push({ path: '/investigacao-digital/' + encodeURIComponent(String(row.slug)), lastmod: dateOnly(row.data_publicacao), changefreq: 'monthly', priority: '0.7' });
+            entries.push({
+              path: "/investigacao-digital/" + encodeURIComponent(String(row.slug)),
+              lastmod: dateOnly(row.data_publicacao),
+              changefreq: "monthly",
+              priority: "0.7",
+            });
           }
 
           for (const row of subcategorias) {
-            entries.push({ path: '/investigacao-digital/' + encodeURIComponent(String(row.slug)), changefreq: 'weekly', priority: '0.6' });
+            entries.push({
+              path: "/investigacao-digital/" + encodeURIComponent(String(row.slug)),
+              changefreq: "weekly",
+              priority: "0.6",
+            });
           }
 
           for (const row of radar) {
