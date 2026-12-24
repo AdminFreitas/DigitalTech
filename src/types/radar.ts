@@ -6,7 +6,6 @@ export interface RadarUpdateSummary {
   classificacao: string;
   data_atualizacao: string | Date;
   imagem_url?: string | null;
-  imagem_alt?: string | null;
 }
 
 export interface RadarEvidence {
@@ -14,15 +13,15 @@ export interface RadarEvidence {
   titulo?: string | null;
   fonte?: string | null;
   data_fonte?: string | null;
-  tipo?: string | null;
-  produto?: string | null;
   imagem_url?: string | null;
+  produto?: string | null;
   imagem_alt?: string | null;
   imagem_fonte?: string | null;
   imagem_autor?: string | null;
   imagem_credito_url?: string | null;
   imagem_licenca?: string | null;
   imagem_licenca_url?: string | null;
+  tipo?: string | null;
 }
 
 export interface RadarUpdateDetail extends RadarUpdateSummary {
