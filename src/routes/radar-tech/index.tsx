@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRadarUpdates } from "@/lib/radar";
 import { RadarCard } from "@/components/radar/RadarCard";
+import type { RadarUpdateSummary } from "@/types/radar";
 import {
   formatarDataRadar,
   isoDateTimeRadar,
