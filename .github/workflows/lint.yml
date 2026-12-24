@@ -69,9 +69,9 @@ jobs:
 
           if [[ "${glass_search_changed}" == true ]]; then
             # This legacy file already has repository-baseline Prettier violations.
-            # Keep all other ESLint rules active for it; changed lines are also checked by git diff --check.
             npx eslint --rule 'prettier/prettier: off' src/components/liquid-glass/glass-search.tsx
           fi
+
 
           git diff --check "${BASE_SHA}" "${HEAD_SHA}"
 
