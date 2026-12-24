@@ -8,7 +8,6 @@ type LeadServico = {
   mensagem: string;
   consentimento: boolean;
   website?: string;
-  requestId: string;
 };
 
 export const registrarLeadServico = createServerFn({ method: "POST" })
@@ -19,7 +18,6 @@ export const registrarLeadServico = createServerFn({ method: "POST" })
     const servico = String(data.servico ?? "").trim();
     const mensagem = String(data.mensagem ?? "").trim();
     const website = String(data.website ?? "").trim();
-    const requestId = String(data.requestId ?? "");
 
     if (website) return { nome, email, telefone, servico, mensagem, consentimento: true, website, requestId };
     if (nome.length < 2 || nome.length > 80) throw new Error("Informe um nome válido.");
@@ -28,10 +26,7 @@ export const registrarLeadServico = createServerFn({ method: "POST" })
     if (servico.length < 2 || servico.length > 120) throw new Error("Selecione o serviço de interesse.");
     if (mensagem.length < 10 || mensagem.length > 3000) throw new Error("A mensagem deve ter entre 10 e 3.000 caracteres.");
     if (!data.consentimento) throw new Error("É necessário autorizar o uso dos dados para responder à solicitação.");
-    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(requestId)) {
-      throw new Error("Identificador de envio inválido.");
-    }
-    return { nome, email, telefone, servico, mensagem, consentimento: true, website: "", requestId };
+    return { nome, email, telefone, servico, mensagem, consentimento: true, website: "" };
   })
   .handler(async ({ data }) => {
     if (data.website) return { ok: true };
@@ -39,6 +34,7 @@ export const registrarLeadServico = createServerFn({ method: "POST" })
     const apiKey = process.env.LEADS_WEBHOOK_API_KEY?.trim();
     if (!apiBase || !apiKey) throw new Error("O formulário está temporariamente indisponível. Tente novamente mais tarde.");
 
+    const requestId = crypto.randomUUID();
     let response: Response;
     try {
       response = await fetch(`${apiBase}/api/central/webhooks/site/lead`, {

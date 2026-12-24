@@ -29,9 +29,15 @@ export const Route = createFileRoute("/radar-tech/$id")({
     const url = "https://www.digitaltech.digital/radar-tech/" + params.id;
     const published = isoDateTimeRadar(item.data_atualizacao);
     const imagemCapa = urlImagemSegura(
-      item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url
-        && e.imagem_autor?.trim() && urlImagemSegura(e.imagem_credito_url)
-        && e.imagem_licenca?.trim() && urlImagemSegura(e.imagem_licenca_url))?.imagem_url,
+      item.evidencias?.find(
+        (e) =>
+          e.tipo === "imagem_item_visual" &&
+          e.imagem_url &&
+          e.imagem_autor?.trim() &&
+          urlImagemSegura(e.imagem_credito_url) &&
+          e.imagem_licenca?.trim() &&
+          urlImagemSegura(e.imagem_licenca_url),
+      )?.imagem_url,
     );
     return {
       meta: [
@@ -112,11 +118,14 @@ function RadarTechDetailPage() {
 
   const evidencias = Array.isArray(item.evidencias) ? item.evidencias : [];
   const imagens = evidencias
-    .filter((e) => e.tipo === "imagem_item_visual"
-      && Boolean(e.imagem_autor?.trim())
-      && Boolean(e.imagem_licenca?.trim())
-      && Boolean(urlImagemSegura(e.imagem_credito_url))
-      && Boolean(urlImagemSegura(e.imagem_licenca_url)))
+    .filter(
+      (e) =>
+        e.tipo === "imagem_item_visual" &&
+        Boolean(e.imagem_autor?.trim()) &&
+        Boolean(e.imagem_licenca?.trim()) &&
+        Boolean(urlImagemSegura(e.imagem_credito_url)) &&
+        Boolean(urlImagemSegura(e.imagem_licenca_url)),
+    )
     .map((e) => ({ ...e, imagemSegura: urlImagemSegura(e.imagem_url) }))
     .filter((e) => Boolean(e.imagemSegura));
   const fontes = Array.isArray(item.fontes) ? item.fontes : [];

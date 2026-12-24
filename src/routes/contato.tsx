@@ -47,7 +47,6 @@ function ContatoPage() {
           mensagem: String(dados.get("mensagem") ?? ""),
           consentimento: dados.get("consentimento") === "on",
           website: String(dados.get("website") ?? ""),
-          requestId: crypto.randomUUID(),
         },
       });
       if (resultado.ok) {

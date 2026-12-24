@@ -53,7 +53,11 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
         >
           Atualizado em {formatarDataRadar(item.data_atualizacao)}
         </time>
-        {imagem && <span className="mt-2 block text-[11px] text-[var(--text-muted)]">Crédito e licença disponíveis na análise completa</span>}
+        {imagem && (
+          <span className="mt-2 block text-[11px] text-[var(--text-muted)]">
+            Crédito e licença disponíveis na análise completa
+          </span>
+        )}
         <span className="mt-4 inline-flex text-sm font-medium text-[color:var(--primary-cyan)]">
           Ver análise →
         </span>
