@@ -128,3 +128,28 @@ export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(
   });
   
 });
+export const pesquisarCategorias = createServerFn({ method: "GET" })
+  .validator((query: string) => query.trim().slice(0, 100))
+  .handler(async ({ data: query }) => {
+    if (query.length < 2) return [];
+    const term = `%${query.replace(/[\\\\%_]/g, "\\\\$&")} %`.replace(" %", "%");
+    const rows = await sql`
+      SELECT c.nome, c.slug, c.descricao, p.nome AS categoria_pai
+      FROM categorias c
+      LEFT JOIN categorias p ON p.id = c.parent_id
+      WHERE c.ativo = true
+        AND (
+          c.nome ILIKE ${term}
+          OR c.slug ILIKE ${term}
+          OR COALESCE(c.descricao, '') ILIKE ${term}
+          OR COALESCE(p.nome, '') ILIKE ${term}
+        )
+      ORDER BY (c.parent_id IS NULL) DESC, c.nome
+      LIMIT 12
+    `;
+    return rows.map((row) => ({
+      titulo: String(row.nome),
+      resumo: row.categoria_pai ? `${row.categoria_pai} · ${String(row.descricao ?? "Editorias e conteúdos relacionados.")}` : String(row.descricao ?? "Editorias e conteúdos relacionados."),
+      url: "/categorias/" + String(row.slug),
+    }));
+  });
