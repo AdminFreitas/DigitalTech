@@ -124,9 +124,17 @@ function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
-        <Link to="/servicos" className="group relative block overflow-hidden rounded-3xl border border-cyan-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(0,212,255,.2),transparent_45%),linear-gradient(120deg,#101b31,#0b1020)] p-7 transition hover:border-cyan-300/60 md:p-10">
-          <div className="max-w-3xl"><p className="text-[10px] font-bold uppercase tracking-[.24em] text-cyan-200">Soluções digitais</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Serviços DigitalTech</h2><p className="mt-3 text-sm leading-6 text-white/70 md:text-base">Tecnologia aplicada para melhorar sua presença digital, produtividade e operação.</p><span className="mt-5 inline-flex rounded-lg border border-cyan-200/40 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100 transition group-hover:bg-cyan-300/20">Conhecer serviços →</span></div>
-          <span aria-hidden="true" className="absolute -bottom-12 -right-3 hidden font-display text-[180px] font-black leading-none text-cyan-200/[.06] md:block">DT</span>
+        <Link to="/servicos" className="group grid overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0b1425] transition hover:border-cyan-300/60 md:min-h-[270px] md:grid-cols-[1.05fr_.95fr]">
+          <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-10">
+            <p className="text-[10px] font-bold uppercase tracking-[.24em] text-cyan-200">Soluções digitais</p>
+            <h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Serviços DigitalTech</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-white/75 md:text-base">Criação de sites, aplicativos, sistemas web e CRM para organizar processos, atender clientes e fortalecer negócios.</p>
+            <span className="mt-5 inline-flex rounded-lg border border-cyan-200/40 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100 transition group-hover:bg-cyan-300/20">Conhecer serviços →</span>
+          </div>
+          <div className="relative min-h-[190px] overflow-hidden md:min-h-full">
+            <img src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_900,h_520,q_auto,f_auto/v1798142471/digitaltech/homepage/digitaltech/homepage/servicos-digitaltech-workspace.webp" alt="Exemplos de sites, aplicativos, painéis de gestão e CRM desenvolvidos como soluções digitais" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#0b1425] via-[#0b1425]/35 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[#0b1425]/10 md:to-[#0b1425]/20" />
+          </div>
         </Link>
       </section>
 
