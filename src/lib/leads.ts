@@ -12,27 +12,54 @@ type LeadServico = {
 
 export const registrarLeadServico = createServerFn({ method: "POST" })
   .validator((data: LeadServico) => {
-    const nome = String(data.nome ?? "").trim();
+    const nome = String(data.nome ?? "")
+      .trim();
     const email = String(data.email ?? "").trim().toLowerCase();
-    const telefone = String(data.telefone ?? "").replace(/\D/g, "").slice(0, 15);
+    const telefone = String(data.telefone ?? "")
+      .replace(/\D/g, "")
+      .slice(0, 15);
     const servico = String(data.servico ?? "").trim();
     const mensagem = String(data.mensagem ?? "").trim();
     const website = String(data.website ?? "").trim();
 
     if (website) return { nome, email, telefone, servico, mensagem, consentimento: true, website, requestId };
-    if (nome.length < 2 || nome.length > 80) throw new Error("Informe um nome válido.");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) throw new Error("Informe um e-mail válido.");
-    if (telefone && !/^\d{10,15}$/.test(telefone)) throw new Error("Informe um WhatsApp válido.");
-    if (servico.length < 2 || servico.length > 120) throw new Error("Selecione o serviço de interesse.");
-    if (mensagem.length < 10 || mensagem.length > 3000) throw new Error("A mensagem deve ter entre 10 e 3.000 caracteres.");
-    if (!data.consentimento) throw new Error("É necessário autorizar o uso dos dados para responder à solicitação.");
-    return { nome, email, telefone, servico, mensagem, consentimento: true, website: "" };
+    if (nome.length < 2 || nome.length > 80) {
+      throw new Error("Informe um nome válido.");
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+      throw new Error("Informe um e-mail válido.");
+    }
+    if (telefone && !/^\d{10,15}$/.test(telefone)) {
+      throw new Error("Informe um WhatsApp válido.");
+    }
+    if (servico.length < 2 || servico.length > 120) {
+      throw new Error("Selecione o serviço de interesse.");
+    }
+    if (mensagem.length < 10 || mensagem.length > 3000) {
+      throw new Error("A mensagem deve ter entre 10 e 3.000 caracteres.");
+    }
+    if (!data.consentimento) {
+      throw new Error("É necessário autorizar o uso dos dados para responder à solicitação.");
+    }
+    return {
+      nome,
+      email,
+      telefone,
+      servico,
+      mensagem,
+      consentimento: true,
+      website: "",
+    };
   })
   .handler(async ({ data }) => {
     if (data.website) return { ok: true };
     const apiBase = process.env.DIGITALTECH_CENTRAL_API_URL?.trim().replace(/\/+$/, "");
     const apiKey = process.env.LEADS_WEBHOOK_API_KEY?.trim();
-    if (!apiBase || !apiKey) throw new Error("O formulário está temporariamente indisponível. Tente novamente mais tarde.");
+    if (!apiBase || !apiKey) {
+      throw new Error(
+        "O formulário está temporariamente indisponível. Tente novamente mais tarde.",
+      );
+    }
 
     const requestId = crypto.randomUUID();
     let response: Response;
