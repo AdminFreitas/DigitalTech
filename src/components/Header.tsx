@@ -10,7 +10,12 @@ import {
 } from "@/components/liquid-glass/glass-menu";
 import { GlassSearch, type GlassSearchLayer } from "@/components/liquid-glass/glass-search";
 import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
-import { pesquisar, pesquisarRadar } from "@/lib/pesquisa";
+import {
+  pesquisar,
+  pesquisarArtigosBanco,
+  pesquisarNoticiasBanco,
+  pesquisarRadar,
+} from "@/lib/pesquisa";
 
 const SWEEP_COLORS = ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"];
 
@@ -45,27 +50,33 @@ export function Header() {
         value: "articles",
         label: "Artigos",
         icon: <BookOpen />,
-        search: async (query) =>
-          pesquisar(query, 100)
-            .filter((item) => item.tipo === "Artigo")
-            .map((item) => ({
-              value: item.url,
-              label: item.titulo,
-              description: item.resumo,
-            })),
+        search: async (query, signal) => {
+          const [locais, publicados] = await Promise.all([
+            Promise.resolve(pesquisar(query, 100).filter((item) => item.tipo === "Artigo")),
+            pesquisarArtigosBanco({ data: query }),
+          ]);
+          if (signal.aborted) return [];
+          const unicos = new Map([...locais, ...publicados].map((item) => [item.url, item]));
+          return [...unicos.values()].map((item) => ({
+            value: item.url,
+            label: item.titulo,
+            description: item.resumo,
+          }));
+        },
       },
       {
         value: "news",
         label: "Notícias",
         icon: <Newspaper />,
-        search: async (query) =>
-          pesquisar(query, 100)
-            .filter((item) => item.tipo === "Notícia")
-            .map((item) => ({
-              value: item.url,
-              label: item.titulo,
-              description: item.resumo,
-            })),
+        search: async (query, signal) => {
+          const results = await pesquisarNoticiasBanco({ data: query });
+          if (signal.aborted) return [];
+          return results.map((item) => ({
+            value: item.url,
+            label: item.titulo,
+            description: item.resumo,
+          }));
+        },
       },
       {
         value: "radar",

@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { sql } from "@/lib/db";
-import { listarArtigos } from "@/lib/content";
-import { NOTICIAS } from "@/components/noticias/dados";
+import { listarArtigosParaBusca } from "@/lib/content";
 import { FERRAMENTAS } from "@/lib/ferramentas-lista";
 
 export type TipoResultado = "Artigo" | "Ferramenta" | "Notícia" | "Radar Tech";
@@ -17,26 +16,28 @@ function normalizar(s: string): string {
   return s
     .toLowerCase()
     .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, ""); // remove acentos — "codigo" acha "código"
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
-// Pontuação simples: título pesa mais que resumo. É o mesmo princípio já
-// usado na busca de /noticias/busca — título > resumo > categoria.
-function pontuar(titulo: string, resumo: string, termos: string[]): number {
-  const t = normalizar(titulo);
-  const r = normalizar(resumo);
-  let pontos = 0;
+function pontuar(campos: string[], termos: string[]): number {
+  const valores = campos.map(normalizar);
+  let total = 0;
+
   for (const termo of termos) {
-    if (t.includes(termo)) pontos += 3;
-    if (r.includes(termo)) pontos += 1;
+    for (const [index, valor] of valores.entries()) {
+      if (valor.includes(termo)) {
+        total += index === 0 ? 5 : index === 1 ? 2 : 1;
+      }
+    }
   }
-  return pontos;
+
+  return total;
 }
 
 /**
- * Busca única do site — usada tanto pelo SearchModal (cabeçalho) quanto
- * pela caixa de busca da home. Reúne artigos, notícias e ferramentas,
- * pontua por relevância e devolve uma lista padronizada e ordenada.
+ * Pesquisa nos artigos Markdown versionados no site (incluindo o corpo integral)
+ * e no catálogo de ferramentas. Conteúdo editorial publicado no Neon é consultado
+ * pelas funções de servidor abaixo.
  */
 export function pesquisar(texto: string, limite = 8): ResultadoBusca[] {
   const termos = normalizar(texto).split(/\s+/).filter(Boolean);
@@ -44,40 +45,27 @@ export function pesquisar(texto: string, limite = 8): ResultadoBusca[] {
 
   const candidatos: (ResultadoBusca & { pontos: number })[] = [];
 
-  for (const a of listarArtigos()) {
-    const pontos = pontuar(a.title, a.excerpt, termos);
+  for (const artigo of listarArtigosParaBusca()) {
+    const pontos = pontuar([artigo.title, artigo.excerpt, artigo.category, artigo.content], termos);
     if (pontos > 0) {
       candidatos.push({
         tipo: "Artigo",
-        titulo: a.title,
-        resumo: a.excerpt,
-        url: `/artigos/${a.slug}`,
+        titulo: artigo.title,
+        resumo: artigo.excerpt,
+        url: `/artigos/${artigo.slug}`,
         pontos,
       });
     }
   }
 
-  for (const n of NOTICIAS) {
-    const pontos = pontuar(n.titulo, n.resumo, termos);
-    if (pontos > 0) {
-      candidatos.push({
-        tipo: "Notícia",
-        titulo: n.titulo,
-        resumo: n.resumo,
-        url: `/noticias/${n.slug}`,
-        pontos,
-      });
-    }
-  }
-
-  for (const f of FERRAMENTAS) {
-    const pontos = pontuar(f.name, f.desc, termos);
+  for (const ferramenta of FERRAMENTAS) {
+    const pontos = pontuar([ferramenta.name, ferramenta.desc], termos);
     if (pontos > 0) {
       candidatos.push({
         tipo: "Ferramenta",
-        titulo: f.name,
-        resumo: f.desc,
-        url: f.to,
+        titulo: ferramenta.name,
+        resumo: ferramenta.desc,
+        url: ferramenta.to,
         pontos,
       });
     }
@@ -85,30 +73,137 @@ export function pesquisar(texto: string, limite = 8): ResultadoBusca[] {
 
   return candidatos
     .sort((a, b) => b.pontos - a.pontos)
-    .slice(0, limite)
-    .map(({ pontos, ...resto }) => resto);
+    .slice(0, Math.max(1, limite))
+    .map(({ pontos: _pontos, ...resultado }) => resultado);
 }
+
+const ACENTOS = "áàâãäéèêëíìîïóòôõöúùûüç";
+const SEM_ACENTOS = "aaaaaeeeeiiiiooooouuuuc";
+
+/** Pesquisa o corpo integral dos artigos efetivamente publicados no Neon. */
+export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
+  .validator((query: string) => query.trim().slice(0, 120))
+  .handler(async ({ data: query }) => {
+    const termos = normalizar(query).split(/\s+/).filter(Boolean);
+    if (termos.length === 0) return [];
+
+    try {
+      const rows = await sql`
+        SELECT
+          a.slug,
+          a.titulo,
+          a.resumo,
+          c.nome AS categoria,
+          a.data_publicacao,
+          (
+            SELECT COUNT(*)
+            FROM unnest(${termos}::text[]) AS t(termo)
+            WHERE translate(lower(COALESCE(a.titulo, '')), ${ACENTOS}, ${SEM_ACENTOS})
+              LIKE '%' || termo || '%'
+          ) AS relevancia
+        FROM artigos a
+        LEFT JOIN categorias c ON c.id = a.categoria_id
+        WHERE a.status = 'publicado'
+          AND NOT EXISTS (
+            SELECT 1
+            FROM unnest(${termos}::text[]) AS t(termo)
+            WHERE translate(lower(concat_ws(' ',
+              a.titulo,
+              a.resumo,
+              a.conteudo_md,
+              regexp_replace(COALESCE(a.conteudo_html, ''), '<[^>]*>', ' ', 'g'),
+              c.nome
+            )), ${ACENTOS}, ${SEM_ACENTOS}) NOT LIKE '%' || termo || '%'
+          )
+        ORDER BY relevancia DESC, a.data_publicacao DESC
+        LIMIT 12
+      `;
+
+      return rows.map((row) => ({
+        tipo: "Artigo" as const,
+        titulo: String(row.titulo ?? ""),
+        resumo: String(row.resumo ?? ""),
+        url: "/artigos/" + String(row.slug ?? ""),
+      }));
+    } catch (error) {
+      console.error("Falha na pesquisa de artigos publicados:", error);
+      return [];
+    }
+  });
+
+/** Pesquisa título, resumo e corpo integral das notícias publicadas no Neon. */
+export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
+  .validator((query: string) => query.trim().slice(0, 120))
+  .handler(async ({ data: query }) => {
+    const termos = normalizar(query).split(/\s+/).filter(Boolean);
+    if (termos.length === 0) return [];
+
+    try {
+      const rows = await sql`
+        SELECT
+          n.slug,
+          n.titulo,
+          n.resumo,
+          n.data_publicacao,
+          (
+            SELECT COUNT(*)
+            FROM unnest(${termos}::text[]) AS t(termo)
+            WHERE translate(lower(COALESCE(n.titulo, '')), ${ACENTOS}, ${SEM_ACENTOS})
+              LIKE '%' || termo || '%'
+          ) AS relevancia
+        FROM noticias n
+        LEFT JOIN categorias c ON c.id = n.categoria_id
+        WHERE n.status = 'publicado'
+          AND NOT EXISTS (
+            SELECT 1
+            FROM unnest(${termos}::text[]) AS t(termo)
+            WHERE translate(lower(concat_ws(' ',
+              n.titulo,
+              n.resumo,
+              n.conteudo_md,
+              regexp_replace(COALESCE(n.conteudo_html, ''), '<[^>]*>', ' ', 'g'),
+              c.nome
+            )), ${ACENTOS}, ${SEM_ACENTOS}) NOT LIKE '%' || termo || '%'
+          )
+        ORDER BY relevancia DESC, n.data_publicacao DESC
+        LIMIT 12
+      `;
+
+      return rows.map((row) => ({
+        tipo: "Notícia" as const,
+        titulo: String(row.titulo ?? ""),
+        resumo: String(row.resumo ?? ""),
+        url: "/noticias/" + String(row.slug ?? ""),
+      }));
+    } catch (error) {
+      console.error("Falha na pesquisa de notícias publicadas:", error);
+      return [];
+    }
+  });
 
 /** Pesquisa atualizações públicas do Radar no servidor, respeitando o status editorial. */
 export const pesquisarRadar = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 120))
   .handler(async ({ data: query }) => {
-    if (query.length < 2) return [];
+    const termos = normalizar(query).split(/\s+/).filter(Boolean);
+    if (termos.length === 0) return [];
 
     try {
-      const pattern = "%" + query + "%";
       const rows = await sql`
         SELECT id::text AS id, title, resumo
         FROM radar_updates
         WHERE status = 'aprovado'
-          AND (
-            title ILIKE ${pattern}
-            OR resumo ILIKE ${pattern}
-            OR categoria ILIKE ${pattern}
-            OR topic ILIKE ${pattern}
+          AND NOT EXISTS (
+            SELECT 1
+            FROM unnest(${termos}::text[]) AS t(termo)
+            WHERE translate(
+              lower(concat_ws(' ', title, resumo, categoria, topic, descricao)),
+              ${ACENTOS},
+              ${SEM_ACENTOS}
+            ) NOT LIKE '%' || termo || '%'
           )
         ORDER BY data_atualizacao DESC, id DESC
-        LIMIT 5
+        LIMIT 8
       `;
 
       return rows.map((row) => ({
