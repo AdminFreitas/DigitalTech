@@ -39,5 +39,7 @@ jobs:
           'src/routes/investigacao-digital/$slug.tsx'
           src/routes/__root.tsx
           src/components/Header.tsx
+      - name: Test reading-time normalization
+        run: npm run test:unit
       - name: Run ESLint
         run: npm run lint
