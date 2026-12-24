@@ -46,6 +46,7 @@ jobs:
           src/components/noticias/NewsCard.tsx
           src/lib/artigos.ts
           src/lib/reading-time.ts
+          src/routes/index.tsx
       - name: Test reading-time normalization
         run: npm run test:unit
       - name: Run ESLint
