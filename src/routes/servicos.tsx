@@ -47,6 +47,22 @@ const servicos = [
   },
   {
     numero: "05",
+    titulo: "CRM e organização comercial",
+    resumo: "Ferramentas para organizar clientes, oportunidades, atendimentos e processos de vendas.",
+    itens: ["Cadastro e histórico de clientes", "Funil de oportunidades", "Painéis e relatórios", "Automação de tarefas comerciais"],
+    icone: Workflow,
+    destaque: true,
+  },
+  {
+    numero: "06",
+    titulo: "Chatbots e aplicativos",
+    resumo: "Experiências digitais para atender, orientar e aproximar seu negócio das pessoas.",
+    itens: ["Chatbots para dúvidas e triagem", "Integração com canais de atendimento", "Aplicativos e experiências responsivas", "Protótipo e validação antes do desenvolvimento"],
+    icone: MessageCircle,
+    destaque: false,
+  },
+  {
+    numero: "07",
     titulo: "Infraestrutura e suporte tecnológico",
     resumo: "Apoio técnico em conectividade e infraestrutura, conforme escopo e disponibilidade de atendimento.",
     itens: ["Diagnóstico básico de conectividade", "Configuração e organização de redes", "Cabeamento e conectividade", "Orientação e suporte técnico delimitado"],
@@ -76,7 +92,7 @@ export const Route = createFileRoute("/servicos")({
       { title: "Serviços de Tecnologia e Desenvolvimento | DigitalTech" },
       {
         name: "description",
-        content: "Conheça os serviços DigitalTech: criação de sites, automação com Python, banco de dados, sistemas web e infraestrutura. Solicite uma avaliação do seu projeto.",
+        content: "Conheça os serviços DigitalTech: sites, automações, banco de dados, sistemas web, CRM, chatbots, aplicativos e infraestrutura. Solicite uma avaliação do seu projeto.",
       },
       { property: "og:title", content: "Serviços de Tecnologia | DigitalTech" },
       {
@@ -102,7 +118,7 @@ function ServicosPage() {
             className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
             style={{ background: "radial-gradient(closest-side, rgba(0,212,255,0.24), transparent 72%)" }}
           />
-          <div className="mx-auto max-w-6xl px-6 pb-20 pt-28 md:pb-28 md:pt-36">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-20 pt-28 md:grid-cols-[1fr_0.58fr] md:items-center md:gap-14 md:pb-28 md:pt-36">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--primary-cyan)]/30 bg-[color:var(--primary-cyan)]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--primary-cyan)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--primary-cyan)]" />
@@ -134,6 +150,15 @@ function ServicosPage() {
               <p className="mt-4 text-xs text-[var(--text-muted)]">
                 Cada solicitação passa por uma avaliação de escopo e viabilidade antes da proposta.
               </p>
+            </div>
+            <div className="relative mx-auto w-full max-w-[280px] md:max-w-none">
+              <div className="absolute -inset-3 rounded-[2rem] bg-[radial-gradient(circle,rgba(0,212,255,.22),transparent_68%)] blur-2xl" aria-hidden="true" />
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-[color:var(--primary-cyan)]/30 bg-[var(--bg-card)] p-2 shadow-[0_24px_80px_rgba(0,212,255,.12)]">
+                <video className="aspect-[2/3] w-full rounded-[1.25rem] object-cover" autoPlay muted loop playsInline preload="metadata" poster="/media/servicos-digitaltech-dashboard-poster.jpg" aria-label="Demonstração visual de um dashboard de produtividade">
+                  <source src="/media/servicos-digitaltech-dashboard.mp4" type="video/mp4" />
+                </video>
+                <p className="px-2 pb-1 pt-3 text-center text-[10px] font-semibold uppercase tracking-[.18em] text-[var(--text-muted)]">Ideias que viram sistemas</p>
+              </div>
             </div>
           </div>
         </section>
@@ -206,6 +231,18 @@ function ServicosPage() {
                 </li>
               ))}
             </ol>
+          </div>
+        </section>
+
+        <section id="depoimentos" className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35">
+          <div className="mx-auto max-w-6xl px-6 py-20 md:py-24">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--secondary-jade)]">Experiências reais</p>
+            <h2 className="mt-3 font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">Depoimentos de clientes</h2>
+            <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)]">Esta área será preenchida com avaliações reais, autorizadas pelos clientes, sobre projetos, atendimento e resultados.</p>
+            <div className="mt-8 rounded-2xl border border-dashed border-[var(--glass-border)] bg-[rgba(22,31,48,0.45)] p-7">
+              <p className="text-sm font-semibold text-[var(--text-primary)]">Ainda não há depoimentos publicados</p>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">Não usamos nomes, empresas ou resultados sem autorização. Quando os textos aprovados forem enviados, eles poderão ser organizados nesta seção.</p>
+            </div>
           </div>
         </section>
 

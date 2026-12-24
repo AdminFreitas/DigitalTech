@@ -29,7 +29,7 @@ export const Route = createFileRoute("/investigacao-digital/")({
       { property: "og:type", content: "website" },
       {
         property: "og:image",
-        content: "https://res.cloudinary.com/djhg8wqnd/image/upload/c_mfit,w_1200/e_gen_restore/f_auto/q_auto:best/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg",
+        content: "https://www.digitaltech.digital/images/covers/investigacao-digital-cadeado-circuitos.webp",
       },
     ],
     links: [
@@ -52,7 +52,9 @@ function Page() {
       <div className="mx-auto max-w-6xl">
         <header className="relative isolate overflow-hidden rounded-3xl border border-[#7f1d1d]/80 bg-[#10090c] shadow-[0_24px_80px_rgba(127,29,29,.16)]">
           <img
-            src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_mfit,w_1200/e_gen_restore/f_auto/q_auto:best/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg"
+            src="/images/covers/investigacao-digital-cadeado-circuitos.webp"
+            srcSet="/images/covers/investigacao-digital-cadeado-circuitos-mobile.webp 720w, /images/covers/investigacao-digital-cadeado-circuitos.webp 1672w"
+            sizes="(max-width: 768px) 100vw, 1200px"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80"
@@ -118,7 +120,9 @@ function Page() {
                     />
                   ) : (
                     <img
-                      src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_mfit,w_1200/e_gen_restore/f_auto/q_auto:best/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg"
+                      src="/images/covers/investigacao-digital-cadeado-circuitos.webp"
+            srcSet="/images/covers/investigacao-digital-cadeado-circuitos-mobile.webp 720w, /images/covers/investigacao-digital-cadeado-circuitos.webp 1672w"
+            sizes="(max-width: 768px) 100vw, 1200px"
                       alt=""
                       aria-hidden="true"
                       className="h-full min-h-64 w-full object-cover"
@@ -166,7 +170,9 @@ function Page() {
                       />
                     ) : (
                       <img
-                        src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_mfit,w_1200/e_gen_restore/f_auto/q_auto:best/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg"
+                        src="/images/covers/investigacao-digital-cadeado-circuitos.webp"
+            srcSet="/images/covers/investigacao-digital-cadeado-circuitos-mobile.webp 720w, /images/covers/investigacao-digital-cadeado-circuitos.webp 1672w"
+            sizes="(max-width: 768px) 100vw, 1200px"
                         alt=""
                         aria-hidden="true"
                         loading="lazy"

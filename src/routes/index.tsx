@@ -148,8 +148,14 @@ function Home() {
 
       <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radar} /></div>
       <section className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
-        <Link to="/ferramentas" className="group relative block overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] p-7 transition hover:border-violet-300/60 md:p-9">
-          <p className="text-[10px] font-bold uppercase tracking-[.24em] text-violet-200">Utilidade e produtividade</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Ferramentas Digitais</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">Acesse utilitários para produtividade, desenvolvimento, análise e tarefas técnicas.</p><span className="mt-5 inline-flex rounded-lg border border-violet-200/40 bg-violet-300/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition group-hover:bg-violet-300/20">Explorar ferramentas →</span>
+        <Link to="/ferramentas" className="group grid overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] transition hover:border-violet-300/60 md:grid-cols-[1.05fr_.95fr]">
+          <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-9">
+            <p className="text-[10px] font-bold uppercase tracking-[.24em] text-violet-200">Utilidade e produtividade</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Ferramentas Digitais</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">Acesse utilitários para produtividade, desenvolvimento, análise e tarefas técnicas.</p><span className="mt-5 inline-flex rounded-lg border border-violet-200/40 bg-violet-300/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition group-hover:bg-violet-300/20">Explorar ferramentas →</span>
+          </div>
+          <div className="relative min-h-[190px] overflow-hidden md:min-h-full">
+            <img src="/images/tools/ferramentas-analise-dados.webp" alt="Dashboard com gráficos e indicadores de análise de dados em um notebook" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#17142b] via-[#17142b]/25 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[#17142b]/10 md:to-[#17142b]/20" />
+          </div>
         </Link>
       </section>
 
@@ -158,7 +164,7 @@ function Home() {
       <section id="editorias" className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
         <SectionHeading eyebrow="Explore por assunto" title="Editorias" />
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {categorias.map((category) => <Link key={category.id} to="/categorias/$categoria" params={{ categoria: category.slug }} className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5 transition hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45"><div className="flex items-center justify-between"><h3 className="font-display text-lg font-bold group-hover:text-[var(--primary-cyan)]">{category.nome}</h3><span className="text-xl text-[var(--primary-cyan)]">↗</span></div>{category.filhos?.length ? <div className="mt-4 flex flex-wrap gap-2">{category.filhos.map((child: any) => <Link key={child.slug} to="/categorias/$categoria" params={{ categoria: child.slug }} className="rounded-full bg-white/5 px-2.5 py-1 text-[10px] text-[var(--text-secondary)] hover:bg-cyan-300/10 hover:text-cyan-100">{child.nome}</Link>)}</div> : <p className="mt-3 text-xs text-[var(--text-muted)]">Artigos e notícias desta editoria</p>}</Link>)}
+          {categorias.map((category) => <div key={category.id} className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5 transition hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45"><Link to="/categorias/$categoria" params={{ categoria: category.slug }} className="block"><div className="flex items-center justify-between"><h3 className="font-display text-lg font-bold group-hover:text-[var(--primary-cyan)]">{category.nome}</h3><span className="text-xl text-[var(--primary-cyan)]">↗</span></div></Link>{category.filhos?.length ? <div className="mt-4 flex flex-wrap gap-2">{category.filhos.map((child: any) => <Link key={child.slug} to="/categorias/$categoria" params={{ categoria: child.slug }} className="rounded-full bg-white/5 px-2.5 py-1 text-[10px] text-[var(--text-secondary)] hover:bg-cyan-300/10 hover:text-cyan-100">{child.nome}</Link>)}</div> : <p className="mt-3 text-xs text-[var(--text-muted)]">Artigos e notícias desta editoria</p>}</div>)}
         </div>
       </section>
       <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">

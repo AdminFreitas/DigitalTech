@@ -92,6 +92,17 @@ function FerramentasPage() {
       <p className="mt-3 text-[15px] text-[var(--text-secondary)]">
         {grupos.reduce((acc, g) => acc + g.itens.length, 0)} ferramentas gratuitas para desenvolvedores e o dia a dia.
       </p>
+      <div className="mt-8 grid overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[linear-gradient(120deg,rgba(0,212,255,.09),rgba(22,31,48,.72))] md:grid-cols-[1.05fr_.95fr] md:items-stretch">
+        <div className="flex flex-col justify-center p-7 md:p-9">
+          <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[var(--primary-cyan)]">Dados e produtividade</p>
+          <h2 className="mt-3 font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">Tecnologia para transformar informação em decisão.</h2>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--text-secondary)]">Explore ferramentas para desenvolver, analisar, publicar e organizar seu trabalho diretamente no navegador.</p>
+        </div>
+        <div className="relative min-h-[190px] overflow-hidden md:min-h-[250px]">
+          <img src="/images/tools/ferramentas-analise-dados.webp" alt="Dashboard com gráficos e indicadores de análise de dados em um notebook" className="absolute inset-0 h-full w-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#101a2c] via-[#101a2c]/20 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[#101a2c]/10 md:to-[#101a2c]/25" />
+        </div>
+      </div>
       {grupos.map((g) => (
         <section key={g.cat} className="mt-14">
           <h2 className={`font-display text-[13px] font-semibold uppercase tracking-[0.18em] ${g.cor}`}>{g.cat}</h2>

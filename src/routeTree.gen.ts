@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as FerramentasRouteImport } from './routes/ferramentas'
 import { Route as PoliticaDePrivacidadeRouteImport } from './routes/politica-de-privacidade'
+import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as TermosRouteImport } from './routes/termos'
@@ -50,11 +51,15 @@ import { Route as FerramentasTranslatorRouteImport } from './routes/ferramentas/
 import { Route as FerramentasUtmBuilderRouteImport } from './routes/ferramentas/utm-builder'
 import { Route as FerramentasUuidRouteImport } from './routes/ferramentas/uuid'
 import { Route as FerramentasValidadorCpfCnpjRouteImport } from './routes/ferramentas/validador-cpf-cnpj'
+import { Route as InvestigacaoDigitalIndexRouteImport } from './routes/investigacao-digital/index'
+import { Route as InvestigacaoDigitalSlugRouteImport } from './routes/investigacao-digital/$slug'
 import { Route as NoticiasIndexRouteImport } from './routes/noticias/index'
 import { Route as NoticiasSlugRouteImport } from './routes/noticias/$slug'
 import { Route as ProjetosIndexRouteImport } from './routes/projetos/index'
 import { Route as RadarTechIndexRouteImport } from './routes/radar-tech/index'
 import { Route as RadarTechIdRouteImport } from './routes/radar-tech/$id'
+import { Route as RadarIndexRouteImport } from './routes/radar/index'
+import { Route as RadarIdRouteImport } from './routes/radar/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -74,6 +79,11 @@ const FerramentasRoute = FerramentasRouteImport.update({
 const PoliticaDePrivacidadeRoute = PoliticaDePrivacidadeRouteImport.update({
   id: '/politica-de-privacidade',
   path: '/politica-de-privacidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicosRoute = ServicosRouteImport.update({
+  id: '/servicos',
+  path: '/servicos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
@@ -273,6 +283,17 @@ const FerramentasValidadorCpfCnpjRoute =
     path: '/validador-cpf-cnpj',
     getParentRoute: () => FerramentasRoute,
   } as any)
+const InvestigacaoDigitalIndexRoute =
+  InvestigacaoDigitalIndexRouteImport.update({
+    id: '/investigacao-digital/',
+    path: '/investigacao-digital/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const InvestigacaoDigitalSlugRoute = InvestigacaoDigitalSlugRouteImport.update({
+  id: '/investigacao-digital/$slug',
+  path: '/investigacao-digital/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const NoticiasIndexRoute = NoticiasIndexRouteImport.update({
   id: '/noticias/',
   path: '/noticias/',
@@ -298,12 +319,23 @@ const RadarTechIdRoute = RadarTechIdRouteImport.update({
   path: '/radar-tech/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RadarIndexRoute = RadarIndexRouteImport.update({
+  id: '/radar/',
+  path: '/radar/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RadarIdRoute = RadarIdRouteImport.update({
+  id: '/radar/$id',
+  path: '/radar/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/ferramentas': typeof FerramentasRouteWithChildren
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/servicos': typeof ServicosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
@@ -339,18 +371,23 @@ export interface FileRoutesByFullPath {
   '/ferramentas/utm-builder': typeof FerramentasUtmBuilderRoute
   '/ferramentas/uuid': typeof FerramentasUuidRoute
   '/ferramentas/validador-cpf-cnpj': typeof FerramentasValidadorCpfCnpjRoute
+  '/investigacao-digital/$slug': typeof InvestigacaoDigitalSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
+  '/radar/$id': typeof RadarIdRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
+  '/investigacao-digital/': typeof InvestigacaoDigitalIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/radar-tech/': typeof RadarTechIndexRoute
+  '/radar/': typeof RadarIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/contato': typeof ContatoRoute
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/servicos': typeof ServicosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
@@ -386,13 +423,17 @@ export interface FileRoutesByTo {
   '/ferramentas/utm-builder': typeof FerramentasUtmBuilderRoute
   '/ferramentas/uuid': typeof FerramentasUuidRoute
   '/ferramentas/validador-cpf-cnpj': typeof FerramentasValidadorCpfCnpjRoute
+  '/investigacao-digital/$slug': typeof InvestigacaoDigitalSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
+  '/radar/$id': typeof RadarIdRoute
   '/artigos': typeof ArtigosIndexRoute
   '/ferramentas': typeof FerramentasIndexRoute
+  '/investigacao-digital': typeof InvestigacaoDigitalIndexRoute
   '/noticias': typeof NoticiasIndexRoute
   '/projetos': typeof ProjetosIndexRoute
   '/radar-tech': typeof RadarTechIndexRoute
+  '/radar': typeof RadarIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -400,6 +441,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/ferramentas': typeof FerramentasRouteWithChildren
   '/politica-de-privacidade': typeof PoliticaDePrivacidadeRoute
+  '/servicos': typeof ServicosRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sobre': typeof SobreRoute
   '/termos': typeof TermosRoute
@@ -435,13 +477,17 @@ export interface FileRoutesById {
   '/ferramentas/utm-builder': typeof FerramentasUtmBuilderRoute
   '/ferramentas/uuid': typeof FerramentasUuidRoute
   '/ferramentas/validador-cpf-cnpj': typeof FerramentasValidadorCpfCnpjRoute
+  '/investigacao-digital/$slug': typeof InvestigacaoDigitalSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
+  '/radar/$id': typeof RadarIdRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
+  '/investigacao-digital/': typeof InvestigacaoDigitalIndexRoute
   '/noticias/': typeof NoticiasIndexRoute
   '/projetos/': typeof ProjetosIndexRoute
   '/radar-tech/': typeof RadarTechIndexRoute
+  '/radar/': typeof RadarIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -450,6 +496,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/ferramentas'
     | '/politica-de-privacidade'
+    | '/servicos'
     | '/sitemap.xml'
     | '/sobre'
     | '/termos'
@@ -485,18 +532,23 @@ export interface FileRouteTypes {
     | '/ferramentas/utm-builder'
     | '/ferramentas/uuid'
     | '/ferramentas/validador-cpf-cnpj'
+    | '/investigacao-digital/$slug'
     | '/noticias/$slug'
     | '/radar-tech/$id'
+    | '/radar/$id'
     | '/artigos/'
     | '/ferramentas/'
+    | '/investigacao-digital/'
     | '/noticias/'
     | '/projetos/'
     | '/radar-tech/'
+    | '/radar/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/contato'
     | '/politica-de-privacidade'
+    | '/servicos'
     | '/sitemap.xml'
     | '/sobre'
     | '/termos'
@@ -532,19 +584,24 @@ export interface FileRouteTypes {
     | '/ferramentas/utm-builder'
     | '/ferramentas/uuid'
     | '/ferramentas/validador-cpf-cnpj'
+    | '/investigacao-digital/$slug'
     | '/noticias/$slug'
     | '/radar-tech/$id'
+    | '/radar/$id'
     | '/artigos'
     | '/ferramentas'
+    | '/investigacao-digital'
     | '/noticias'
     | '/projetos'
     | '/radar-tech'
+    | '/radar'
   id:
     | '__root__'
     | '/'
     | '/contato'
     | '/ferramentas'
     | '/politica-de-privacidade'
+    | '/servicos'
     | '/sitemap.xml'
     | '/sobre'
     | '/termos'
@@ -580,13 +637,17 @@ export interface FileRouteTypes {
     | '/ferramentas/utm-builder'
     | '/ferramentas/uuid'
     | '/ferramentas/validador-cpf-cnpj'
+    | '/investigacao-digital/$slug'
     | '/noticias/$slug'
     | '/radar-tech/$id'
+    | '/radar/$id'
     | '/artigos/'
     | '/ferramentas/'
+    | '/investigacao-digital/'
     | '/noticias/'
     | '/projetos/'
     | '/radar-tech/'
+    | '/radar/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -594,17 +655,22 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   FerramentasRoute: typeof FerramentasRouteWithChildren
   PoliticaDePrivacidadeRoute: typeof PoliticaDePrivacidadeRoute
+  ServicosRoute: typeof ServicosRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SobreRoute: typeof SobreRoute
   TermosRoute: typeof TermosRoute
   ArtigosSlugRoute: typeof ArtigosSlugRoute
   CategoriasCategoriaRoute: typeof CategoriasCategoriaRoute
+  InvestigacaoDigitalSlugRoute: typeof InvestigacaoDigitalSlugRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
   RadarTechIdRoute: typeof RadarTechIdRoute
+  RadarIdRoute: typeof RadarIdRoute
   ArtigosIndexRoute: typeof ArtigosIndexRoute
+  InvestigacaoDigitalIndexRoute: typeof InvestigacaoDigitalIndexRoute
   NoticiasIndexRoute: typeof NoticiasIndexRoute
   ProjetosIndexRoute: typeof ProjetosIndexRoute
   RadarTechIndexRoute: typeof RadarTechIndexRoute
+  RadarIndexRoute: typeof RadarIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -635,6 +701,13 @@ declare module '@tanstack/react-router' {
       path: '/politica-de-privacidade'
       fullPath: '/politica-de-privacidade'
       preLoaderRoute: typeof PoliticaDePrivacidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos': {
+      id: '/servicos'
+      path: '/servicos'
+      fullPath: '/servicos'
+      preLoaderRoute: typeof ServicosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sitemap.xml': {
@@ -896,6 +969,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FerramentasValidadorCpfCnpjRouteImport
       parentRoute: typeof FerramentasRoute
     }
+    '/investigacao-digital/': {
+      id: '/investigacao-digital/'
+      path: '/investigacao-digital'
+      fullPath: '/investigacao-digital/'
+      preLoaderRoute: typeof InvestigacaoDigitalIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/investigacao-digital/$slug': {
+      id: '/investigacao-digital/$slug'
+      path: '/investigacao-digital/$slug'
+      fullPath: '/investigacao-digital/$slug'
+      preLoaderRoute: typeof InvestigacaoDigitalSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/noticias/': {
       id: '/noticias/'
       path: '/noticias'
@@ -929,6 +1016,20 @@ declare module '@tanstack/react-router' {
       path: '/radar-tech/$id'
       fullPath: '/radar-tech/$id'
       preLoaderRoute: typeof RadarTechIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/radar/': {
+      id: '/radar/'
+      path: '/radar'
+      fullPath: '/radar/'
+      preLoaderRoute: typeof RadarIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/radar/$id': {
+      id: '/radar/$id'
+      path: '/radar/$id'
+      fullPath: '/radar/$id'
+      preLoaderRoute: typeof RadarIdRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -1011,17 +1112,22 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   FerramentasRoute: FerramentasRouteWithChildren,
   PoliticaDePrivacidadeRoute: PoliticaDePrivacidadeRoute,
+  ServicosRoute: ServicosRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SobreRoute: SobreRoute,
   TermosRoute: TermosRoute,
   ArtigosSlugRoute: ArtigosSlugRoute,
   CategoriasCategoriaRoute: CategoriasCategoriaRoute,
+  InvestigacaoDigitalSlugRoute: InvestigacaoDigitalSlugRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,
   RadarTechIdRoute: RadarTechIdRoute,
+  RadarIdRoute: RadarIdRoute,
   ArtigosIndexRoute: ArtigosIndexRoute,
+  InvestigacaoDigitalIndexRoute: InvestigacaoDigitalIndexRoute,
   NoticiasIndexRoute: NoticiasIndexRoute,
   ProjetosIndexRoute: ProjetosIndexRoute,
   RadarTechIndexRoute: RadarTechIndexRoute,
+  RadarIndexRoute: RadarIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
