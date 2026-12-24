@@ -13,9 +13,7 @@ type LeadServico = {
 export const registrarLeadServico = createServerFn({ method: "POST" })
   .validator((data: LeadServico) => {
     const nome = String(data.nome ?? "").trim();
-    const email = String(data.email ?? "")
-      .trim()
-      .toLowerCase();
+    const email = String(data.email ?? "").trim().toLowerCase();
     const telefone = String(data.telefone ?? "")
       .replace(/\D/g, "")
       .slice(0, 15);
