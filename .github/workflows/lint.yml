@@ -41,7 +41,7 @@ jobs:
           src/components/Header.tsx
       - name: Lint card metadata files
         if: github.head_ref == 'fix/editorial-card-metadata'
-        run: npx eslint src/components/noticias/NewsCard.tsx src/lib/artigos.ts src/lib/reading-time.ts
+        run: npx eslint src/components/noticias/NewsCard.tsx src/lib/artigos.ts src/lib/reading-time.ts src/routes/index.tsx
       - name: Test reading-time normalization
         if: github.head_ref == 'fix/editorial-card-metadata'
         run: npm run test:unit
