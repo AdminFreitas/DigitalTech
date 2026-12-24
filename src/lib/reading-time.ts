@@ -16,5 +16,5 @@ export function normalizarTempoLeitura(valor: unknown): string | null {
   const minutos = Number(correspondencia[1].replace(",", "."));
   if (!Number.isFinite(minutos) || minutos <= 0) return null;
 
-  return \`\${Math.max(1, Math.round(minutos))} min\`;
+  return String(Math.max(1, Math.round(minutos))) + " min";
 }
