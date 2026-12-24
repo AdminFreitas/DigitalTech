@@ -161,7 +161,7 @@ function CategoriaPage() {
                   className="card-border group rounded-2xl bg-[rgba(22,31,48,0.55)] overflow-hidden backdrop-blur-md transition-transform duration-300 hover:-translate-y-0.5 block"
                 >
                   {a.imagem_url && (
-                    <div className="h-36 w-full overflow-hidden">
+                    <div className="aspect-[16/9] w-full overflow-hidden bg-[var(--bg-secondary)]">
                       <img src={a.imagem_url} alt={a.titulo} className="h-full w-full object-cover" />
                     </div>
                   )}
