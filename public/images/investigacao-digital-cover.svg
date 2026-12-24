@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Arquivo confidencial — Investigação Digital</title><desc id="desc">Figura encapuzada em um corredor digital vermelho, com olhos luminosos e painéis de dados abstratos.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#08090d"/><stop offset=".52" stop-color="#26070d"/><stop offset="1" stop-color="#09090c"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#ef233c" stop-opacity=".55"/><stop offset="1" stop-color="#ef233c" stop-opacity="0"/></radialGradient>
+ <linearGradient id="hood" x2="1" y2="1"><stop stop-color="#41434a"/><stop offset=".45" stop-color="#08090d"/><stop offset="1" stop-color="#24262d"/></linearGradient>
+ <pattern id="lines" width="44" height="44" patternUnits="userSpaceOnUse"><path d="M0 0H44M0 0V44" stroke="#ff3049" stroke-opacity=".12" stroke-width="1"/></pattern>
+ <filter id="blur"><feGaussianBlur stdDeviation="32"/></filter>
+ <filter id="red"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#bg)"/><rect width="1600" height="900" fill="url(#lines)"/>
+<ellipse cx="800" cy="500" rx="560" ry="360" fill="url(#glow)" filter="url(#blur)"/>
+<g opacity=".55" stroke="#b90f2b" fill="none">
+ <path d="M80 0L240 900M250 0L360 900M1320 0L1170 900M1510 0L1280 900" stroke-width="18" opacity=".22"/>
+ <path d="M70 160h250v110H130v140h190M1530 140h-250v120h190v160h-190" stroke-width="3"/>
+ <path d="M95 210h120m-120 18h180m-180 18h90M1490 190h-120m120 18h-180m180 18h-90" stroke-width="5" opacity=".6"/>
+</g>
+<g fill="#ff334d" opacity=".75"><circle cx="220" cy="330" r="5"/><circle cx="1370" cy="360" r="5"/><circle cx="310" cy="620" r="4"/><circle cx="1290" cy="650" r="4"/></g>
+<path d="M300 900c35-210 130-310 300-350l200-45 200 45c170 40 265 140 300 350Z" fill="#08090c" stroke="#353941" stroke-width="8"/>
+<path d="M520 460c-40-105-65-220-15-315C555 55 665 25 800 25s245 30 295 120c50 95 25 210-15 315l-110 125H630Z" fill="url(#hood)" stroke="#70747d" stroke-width="9"/>
+<path d="M585 440c-25-125-20-235 35-310 45-62 110-85 180-90 70 5 135 28 180 90 55 75 60 185 35 310-45 75-130 120-215 120s-170-45-215-120Z" fill="#050609" stroke="#a51a30" stroke-width="7"/>
+<path d="M650 330l115 30-95 35Z M950 330l-115 30 95 35Z" fill="#ff183d" filter="url(#red)" opacity=".9"/>
+<path d="M650 330l115 30M950 330l-115 30" stroke="#ff5065" stroke-width="12" stroke-linecap="round"/>
+<path d="M800 260v230M690 405l45 65m175-65-45 65" stroke="#8f1429" stroke-opacity=".6" stroke-width="4"/>
+<path d="M600 590l-60 310m460-310 60 310" stroke="#4a4d55" stroke-width="12" opacity=".6"/>
+<rect x="0" y="0" width="1600" height="900" fill="#050509" opacity=".12"/>
+</svg>
