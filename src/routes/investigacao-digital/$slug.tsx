@@ -34,9 +34,7 @@ export const Route = createFileRoute("/investigacao-digital/$slug")({
   }),
   loaderDeps: ({ search }) => ({ pagina: search.pagina }),
   loader: async ({ params, deps }) => {
-    const category = SUBCATEGORIAS_INVESTIGACAO.find(
-      (item) => item.slug === params.slug,
-    );
+    const category = SUBCATEGORIAS_INVESTIGACAO.find((item) => item.slug === params.slug);
 
     if (category) {
       const rows = await getInvestigacoes({
@@ -95,8 +93,7 @@ export const Route = createFileRoute("/investigacao-digital/$slug")({
     }
 
     const article = loaderData.item;
-    const url =
-      "https://www.digitaltech.digital/investigacao-digital/" + article.slug;
+    const url = "https://www.digitaltech.digital/investigacao-digital/" + article.slug;
 
     return {
       meta: [
@@ -108,9 +105,7 @@ export const Route = createFileRoute("/investigacao-digital/$slug")({
         { property: "og:title", content: article.titulo },
         { property: "og:description", content: article.resumo },
         { property: "og:url", content: url },
-        ...(article.imagem_url
-          ? [{ property: "og:image", content: article.imagem_url }]
-          : []),
+        ...(article.imagem_url ? [{ property: "og:image", content: article.imagem_url }] : []),
         { name: "twitter:card", content: "summary_large_image" },
       ],
       links: [{ rel: "canonical", href: url }],
@@ -159,19 +154,14 @@ function Page() {
       <main className="min-h-screen bg-[var(--bg-primary)] px-6 pb-24 pt-28 text-[var(--text-primary)]">
         <div className="mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-muted)]">
-            <Link to="/investigacao-digital">Investigação Digital</Link> /{" "}
-            {data.category.nome}
+            <Link to="/investigacao-digital">Investigação Digital</Link> / {data.category.nome}
           </nav>
           <header className="mt-6 max-w-3xl">
-            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#a99cff]">
-              Editoria
-            </p>
+            <p className="text-xs font-bold uppercase tracking-[.2em] text-[#a99cff]">Editoria</p>
             <h1 className="mt-3 font-display text-3xl font-bold md:text-4xl">
               {data.category.nome}
             </h1>
-            <p className="mt-3 text-sm text-[var(--text-secondary)]">
-              {data.category.descricao}
-            </p>
+            <p className="mt-3 text-sm text-[var(--text-secondary)]">{data.category.descricao}</p>
           </header>
 
           {data.items.length === 0 ? (
@@ -243,9 +233,7 @@ function Page() {
 
   const { item, related } = data;
   const fontes = Array.isArray(item.fontes) ? (item.fontes as Fonte[]) : [];
-  const evidencias = Array.isArray(item.evidencias)
-    ? (item.evidencias as Evidencia[])
-    : [];
+  const evidencias = Array.isArray(item.evidencias) ? (item.evidencias as Evidencia[]) : [];
   const minutos =
     item.tempo_leitura ||
     Math.max(1, Math.ceil((item.conteudo_md || "").trim().split(/\s+/).length / 220)) + " min";
@@ -255,10 +243,7 @@ function Page() {
       <div className="mx-auto max-w-3xl">
         <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-muted)]">
           <Link to="/investigacao-digital">Investigação Digital</Link> /{" "}
-          <Link
-            to="/investigacao-digital/$slug"
-            params={{ slug: item.subcategoria_slug }}
-          >
+          <Link to="/investigacao-digital/$slug" params={{ slug: item.subcategoria_slug }}>
             {item.subcategoria}
           </Link>
         </nav>
@@ -271,23 +256,15 @@ function Page() {
             {item.titulo}
           </h1>
           {item.subtitulo && (
-            <p className="mt-3 text-lg text-[var(--text-secondary)]">
-              {item.subtitulo}
-            </p>
+            <p className="mt-3 text-lg text-[var(--text-secondary)]">{item.subtitulo}</p>
           )}
           <p className="mt-4 text-base leading-relaxed text-[var(--text-secondary)]">
             {item.resumo}
           </p>
           <div className="mt-5 flex flex-wrap gap-3 text-xs text-[var(--text-muted)]">
-            <time>
-              Publicado em{" "}
-              {new Date(item.data_publicacao).toLocaleDateString("pt-BR")}
-            </time>
+            <time>Publicado em {new Date(item.data_publicacao).toLocaleDateString("pt-BR")}</time>
             {item.atualizado_em && (
-              <time>
-                Atualizado em{" "}
-                {new Date(item.atualizado_em).toLocaleDateString("pt-BR")}
-              </time>
+              <time>Atualizado em {new Date(item.atualizado_em).toLocaleDateString("pt-BR")}</time>
             )}
             <span>{minutos} de leitura</span>
             <span>Redação DigitalTech</span>
@@ -346,16 +323,12 @@ function Page() {
             <h2 className="font-display text-xl font-bold">Evidências relacionadas</h2>
             <ul className="mt-4 space-y-3 text-sm text-[var(--text-secondary)]">
               {evidencias.map((evidence, index) => (
-                <li
-                  key={index}
-                  className="rounded-xl border border-[var(--glass-border)] p-4"
-                >
+                <li key={index} className="rounded-xl border border-[var(--glass-border)] p-4">
                   <strong className="text-[var(--text-primary)]">
                     {evidence.titulo || evidence.tipo || "Evidência"}
                   </strong>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    Confiabilidade:{" "}
-                    {confiabilidadeLabel(evidence.confiabilidade?.nivel)}
+                    Confiabilidade: {confiabilidadeLabel(evidence.confiabilidade?.nivel)}
                   </p>
                   {evidence.confiabilidade?.justificativa && (
                     <p className="mt-1 text-xs text-[var(--text-muted)]">
