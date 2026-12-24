@@ -10,6 +10,7 @@ test("normaliza valores numéricos e strings numéricas", () => {
 test("preserva valores que já incluem a unidade", () => {
   assert.equal(normalizarTempoLeitura("3 min"), "3 min");
   assert.equal(normalizarTempoLeitura("5 minutos"), "5 min");
+  assert.equal(normalizarTempoLeitura("3 min de leitura"), "3 min");
 });
 
 test("arredonda valores fracionários para minutos inteiros", () => {
