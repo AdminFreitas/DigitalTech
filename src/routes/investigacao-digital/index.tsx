@@ -50,9 +50,7 @@ function Page() {
           <p className="text-xs font-bold uppercase tracking-[.24em] text-[#a99cff]">
             Dossiês · Evidências · Análise
           </p>
-          <h1 className="mt-4 font-display text-3xl font-bold md:text-5xl">
-            Investigação Digital
-          </h1>
+          <h1 className="mt-4 font-display text-3xl font-bold md:text-5xl">Investigação Digital</h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
             Investigações, descobertas e análises aprofundadas sobre os bastidores da tecnologia e
             do mundo digital.
@@ -106,9 +104,7 @@ function Page() {
                     <h2 className="mt-3 font-display text-2xl font-bold group-hover:text-[#b7adff] md:text-3xl">
                       {featured.titulo}
                     </h2>
-                    <p className="mt-4 text-sm text-[var(--text-secondary)]">
-                      {featured.resumo}
-                    </p>
+                    <p className="mt-4 text-sm text-[var(--text-secondary)]">{featured.resumo}</p>
                     <time className="mt-6 block text-xs text-[var(--text-muted)]">
                       {new Date(featured.data_publicacao).toLocaleDateString("pt-BR")}
                     </time>
