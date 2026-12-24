@@ -23,15 +23,14 @@ function pontuar(campos: string[], termos: string[]): number {
   const valores = campos.map(normalizar);
   return termos.reduce(
     (total, termo) =>
-      total +
-      valores.reduce(
+      total + valores.reduce(
         (pontos, valor, index) => {
           if (!valor.includes(termo)) return pontos;
           return pontos + (index === 0 ? 5 : index === 1 ? 2 : 1);
         },
-        0,
+        0
       ),
-    0,
+    0
   );
 }
 
