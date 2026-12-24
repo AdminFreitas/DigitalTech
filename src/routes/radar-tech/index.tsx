@@ -67,7 +67,23 @@ function RadarTechPage() {
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)]">
-      <section className="mx-auto max-w-6xl px-6 pb-8 pt-[var(--header-clearance)]">
+      {result.ok && principal && (
+        <section
+          aria-label="Radar Tech em destaque"
+          className="mx-auto max-w-6xl px-6 pb-8 pt-[var(--header-clearance)]"
+        >
+          <div className="grid gap-4 lg:grid-cols-3">
+            <RadarFeature item={principal} />
+            <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
+              {secundarias.map((item, index) => (
+                <RadarMini key={item.id} item={item} hiddenOnMobile={index === 2} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className={`mx-auto max-w-6xl px-6 pb-8 ${result.ok && principal ? "pt-8" : "pt-[var(--header-clearance)]"}`}>
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--primary-cyan)]">
           Tecnologia em um Minuto
         </p>
@@ -108,17 +124,6 @@ function RadarTechPage() {
           </div>
         ) : (
           <>
-            <section aria-label="Radar Tech em destaque">
-              <div className="grid gap-4 lg:grid-cols-3">
-                <RadarFeature item={principal} />
-                <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
-                  {secundarias.map((item, index) => (
-                    <RadarMini key={item.id} item={item} hiddenOnMobile={index === 2} />
-                  ))}
-                </div>
-              </div>
-            </section>
-
             {demais.length > 0 && (
               <section className="pt-10">
                 <div className="mb-5 flex items-end justify-between">
