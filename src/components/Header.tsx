@@ -258,7 +258,7 @@ export function Header() {
                     ].map(([label, slug]) => (
                       <li key={slug}>
                         <a
-                          href={"/investigacao-digital/" + slug}
+                          href={"/categorias/" + slug}
                           className="block rounded-lg px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-white/5 hover:text-white"
                         >
                           {label}
@@ -296,11 +296,11 @@ export function Header() {
                 </GlassMenuItem>
               ))}
               {[
-                ["Submundo Digital", "/investigacao-digital/submundo-digital"],
-                ["Arquivos Ocultos", "/investigacao-digital/arquivos-ocultos"],
-                ["Teorias sob Investigação", "/investigacao-digital/teorias-sob-investigacao"],
-                ["Laboratório Hacker", "/investigacao-digital/laboratorio-hacker"],
-                ["Fronteiras da Tecnologia", "/investigacao-digital/fronteiras-da-tecnologia"],
+                ["Submundo Digital", "/categorias/submundo-digital"],
+                ["Arquivos Ocultos", "/categorias/arquivos-ocultos"],
+                ["Teorias sob Investigação", "/categorias/teorias-sob-investigacao"],
+                ["Laboratório Hacker", "/categorias/laboratorio-hacker"],
+                ["Fronteiras da Tecnologia", "/categorias/fronteiras-da-tecnologia"],
               ].map(([label, href]) => (
                 <GlassMenuItem
                   key={href}
