@@ -144,7 +144,6 @@ function Home() {
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-violet-200">Utilidade e produtividade</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Ferramentas Digitais</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">Acesse utilitários para produtividade, desenvolvimento, análise e tarefas técnicas.</p><span className="mt-5 inline-flex rounded-lg border border-violet-200/40 bg-violet-300/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition group-hover:bg-violet-300/20">Explorar ferramentas →</span>
         </Link>
       </section>
-      <InvestigacaoHomeSection />
 
       {recomendados.length ? <section className="mx-auto max-w-7xl px-5 pb-12 md:px-8 md:pb-16"><SectionHeading eyebrow="Seleção editorial" title="Leituras recomendadas" href="/artigos" linkLabel="Explorar artigos" /><div className="mt-6 grid gap-4 md:grid-cols-3">{recomendados.map((item) => <ArticleCard key={item.id} item={item} />)}</div></section> : null}
 
