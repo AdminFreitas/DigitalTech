@@ -10,6 +10,8 @@ import { getNoticias } from "@/lib/noticias";
 import { getRadarUpdates } from "@/lib/radar";
 import { pesquisar, pesquisarRadar, type ResultadoBusca } from "@/lib/pesquisa";
 import { RadarHomeSection } from "@/components/radar/RadarHomeSection";
+import { InvestigacaoHomeSection } from "@/components/investigacao/InvestigacaoHomeSection";
+import { getInvestigacoes } from "@/lib/investigacoes";
 import type { Noticia } from "@/components/noticias/dados";
 import { NewsCardPequeno } from "@/components/noticias/NewsCard";
 import Shuffle from "@/components/Shuffle";
@@ -93,10 +95,11 @@ export const Route = createFileRoute("/")({
     ],
   }),
   loader: async () => {
-    const [artigosRows, noticiasRows, radar] = await Promise.all([
+    const [artigosRows, noticiasRows, radar, investigacoes] = await Promise.all([
       getArtigos(),
       getNoticias(),
       getRadarUpdates({ data: { limit: 3, offset: 0 } }),
+      getInvestigacoes({ data: { limit: 4, offset: 0 } }),
     ]);
 
     const artigos = artigosRows.map((a) => {
@@ -118,7 +121,7 @@ export const Route = createFileRoute("/")({
 
     const noticias: Noticia[] = noticiasRows.slice(0, 4).map(paraNoticia);
 
-    return { artigos, noticias, radar };
+    return { artigos, noticias, radar, investigacoes };
   },
   component: Home,
 });
@@ -1070,7 +1073,7 @@ function ServicesHomeSection() {
 }
 
 function Home() {
-  const { artigos: artigosDB, noticias, radar } = Route.useLoaderData();
+  const { artigos: artigosDB, noticias, radar, investigacoes } = Route.useLoaderData();
   const artigosPublicados: Article[] = artigosDB.map((a, i) => ({
     ...a,
     cover: COVER_GRADIENTS[i % COVER_GRADIENTS.length],
@@ -1085,6 +1088,7 @@ function Home() {
         <ArticlesFeatured featured={featured} />
         <LatestNews noticias={noticias} />
         <RadarHomeSection result={radar} />
+        <InvestigacaoHomeSection items={investigacoes} />
         <ServicesHomeSection />
         <Tools />
         <ArticlesRecent recent={recent} />
