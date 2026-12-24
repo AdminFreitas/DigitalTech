@@ -39,7 +39,7 @@ export const getInvestigacoes = createServerFn({ method: "GET" })
     subcategoria: value.subcategoria?.slice(0, 80) || null,
   }))
   .handler(async ({ data }) => {
-    return await sql`
+    const rows = await sql`
       SELECT
         a.id,
         a.titulo,
@@ -63,6 +63,22 @@ export const getInvestigacoes = createServerFn({ method: "GET" })
       ORDER BY a.editoria_destaque DESC, a.data_publicacao DESC, a.id DESC
       LIMIT ${data.limit} OFFSET ${data.offset}
     `;
+
+    return rows.map((row) => ({
+      id: Number(row.id),
+      titulo: String(row.titulo),
+      slug: String(row.slug),
+      resumo: String(row.resumo),
+      subtitulo: row.subtitulo == null ? null : String(row.subtitulo),
+      data_publicacao: row.data_publicacao as string | Date,
+      atualizado_em: row.atualizado_em as string | Date | null,
+      tempo_leitura: row.tempo_leitura == null ? null : String(row.tempo_leitura),
+      imagem_url: row.imagem_url == null ? null : String(row.imagem_url),
+      imagem_alt: row.imagem_alt == null ? null : String(row.imagem_alt),
+      editoria_destaque: Boolean(row.editoria_destaque),
+      subcategoria: String(row.subcategoria),
+      subcategoria_slug: String(row.subcategoria_slug),
+    }));
   });
 
 export const getInvestigacaoPorSlug = createServerFn({ method: "GET" })
