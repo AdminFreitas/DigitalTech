@@ -5,6 +5,7 @@ import { getNoticias } from "@/lib/noticias";
 import { getRadarUpdates } from "@/lib/radar";
 import { getInvestigacoes } from "@/lib/investigacoes";
 import { getCategoriasComFilhas } from "@/lib/categorias";
+import Shuffle from "@/components/Shuffle";
 import { RadarHomeSection } from "@/components/radar/RadarHomeSection";
 import { InvestigacaoHomeSection } from "@/components/investigacao/InvestigacaoHomeSection";
 
@@ -57,11 +58,35 @@ function Home() {
           </div>
           <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,.7fr)] lg:items-end">
             <div>
-              <h1 className="max-w-4xl font-display text-4xl font-bold leading-[1.04] tracking-tight md:text-6xl">
-                Tecnologia explicada. <span className="text-[var(--primary-cyan)]">Ideias investigadas.</span>
-              </h1>
-              <p className="mt-5 max-w-2xl text-base leading-7 text-[var(--text-secondary)] md:text-lg">
-                Notícias, análises e reportagens sobre inteligência artificial, desenvolvimento, dados e segurança digital.
+              <Shuffle
+                tag="h1"
+                text="DIGITALTECH"
+                textAlign="left"
+                className="max-w-4xl font-display text-4xl font-bold leading-[1.04] tracking-tight text-[var(--text-primary)] md:text-6xl"
+                fontSpec='700 1em "Plus Jakarta Sans"'
+                effect="slide"
+                shuffleDirection="right"
+                duration={0.35}
+                animationMode="evenodd"
+                shuffleTimes={1}
+                ease="power3.out"
+                stagger={0.03}
+                threshold={0.1}
+                triggerOnce
+                triggerOnHover
+                hoverRadius={0}
+                motionBlur={false}
+                respectReducedMotion
+                maxDelay={0}
+                scrambleCharset=""
+                loop={false}
+                loopDelay={0}
+              />
+              <h2 className="mt-3 font-display text-lg font-semibold text-[var(--secondary-jade)] md:text-2xl">
+                Tecnologia em um Minuto
+              </h2>
+              <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--text-secondary)] md:text-lg">
+                Notícias, artigos e investigações sobre tecnologia, inteligência artificial, programação, dados e segurança digital.
               </p>
             </div>
             <div className="border-l-2 border-[var(--primary-cyan)]/60 pl-5 text-sm leading-6 text-[var(--text-secondary)]">
@@ -87,7 +112,7 @@ function Home() {
                 <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/60"><time dateTime={dataISO(destaque.data_publicacao)}>{formatarData(dataISO(destaque.data_publicacao))}</time>{destaque.tempo_leitura ? <span>{destaque.tempo_leitura} de leitura</span> : null}</div>
               </div>
             </Link>
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {secundarios.map((item) => <ArticleMini key={item.id} item={item} />)}
               {secundarios.length === 0 ? <p className="rounded-2xl border border-[var(--glass-border)] p-5 text-sm text-[var(--text-secondary)]">Novos artigos serão apresentados aqui após a publicação.</p> : null}
             </div>
@@ -141,11 +166,41 @@ function SectionHeading({ eyebrow, title, href, linkLabel }: { eyebrow: string; 
 }
 
 function ArticleMini({ item }: { item: any }) {
-  return <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex gap-4 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-3 hover:border-[var(--primary-cyan)]/40"><div className="h-24 w-28 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-secondary)]">{item.imagem_url ? <img src={item.imagem_url} alt={item.titulo} className="h-full w-full object-cover transition group-hover:scale-105" /> : <div className="h-full w-full bg-[linear-gradient(135deg,#17314a,#0b1020)]" />}</div><div className="min-w-0 py-1"><p className="text-[9px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p><h3 className="mt-2 line-clamp-3 text-sm font-semibold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3><time className="mt-2 block text-[10px] text-[var(--text-muted)]">{formatarData(dataISO(item.data_publicacao))}</time></div></Link>;
+  return (
+    <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex min-h-[132px] gap-4 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-3 transition hover:border-[var(--primary-cyan)]/45">
+      <div className="h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-secondary)]">
+        {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent_55%),#101a2c]" />}
+      </div>
+      <div className="min-w-0 py-1">
+        <p className="text-[9px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p>
+        <h3 className="mt-2 text-sm font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>
+        {item.resumo ? <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">{item.resumo}</p> : null}
+        <div className="mt-2 flex flex-wrap gap-2 text-[10px] text-[var(--text-muted)]">
+          <time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>
+          {item.tempo_leitura ? <span>{item.tempo_leitura} min de leitura</span> : null}
+        </div>
+      </div>
+    </Link>
+  );
 }
 
 function ArticleCard({ item }: { item: any }) {
-  return <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45"><div className="aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)]">{item.imagem_url ? <img src={item.imagem_url} alt={item.titulo} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent_55%),#101a2c]" />}</div><div className="p-5"><p className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p><h3 className="mt-2 line-clamp-2 font-display text-lg font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3><p className="mt-2 line-clamp-3 text-sm leading-6 text-[var(--text-secondary)]">{item.resumo}</p><div className="mt-4 flex flex-wrap gap-3 text-[11px] text-[var(--text-muted)]"><time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>{item.tempo_leitura ? <span>{item.tempo_leitura} de leitura</span> : null}</div></div></Link>;
+  return (
+    <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition duration-300 hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45">
+      <div className="aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)]">
+        {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent 55%),#101a2c]" />}
+      </div>
+      <div className="flex flex-1 flex-col p-5">
+        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p>
+        <h3 className="mt-2 font-display text-lg font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>
+        {item.resumo ? <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{item.resumo}</p> : null}
+        <div className="mt-auto flex flex-wrap gap-3 pt-5 text-[11px] text-[var(--text-muted)]">
+          <time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>
+          {item.tempo_leitura ? <span>{item.tempo_leitura} min de leitura</span> : null}
+        </div>
+      </div>
+    </Link>
+  );
 }
 
 function EmptySection({ title, text }: { title: string; text: string }) {
