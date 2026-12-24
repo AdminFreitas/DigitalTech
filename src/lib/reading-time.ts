@@ -10,7 +10,9 @@ export function normalizarTempoLeitura(valor: unknown): string | null {
     return null;
   }
 
-  const correspondencia = entrada.match(/^(\d+(?:[.,]\d+)?)\s*(?:min(?:uto)?s?)?(?:\s+de\s+leitura)?$/i);
+  const correspondencia = entrada.match(
+    /^(\d+(?:[.,]\d+)?)\s*(?:min(?:uto)?s?)?(?:\s+de\s+leitura)?$/i,
+  );
   if (!correspondencia) return null;
 
   const minutos = Number(correspondencia[1].replace(",", "."));
