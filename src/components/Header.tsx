@@ -88,7 +88,11 @@ export function Header() {
         icon: <Compass />,
         search: async (query) => {
           const results = await pesquisarInvestigacoes({ data: query });
-          return results.map((item) => ({ value: item.url, label: item.titulo, description: item.resumo }));
+          return results.map((item) => ({
+            value: item.url,
+            label: item.titulo,
+            description: item.resumo,
+          }));
         },
       },
       {
@@ -289,7 +293,10 @@ export function Header() {
                 ["Laboratório Hacker", "/investigacao-digital/laboratorio-hacker"],
                 ["Fronteiras da Tecnologia", "/investigacao-digital/fronteiras-da-tecnologia"],
               ].map(([label, href]) => (
-                <GlassMenuItem key={href} onSelect={() => navigateWithSweep(href, ref.current ?? document.body)}>
+                <GlassMenuItem
+                  key={href}
+                  onSelect={() => navigateWithSweep(href, ref.current ?? document.body)}
+                >
                   {label}
                 </GlassMenuItem>
               ))}
