@@ -154,7 +154,7 @@ function Page() {
       <main className="min-h-screen bg-[var(--bg-primary)] px-6 pb-24 pt-28 text-[var(--text-primary)]">
         <div className="mx-auto max-w-6xl">
           <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-muted)]">
-            <Link to="/investigacao-digital">Investigação Digital</Link> / {data.category.nome}
+            <Link to="/investigacao-digital" search={{ pagina: 1 }}>Investigação Digital</Link> / {data.category.nome}
           </nav>
           <header className="mt-6 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[#a99cff]">Editoria</p>
@@ -360,6 +360,7 @@ function Page() {
                 key={entry.id}
                 to="/investigacao-digital/$slug"
                 params={{ slug: entry.slug }}
+                search={{ pagina: 1 }}
                 className="rounded-xl border border-[var(--glass-border)] p-4 text-sm hover:border-[#8b7cff]/60"
               >
                 {entry.titulo}
