@@ -7,7 +7,7 @@ on:
       - feat/investigacao-digital-editoria
       - fix/editorial-card-metadata
   pull_request:
-    branches: [main]
+    branches: [main, feat/investigacao-digital-editoria]
   workflow_dispatch:
 
 permissions:
@@ -30,20 +30,22 @@ jobs:
         run: npm run build
       - name: Verify TypeScript types
         run: npm run typecheck
-      - name: Lint changed editorial files
+      - name: Lint investigation files
         run: >-
           npx eslint
           src/components/investigacao/InvestigacaoHomeSection.tsx
           src/components/investigacao/MarkdownContent.tsx
-          src/components/noticias/NewsCard.tsx
-          src/lib/artigos.ts
           src/lib/investigacoes.ts
-          src/lib/reading-time.ts
-          src/routes/index.tsx
           src/routes/investigacao-digital/index.tsx
           'src/routes/investigacao-digital/$slug.tsx'
           src/routes/__root.tsx
           src/components/Header.tsx
+      - name: Lint card metadata files
+        run: >-
+          npx eslint
+          src/components/noticias/NewsCard.tsx
+          src/lib/artigos.ts
+          src/lib/reading-time.ts
       - name: Test reading-time normalization
         run: npm run test:unit
       - name: Run ESLint
