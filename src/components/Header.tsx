@@ -224,13 +224,25 @@ export function Header() {
         <nav aria-label="Principal" className="hidden xl:block">
           <ul className="flex items-center gap-6 text-[13px] text-[var(--text-secondary)]">
             {links.map((link) => (
-              <li key={link.label}>
-                <a
-                  href={link.href}
-                  className="transition-colors duration-300 hover:text-[var(--text-primary)]"
-                >
+              <li key={link.label} className={link.href === "/investigacao-digital" ? "group relative" : "relative"}>
+                <a href={link.href} className="transition-colors duration-300 hover:text-[var(--text-primary)]">
                   {link.label}
                 </a>
+                {link.href === "/investigacao-digital" && (
+                  <ul className="invisible absolute left-0 top-full z-50 mt-3 min-w-56 translate-y-1 rounded-xl border border-[var(--glass-border)] bg-[#10172b] p-2 opacity-0 shadow-2xl transition group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                    {[
+                      ["Submundo Digital", "submundo-digital"],
+                      ["Arquivos Ocultos", "arquivos-ocultos"],
+                      ["Teorias sob Investigação", "teorias-sob-investigacao"],
+                      ["Laboratório Hacker", "laboratorio-hacker"],
+                      ["Fronteiras da Tecnologia", "fronteiras-da-tecnologia"],
+                    ].map(([label, slug]) => (
+                      <li key={slug}>
+                        <a href={"/investigacao-digital/" + slug} className="block rounded-lg px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-white/5 hover:text-white">{label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </li>
             ))}
           </ul>
@@ -257,6 +269,17 @@ export function Header() {
                   onSelect={() => navigateWithSweep(link.href, ref.current ?? document.body)}
                 >
                   {link.label}
+                </GlassMenuItem>
+              ))}
+              {[
+                ["Submundo Digital", "/investigacao-digital/submundo-digital"],
+                ["Arquivos Ocultos", "/investigacao-digital/arquivos-ocultos"],
+                ["Teorias sob Investigação", "/investigacao-digital/teorias-sob-investigacao"],
+                ["Laboratório Hacker", "/investigacao-digital/laboratorio-hacker"],
+                ["Fronteiras da Tecnologia", "/investigacao-digital/fronteiras-da-tecnologia"],
+              ].map(([label, href]) => (
+                <GlassMenuItem key={href} onSelect={() => navigateWithSweep(href, ref.current ?? document.body)}>
+                  {label}
                 </GlassMenuItem>
               ))}
             </GlassMenuContent>
