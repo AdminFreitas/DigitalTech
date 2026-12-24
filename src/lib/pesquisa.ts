@@ -22,10 +22,15 @@ function normalizar(s: string): string {
 function pontuar(campos: string[], termos: string[]): number {
   const valores = campos.map(normalizar);
   return termos.reduce(
-    (total, termo) => total + valores.reduce((pontos, valor, index) => {
-      if (!valor.includes(termo)) return pontos;
-      return pontos + (index === 0 ? 5 : index === 1 ? 2 : 1);
-    }, 0),
+    (total, termo) =>
+      total +
+      valores.reduce(
+        (pontos, valor, index) => {
+          if (!valor.includes(termo)) return pontos;
+          return pontos + (index === 0 ? 5 : index === 1 ? 2 : 1);
+        },
+        0,
+      ),
     0,
   );
 }
@@ -42,10 +47,7 @@ export function pesquisar(texto: string, limite = 8): ResultadoBusca[] {
   const candidatos: (ResultadoBusca & { pontos: number })[] = [];
 
   for (const artigo of listarArtigosParaBusca()) {
-    const pontos = pontuar(
-      [artigo.title, artigo.excerpt, artigo.category, artigo.content],
-      termos,
-    );
+    const pontos = pontuar([artigo.title, artigo.excerpt, artigo.category, artigo.content], termos);
     if (pontos > 0) {
       candidatos.push({
         tipo: "Artigo",
@@ -182,20 +184,22 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
 export const pesquisarRadar = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 120))
   .handler(async ({ data: query }) => {
-    if (query.length < 2) return [];
+    const termos = normalizar(query).split(/\s+/).filter(Boolean);
+    if (termos.length === 0) return [];
 
     try {
-      const pattern = "%" + query + "%";
       const rows = await sql`
         SELECT id::text AS id, title, resumo
         FROM radar_updates
         WHERE status = 'aprovado'
-          AND (
-            title ILIKE ${pattern}
-            OR resumo ILIKE ${pattern}
-            OR categoria ILIKE ${pattern}
-            OR topic ILIKE ${pattern}
-            OR descricao ILIKE ${pattern}
+          AND NOT EXISTS (
+            SELECT 1
+            FROM unnest(${termos}::text[]) AS t(termo)
+            WHERE translate(
+              lower(concat_ws(' ', title, resumo, categoria, topic, descricao)),
+              ${ACENTOS},
+              ${SEM_ACENTOS}
+            ) NOT LIKE '%' || termo || '%'
           )
         ORDER BY data_atualizacao DESC, id DESC
         LIMIT 8
