@@ -35,7 +35,7 @@ jobs:
         run: npm run build
 
       - name: Verify TypeScript types
-        run: npx tsc --noEmit
+        run: npm run typecheck
 
       - name: Lint changed source files
         env:
