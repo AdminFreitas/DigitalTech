@@ -61,7 +61,7 @@ function Page() {
           <div className="relative max-w-3xl p-7 md:p-12">
             <div className="inline-flex items-center gap-2 rounded-md border border-[#ef4444]/50 bg-[#450a0a]/75 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-[#fca5a5]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#ef4444]" />
-              Área de investigação · acesso monitorado
+              Área de investigação
             </div>
             <p className="mt-6 text-xs font-bold uppercase tracking-[.24em] text-[#fbbf24]">
               Dossiês · Evidências · Análise
@@ -86,9 +86,6 @@ function Page() {
                 </Link>
               ))}
             </nav>
-          </div>
-          <div className="absolute right-5 top-5 hidden rounded border border-[#fbbf24]/35 bg-black/60 px-3 py-2 text-[9px] font-bold uppercase tracking-[.2em] text-[#fbbf24] md:block">
-            Arquivo confidencial · DT-01
           </div>
         </header>
 
