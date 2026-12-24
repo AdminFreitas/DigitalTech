@@ -13,7 +13,7 @@ type CacheEntry = {
 
 const resultCache = new Map<string, CacheEntry>();
 const inFlight = new Map<string, Promise<unknown>>();
-const READ_CACHE_TTL_MS = 120_000;
+const READ_CACHE_TTL_MS = 300_000;
 const MAX_CACHE_ENTRIES = 256;
 
 // Cacheia somente SELECTs determinísticos. Consultas com lock, relógio,
