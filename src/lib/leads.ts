@@ -14,7 +14,9 @@ export const registrarLeadServico = createServerFn({ method: "POST" })
   .validator((data: LeadServico) => {
     const nome = String(data.nome ?? "")
       .trim();
-    const email = String(data.email ?? "").trim().toLowerCase();
+    const email = String(data.email ?? "")
+      .trim()
+      .toLowerCase();
     const telefone = String(data.telefone ?? "")
       .replace(/\D/g, "")
       .slice(0, 15);
@@ -22,7 +24,17 @@ export const registrarLeadServico = createServerFn({ method: "POST" })
     const mensagem = String(data.mensagem ?? "").trim();
     const website = String(data.website ?? "").trim();
 
-    if (website) return { nome, email, telefone, servico, mensagem, consentimento: true, website, requestId };
+    if (website) {
+      return {
+        nome,
+        email,
+        telefone,
+        servico,
+        mensagem,
+        consentimento: true,
+        website,
+      };
+    }
     if (nome.length < 2 || nome.length > 80) {
       throw new Error("Informe um nome válido.");
     }
@@ -68,15 +80,22 @@ export const registrarLeadServico = createServerFn({ method: "POST" })
         method: "POST",
         headers: { "Content-Type": "application/json", "X-API-Key": apiKey },
         body: JSON.stringify({
-          nome: data.nome, email: data.email, telefone: data.telefone || null,
-          assunto: data.servico, mensagem: data.mensagem, consentimento_contato: true,
-          idempotency_key: data.requestId, origem: "site_servicos",
+          nome: data.nome,
+          email: data.email,
+          telefone: data.telefone || null,
+          assunto: data.servico,
+          mensagem: data.mensagem,
+          consentimento_contato: true,
+          idempotency_key: requestId,
+          origem: "site_servicos",
         }),
         signal: AbortSignal.timeout(10000),
       });
     } catch {
       throw new Error("Não foi possível enviar sua solicitação. Tente novamente.");
     }
-    if (!response.ok) throw new Error("Não foi possível registrar sua solicitação. Tente novamente.");
+    if (!response.ok) {
+      throw new Error("Não foi possível registrar sua solicitação. Tente novamente.");
+    }
     return { ok: true };
   });
