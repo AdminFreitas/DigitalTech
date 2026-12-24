@@ -21,18 +21,17 @@ function normalizar(s: string): string {
 
 function pontuar(campos: string[], termos: string[]): number {
   const valores = campos.map(normalizar);
-  return termos.reduce(
-    (total, termo) =>
-      total +
-      valores.reduce(
-        (pontos, valor, index) => {
-          if (!valor.includes(termo)) return pontos;
-          return pontos + (index === 0 ? 5 : index === 1 ? 2 : 1);
-        },
-        0,
-      ),
-    0,
-  );
+  let total = 0;
+
+  for (const termo of termos) {
+    for (const [index, valor] of valores.entries()) {
+      if (valor.includes(termo)) {
+        total += index === 0 ? 5 : index === 1 ? 2 : 1;
+      }
+    }
+  }
+
+  return total;
 }
 
 /**
@@ -153,6 +152,7 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
               LIKE '%' || termo || '%'
           ) AS relevancia
         FROM noticias n
+        LEFT JOIN categorias c ON c.id = n.categoria_id
         WHERE n.status = 'publicado'
           AND NOT EXISTS (
             SELECT 1
@@ -161,7 +161,8 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
               n.titulo,
               n.resumo,
               n.conteudo_md,
-              regexp_replace(COALESCE(n.conteudo_html, ''), '<[^>]*>', ' ', 'g')
+              regexp_replace(COALESCE(n.conteudo_html, ''), '<[^>]*>', ' ', 'g'),
+              c.nome
             )), ${ACENTOS}, ${SEM_ACENTOS}) NOT LIKE '%' || termo || '%'
           )
         ORDER BY relevancia DESC, n.data_publicacao DESC

@@ -14,8 +14,8 @@ As duas variáveis são exclusivamente server-side. Não usar prefixo `VITE_` e 
 1. O formulário envia os campos para a Server Function `enviarContato`.
 2. A Server Function valida os campos, verifica o honeypot e chama `POST /api/central/webhooks/site/lead`.
 3. A chave é enviada no cabeçalho `X-API-Key`, em uma chamada server-to-server.
-4. A API Central registra nome, e-mail, assunto, mensagem, origem e consentimento na tabela `public.leads`.
-5. O navegador só recebe confirmação após HTTP 201. Erros internos e credenciais não são expostos.
+4. A API Central registra nome, e-mail, telefone opcional, assunto, mensagem, origem, consentimento e identificador idempotente na tabela `public.leads`.
+5. O navegador só recebe confirmação após HTTP 202. Erros internos e credenciais não são expostos.
 
 ## Consentimento e proteção
 

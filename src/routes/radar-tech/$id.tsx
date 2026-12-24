@@ -26,10 +26,12 @@ export const Route = createFileRoute("/radar-tech/$id")({
       return { meta: [{ title: "Radar Tech — DIGITALTECH" }] };
     }
 
-    const url = "https://digitaltech.digital/radar-tech/" + params.id;
+    const url = "https://www.digitaltech.digital/radar-tech/" + params.id;
     const published = isoDateTimeRadar(item.data_atualizacao);
-    const coverImage = urlImagemSegura(
-      item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)?.imagem_url || "",
+    const imagemCapa = urlImagemSegura(
+      item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url
+        && e.imagem_autor?.trim() && urlImagemSegura(e.imagem_credito_url)
+        && e.imagem_licenca?.trim() && urlImagemSegura(e.imagem_licenca_url))?.imagem_url,
     );
     return {
       meta: [
@@ -40,13 +42,19 @@ export const Route = createFileRoute("/radar-tech/$id")({
         { property: "og:description", content: item.resumo },
         { property: "og:url", content: url },
         { property: "og:site_name", content: "DIGITALTECH" },
-        { name: "twitter:card", content: "summary_large_image" },
-        ...(coverImage
+        ...(imagemCapa
           ? [
-              { property: "og:image" as const, content: coverImage },
-              { name: "twitter:image" as const, content: coverImage },
+              { property: "og:image", content: imagemCapa },
+              {
+                property: "og:image:alt",
+                content:
+                  item.evidencias?.find((e) => e.tipo === "imagem_item_visual")?.imagem_alt ||
+                  item.title,
+              },
+              { name: "twitter:image", content: imagemCapa },
             ]
           : []),
+        { name: "twitter:card", content: imagemCapa ? "summary_large_image" : "summary" },
         { name: "twitter:title", content: item.title },
         { name: "twitter:description", content: item.resumo },
       ],
@@ -59,10 +67,6 @@ export const Route = createFileRoute("/radar-tech/$id")({
             "@type": "Article",
             headline: item.title,
             description: item.resumo,
-            image: item.evidencias
-              .filter((e) => e.tipo === "imagem_item_visual" && e.imagem_url)
-              .map((e) => urlFonteSegura(e.imagem_url || ""))
-              .filter((image): image is string => Boolean(image)),
             datePublished: published,
             dateModified: published,
             mainEntityOfPage: url,
@@ -71,7 +75,7 @@ export const Route = createFileRoute("/radar-tech/$id")({
             publisher: {
               "@type": "Organization",
               name: "DIGITALTECH",
-              url: "https://digitaltech.digital",
+              url: "https://www.digitaltech.digital",
             },
           }),
         },
@@ -107,12 +111,14 @@ function RadarTechDetailPage() {
   if (!item) return null;
 
   const evidencias = Array.isArray(item.evidencias) ? item.evidencias : [];
-  const imagens = evidencias.filter((e) => e.tipo === "imagem_item_visual"
-    && Boolean(urlImagemSegura(e.imagem_url || ""))
-    && Boolean(e.imagem_autor?.trim())
-    && Boolean(urlImagemSegura(e.imagem_credito_url || ""))
-    && Boolean(e.imagem_licenca?.trim())
-    && Boolean(urlImagemSegura(e.imagem_licenca_url || "")));
+  const imagens = evidencias
+    .filter((e) => e.tipo === "imagem_item_visual"
+      && Boolean(e.imagem_autor?.trim())
+      && Boolean(e.imagem_licenca?.trim())
+      && Boolean(urlImagemSegura(e.imagem_credito_url))
+      && Boolean(urlImagemSegura(e.imagem_licenca_url)))
+    .map((e) => ({ ...e, imagemSegura: urlImagemSegura(e.imagem_url) }))
+    .filter((e) => Boolean(e.imagemSegura));
   const fontes = Array.isArray(item.fontes) ? item.fontes : [];
   const sourceMap = new Map(evidencias.map((e) => [e.url, e]));
   const links = [...new Set(fontes)]
@@ -161,40 +167,64 @@ function RadarTechDetailPage() {
         </header>
 
         {imagens.length > 0 && (
-          <section aria-label="Imagens dos produtos mencionados" className="mt-8 grid gap-5 sm:grid-cols-2">
-            {imagens.map((imagem, index) => (
-              <figure key={imagem.produto || imagem.imagem_url || index} className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)]">
-                <img
-                  src={urlImagemSegura(imagem.imagem_url || "") || undefined}
-                  alt={imagem.imagem_alt || imagem.produto || item.title}
-                  loading={index < 2 ? "eager" : "lazy"}
-                  decoding="async"
-                  className="aspect-[4/3] w-full object-contain bg-white"
-                />
-                <figcaption className="p-3 text-sm text-[var(--text-secondary)]">
-                  {imagem.produto || imagem.imagem_alt || "Imagem ilustrativa"}
-                  {imagem.imagem_autor && (
-                    <span className="block text-xs text-[var(--text-muted)]">
-                      Crédito: {urlImagemSegura(imagem.imagem_credito_url || "") ? (
-                        <a href={urlFonteSegura(imagem.imagem_credito_url || "")!} target="_blank" rel="noopener noreferrer" className="underline">
-                          {imagem.imagem_autor}
-                        </a>
-                      ) : imagem.imagem_autor}
-                    </span>
-                  )}
-                  {imagem.imagem_licenca && (
-                    <span className="block text-xs text-[var(--text-muted)]">
-                      Licença: {urlImagemSegura(imagem.imagem_licenca_url || "") ? (
-                        <a href={urlFonteSegura(imagem.imagem_licenca_url || "")!} target="_blank" rel="noopener noreferrer" className="underline">
-                          {imagem.imagem_licenca.toUpperCase()}
-                        </a>
-                      ) : imagem.imagem_licenca.toUpperCase()}
-                    </span>
-                  )}
-                  {imagem.imagem_fonte && <span className="block text-xs text-[var(--text-muted)]">Fonte: {imagem.imagem_fonte}</span>}
-                </figcaption>
-              </figure>
-            ))}
+          <section className="mt-9" aria-label="Imagens dos produtos e assuntos citados">
+            <h2 className="mb-5 font-display text-xl font-semibold text-[var(--text-primary)]">
+              Imagens relacionadas
+            </h2>
+            <div className="grid gap-5 sm:grid-cols-2">
+              {imagens.map((imagem, index) => {
+                const creditoUrl = urlImagemSegura(imagem.imagem_credito_url);
+                const licencaUrl = urlImagemSegura(imagem.imagem_licenca_url);
+                return (
+                  <figure
+                    key={imagem.produto || imagem.imagemSegura || index}
+                    className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)]"
+                  >
+                    <img
+                      src={imagem.imagemSegura || ""}
+                      alt={imagem.imagem_alt || imagem.produto || item.title}
+                      loading={index === 0 ? "eager" : "lazy"}
+                      decoding="async"
+                      className="aspect-video w-full object-cover"
+                      onError={(event) => {
+                        event.currentTarget.style.display = "none";
+                      }}
+                    />
+                    <figcaption className="space-y-1 p-3 text-xs text-[var(--text-muted)]">
+                      <span className="block font-medium text-[var(--text-secondary)]">
+                        {imagem.produto || imagem.titulo || "Imagem relacionada"}
+                      </span>
+                      <span className="block">
+                        {imagem.imagem_autor || "Autor não informado"}
+                        {imagem.imagem_fonte ? " · " + imagem.imagem_fonte : ""}
+                      </span>
+                      <span className="flex flex-wrap gap-x-3 gap-y-1">
+                        {creditoUrl && (
+                          <a
+                            href={creditoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-[color:var(--primary-cyan)]"
+                          >
+                            Ver origem
+                          </a>
+                        )}
+                        {licencaUrl && (
+                          <a
+                            href={licencaUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="underline hover:text-[color:var(--primary-cyan)]"
+                          >
+                            Licença {imagem.imagem_licenca || ""}
+                          </a>
+                        )}
+                      </span>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </div>
           </section>
         )}
 

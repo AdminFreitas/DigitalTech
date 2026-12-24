@@ -212,7 +212,10 @@ const Lens = () => (
   >
     <span className="pointer-events-none absolute -inset-1 rounded-full bg-[linear-gradient(135deg,rgba(255,255,255,.55),transparent_34%,rgba(0,212,255,.2)_62%,transparent_78%)]" />
     <span className="pointer-events-none absolute left-[5px] top-[3px] h-[9px] w-[17px] -rotate-[28deg] rounded-full bg-white/55 blur-[2px]" />
-    <svg {...svg} className="relative size-[17px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,.75)]">
+    <svg
+      {...svg}
+      className="relative size-[17px] text-white drop-shadow-[0_1px_2px_rgba(0,0,0,.75)]"
+    >
       <circle cx="11" cy="11" r="7" />
       <path d="m20 20-3.5-3.5" />
     </svg>
