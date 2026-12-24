@@ -35,6 +35,7 @@ jobs:
           src/components/investigacao/InvestigacaoHomeSection.tsx
           src/components/investigacao/MarkdownContent.tsx
           src/lib/artigos.ts
+          src/lib/db.ts
           src/lib/investigacoes.ts
           src/routes/investigacao-digital/index.tsx
           'src/routes/investigacao-digital/$slug.tsx'
