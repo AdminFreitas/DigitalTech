@@ -156,7 +156,8 @@ function Page() {
           <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-muted)]">
             <Link to="/investigacao-digital" search={{ pagina: 1 }}>
               Investigação Digital
-            </Link>{" "}/ {data.category.nome}
+            </Link>
+            {" "}/ {data.category.nome}
           </nav>
           <header className="mt-6 max-w-3xl">
             <p className="text-xs font-bold uppercase tracking-[.2em] text-[#a99cff]">Editoria</p>
@@ -247,7 +248,8 @@ function Page() {
         <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-muted)]">
           <Link to="/investigacao-digital" search={{ pagina: 1 }}>
             Investigação Digital
-          </Link>{" "}/{" "}
+          </Link>
+          {" "}/{" "}
           <Link
             to="/investigacao-digital/$slug"
             params={{ slug: item.subcategoria_slug }}
