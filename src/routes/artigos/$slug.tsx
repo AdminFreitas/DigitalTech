@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { formatarData } from "@/lib/content";
-import { getArtigoPorSlug } from "@/lib/artigos";
+import { getArtigoPorSlug, getArtigosRelacionados } from "@/lib/artigos";
 import { ServiceCTA } from "@/components/ServiceCTA";
 
 function normalizarHtml(html: string) {
@@ -18,6 +18,7 @@ export const Route = createFileRoute("/artigos/$slug")({
   loader: async ({ params }) => {
     const row = await getArtigoPorSlug({ data: params.slug });
     if (!row) throw notFound();
+    const relacionados = await getArtigosRelacionados({ data: { categoriaId: Number(row.categoria_id), slug: row.slug } });
     const data = row.data_publicacao instanceof Date ? row.data_publicacao.toISOString().slice(0, 10) : String(row.data_publicacao).slice(0, 10);
     const html = String(row.conteudo_html ?? "");
     const headings = [...html.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h[23]>/gi)].map((match, index) => {
@@ -38,6 +39,7 @@ export const Route = createFileRoute("/artigos/$slug")({
       readTime: row.tempo_leitura == null ? null : String(row.tempo_leitura),
       html: normalizarHtml(html),
       headings,
+      relacionados,
       imageUrl: row.imagem_url ?? null,
       imageAlt: row.imagem_alt ?? null,
       imageSource: row.imagem_fonte ?? null,
@@ -102,6 +104,7 @@ function ArtigoPage() {
               <div className="min-w-0">
                 <div className="prose-digitaltech max-w-none text-[16px] leading-[1.9] text-[var(--text-secondary)] [&_a]:text-[var(--primary-cyan)] [&_a]:underline [&_blockquote]:my-7 [&_blockquote]:border-l-2 [&_blockquote]:border-[var(--primary-cyan)] [&_blockquote]:pl-5 [&_code]:rounded [&_code]:bg-[var(--bg-card)] [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:text-sm [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:font-display [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h3]:mb-3 [&_h3]:mt-9 [&_h3]:font-display [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-white [&_img]:my-8 [&_img]:rounded-xl [&_li]:my-2 [&_ol]:my-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:my-5 [&_pre]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:bg-[var(--bg-card)] [&_pre]:p-5 [&_strong]:text-white [&_ul]:my-5 [&_ul]:list-disc [&_ul]:pl-6" dangerouslySetInnerHTML={{ __html: artigo.html }} />
                 <ServiceCTA context={artigo.category} />
+                {artigo.relacionados.length ? <section className="mt-14 border-t border-[var(--glass-border)] pt-8"><p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--primary-cyan)]">Continue lendo</p><h2 className="mt-2 font-display text-2xl font-bold text-white">Mais desta editoria</h2><div className="mt-5 grid gap-4 sm:grid-cols-2">{artigo.relacionados.map((item: any) => <Link key={item.id} to="/artigos/$slug" params={{ slug: item.slug }} className="group overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] hover:border-[var(--primary-cyan)]/40"><div className="aspect-[16/9] bg-[var(--bg-secondary)]">{item.imagem_url ? <img src={item.imagem_url} alt={item.titulo} loading="lazy" className="h-full w-full object-cover" /> : null}</div><div className="p-4"><p className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p><h3 className="mt-2 line-clamp-2 font-semibold text-white group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3><p className="mt-2 line-clamp-2 text-xs leading-5 text-[var(--text-secondary)]">{item.resumo}</p></div></Link>)}</div></section> : null}
                 <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--glass-border)] pt-6"><Link to="/artigos" className="text-sm font-semibold text-[var(--primary-cyan)] hover:text-white">← Voltar aos artigos</Link><button onClick={() => { if (typeof navigator !== "undefined" && navigator.clipboard) void navigator.clipboard.writeText(window.location.href); }} className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-xs text-[var(--text-secondary)] hover:border-[var(--primary-cyan)] hover:text-white">Copiar link do artigo</button></div>
               </div>
               {artigo.headings.length >= 3 ? <aside className="hidden lg:block"><div className="sticky top-24 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)]">Neste artigo</p><nav className="mt-4 space-y-3">{artigo.headings.map((heading) => <a key={heading.id} href={`#${heading.id}`} className={`block text-xs leading-5 text-[var(--text-secondary)] hover:text-white ${heading.level === 3 ? "pl-3" : "font-semibold"}`}>{heading.title}</a>)}</nav></div></aside> : null}
