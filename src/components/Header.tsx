@@ -209,15 +209,13 @@ export function Header() {
   }, []);
 
   const links = [
+    { href: "/", label: "Início" },
     { href: "/noticias", label: "Notícias" },
+    { href: "/artigos", label: "Artigos" },
     { href: "/radar-tech", label: "Radar Tech" },
     { href: "/investigacao-digital", label: "Investigação Digital" },
-    { href: "/artigos", label: "Artigos" },
-    { href: "/servicos", label: "Serviços" },
     { href: "/ferramentas", label: "Ferramentas" },
-    { href: "/#categorias", label: "Categorias" },
-    { href: "/#faq", label: "FAQ" },
-    { href: "/contato", label: "Contato" },
+    { href: "/servicos", label: "Serviços" },
   ];
 
   return (
