@@ -132,7 +132,7 @@ function Home() {
             <span className="mt-5 inline-flex rounded-lg border border-cyan-200/40 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100 transition group-hover:bg-cyan-300/20">Conhecer serviços →</span>
           </div>
           <div className="relative min-h-[190px] overflow-hidden md:min-h-full">
-            <img src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_900,h_520,q_auto,f_auto/v1798142471/digitaltech/homepage/digitaltech/homepage/servicos-digitaltech-workspace.webp" alt="Exemplos de sites, aplicativos, painéis de gestão e CRM desenvolvidos como soluções digitais" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
+            <img src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_900,h_520,q_auto,f_auto/v1798143187/digitaltech/homepage/servicos-sites-apps-crm-sistemas.webp" alt="Exemplos de sites, aplicativos, painéis de gestão e CRM desenvolvidos como soluções digitais" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]" />
             <div className="absolute inset-0 bg-gradient-to-r from-[#0b1425] via-[#0b1425]/35 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[#0b1425]/10 md:to-[#0b1425]/20" />
           </div>
         </Link>
