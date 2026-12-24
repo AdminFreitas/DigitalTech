@@ -5,6 +5,7 @@ import planet from "@/assets/planet.webp";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { ArrowRight, Code2, Database, Globe2, Workflow } from "lucide-react";
 import { formatarData } from "@/lib/content";
+import { normalizarTempoLeitura } from "@/lib/reading-time";
 import { getArtigos } from "@/lib/artigos";
 import { getNoticias } from "@/lib/noticias";
 import { getRadarUpdates } from "@/lib/radar";
@@ -112,7 +113,8 @@ export const Route = createFileRoute("/")({
         category: a.categoria,
         title: a.titulo,
         excerpt: a.resumo,
-        readTime: typeof tempo === "number" ? `${tempo} min` : String(tempo ?? ""),
+        readTime: normalizarTempoLeitura(tempo) ?? "",
+        author: a.autor_nome ?? "Redação DigitalTech",
         date: formatarData(dataISO),
         slug: a.slug,
         imageUrl: a.imagem_url ?? null,
@@ -155,6 +157,7 @@ type Article = {
   title: string;
   excerpt: string;
   readTime: string;
+  author: string;
   date: string;
   cover: string;
   imageUrl?: string | null;
@@ -707,7 +710,7 @@ function ArticleCard({ a, large = false }: { a: Article; large?: boolean }) {
         {a.imageUrl && (
           <img
             src={a.imageUrl}
-            alt={a.title}
+            alt=""
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
@@ -722,15 +725,21 @@ function ArticleCard({ a, large = false }: { a: Article; large?: boolean }) {
         >
           {a.title}
         </h3>
-        {large && (
-          <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-secondary)]">
+        {a.excerpt && (
+          <p className="mt-2 text-[14px] leading-relaxed text-[var(--text-secondary)] line-clamp-3">
             {a.excerpt}
           </p>
         )}
-        <div className="mt-4 flex items-center gap-3 text-[12px] text-[var(--text-secondary)]">
+        <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--text-secondary)]">
+          <span>{a.author}</span>
+          <span aria-hidden="true">·</span>
           <time>{a.date}</time>
-          <span className="h-1 w-1 rounded-full bg-[var(--text-secondary)]/40" />
-          <span>{a.readTime} de leitura</span>
+          {a.readTime && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{a.readTime} de leitura</span>
+            </>
+          )}
         </div>
       </div>
     </>
