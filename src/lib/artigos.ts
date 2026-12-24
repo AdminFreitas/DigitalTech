@@ -10,6 +10,7 @@ export const getArtigos = createServerFn({ method: "GET" }).handler(async () => 
     FROM artigos a
     JOIN categorias c ON c.id = a.categoria_id
     WHERE a.status = 'publicado'
+      AND NOT EXISTS (SELECT 1 FROM categorias p WHERE p.id = c.parent_id AND p.slug = 'investigacao-digital')
     ORDER BY a.data_publicacao DESC
   `;
   return rows;
@@ -26,6 +27,7 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
       FROM artigos a
       JOIN categorias c ON c.id = a.categoria_id
       WHERE a.slug = ${slug} AND a.status = 'publicado'
+        AND NOT EXISTS (SELECT 1 FROM categorias p WHERE p.id = c.parent_id AND p.slug = 'investigacao-digital')
       LIMIT 1
     `;
     return rows[0] ?? null;
