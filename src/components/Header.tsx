@@ -10,7 +10,12 @@ import {
 } from "@/components/liquid-glass/glass-menu";
 import { GlassSearch, type GlassSearchLayer } from "@/components/liquid-glass/glass-search";
 import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
-import { pesquisar, pesquisarArtigosBanco, pesquisarNoticiasBanco, pesquisarRadar } from "@/lib/pesquisa";
+import {
+  pesquisar,
+  pesquisarArtigosBanco,
+  pesquisarNoticiasBanco,
+  pesquisarRadar,
+} from "@/lib/pesquisa";
 
 const SWEEP_COLORS = ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"];
 
