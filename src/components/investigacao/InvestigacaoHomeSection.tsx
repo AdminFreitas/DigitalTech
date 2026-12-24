@@ -12,14 +12,13 @@ export function InvestigacaoHomeSection() {
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,9,.96)_0%,rgba(12,5,9,.84)_48%,rgba(20,3,8,.2)_100%)]" />
         <div className="relative flex min-h-[230px] flex-col justify-center p-7 md:min-h-[270px] md:p-10">
           <span className="inline-flex w-fit items-center gap-2 rounded border border-red-500/55 bg-red-950/80 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-red-200">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> Área restrita · acesso monitorado
+            <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> Investigação especial
           </span>
           <p className="mt-5 text-[11px] font-bold uppercase tracking-[.25em] text-amber-300">Dossiês · Evidências · Análises</p>
           <h2 className="mt-2 font-display text-3xl font-extrabold text-white md:text-4xl">Investigação Digital</h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/75 md:text-base">Bastidores, descobertas e assuntos que exigem um olhar investigativo. Informação sob análise, sem conclusões precipitadas.</p>
           <span className="mt-5 inline-flex w-fit items-center gap-2 border-b border-amber-300/60 pb-1 text-sm font-bold text-amber-200 transition group-hover:text-white">Acessar investigações <span aria-hidden="true">→</span></span>
         </div>
-        <span className="absolute right-5 top-5 hidden rounded border border-amber-300/35 bg-black/60 px-3 py-2 text-[9px] font-bold uppercase tracking-[.2em] text-amber-200 md:block">Arquivo confidencial · DT-01</span>
       </Link>
     </section>
   );
