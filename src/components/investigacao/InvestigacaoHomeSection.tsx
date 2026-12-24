@@ -35,6 +35,7 @@ export function InvestigacaoHomeSection({ items }: { items: Item[] }) {
         </div>
         <Link
           to="/investigacao-digital"
+          search={{ pagina: 1 }}
           className="text-sm font-semibold text-[#a99cff] hover:underline"
         >
           Ver todas as investigações →
@@ -45,6 +46,7 @@ export function InvestigacaoHomeSection({ items }: { items: Item[] }) {
         <Link
           to="/investigacao-digital/$slug"
           params={{ slug: featured.slug }}
+          search={{ pagina: 1 }}
           className="mb-5 grid overflow-hidden rounded-2xl border border-[#8b7cff]/35 bg-[var(--bg-card)] md:grid-cols-2"
         >
           {featured.imagem_url && (
@@ -74,6 +76,7 @@ export function InvestigacaoHomeSection({ items }: { items: Item[] }) {
               key={item.id}
               to="/investigacao-digital/$slug"
               params={{ slug: item.slug }}
+              search={{ pagina: 1 }}
               className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:-translate-y-0.5 hover:border-[#8b7cff]/50"
             >
               {item.imagem_url && (
