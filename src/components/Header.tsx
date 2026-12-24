@@ -11,6 +11,7 @@ import {
 import { GlassSearch, type GlassSearchLayer } from "@/components/liquid-glass/glass-search";
 import { sweepFrom, sweepPage } from "@/components/liquid-glass/glass-sweep";
 import { pesquisar, pesquisarRadar } from "@/lib/pesquisa";
+import { pesquisarInvestigacoes } from "@/lib/investigacoes";
 
 const SWEEP_COLORS = ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"];
 
@@ -82,6 +83,15 @@ export function Header() {
         },
       },
       {
+        value: "investigacoes",
+        label: "Investigação Digital",
+        icon: <Compass />,
+        search: async (query) => {
+          const results = await pesquisarInvestigacoes({ data: query });
+          return results.map((item) => ({ value: item.url, label: item.titulo, description: item.resumo }));
+        },
+      },
+      {
         value: "tools",
         label: "Ferramentas",
         icon: <Wrench />,
@@ -115,7 +125,7 @@ export function Header() {
   const searchField = (className: string) => (
     <GlassSearch
       label="Pesquisar no DigitalTech"
-      placeholder="Buscar artigos, notícias, Radar Tech..."
+      placeholder="Buscar artigos, notícias, investigações, Radar Tech..."
       layers={searchLayers}
       limit={8}
       layersAfter={1200}
@@ -186,6 +196,7 @@ export function Header() {
   const links = [
     { href: "/noticias", label: "Notícias" },
     { href: "/radar-tech", label: "Radar Tech" },
+    { href: "/investigacao-digital", label: "Investigação Digital" },
     { href: "/artigos", label: "Artigos" },
     { href: "/servicos", label: "Serviços" },
     { href: "/ferramentas", label: "Ferramentas" },
