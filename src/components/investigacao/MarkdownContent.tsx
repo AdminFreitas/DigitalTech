@@ -32,6 +32,7 @@ function tokenList(value: unknown): MdToken[] {
 function safeHref(value: string | undefined, image = false): string | null {
   if (!value) return null;
   const href = value.trim();
+  if (href.includes("\\") || href.startsWith("//")) return null;
   if (href.startsWith("/") || href.startsWith("#")) return href;
 
   try {
