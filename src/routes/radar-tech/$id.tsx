@@ -5,6 +5,7 @@ import {
   isoDateTimeRadar,
   rotuloClassificacao,
   urlFonteSegura,
+  urlImagemSegura,
 } from "@/lib/radar-format";
 import { MarkdownContent } from "@/components/radar/MarkdownContent";
 
@@ -27,7 +28,7 @@ export const Route = createFileRoute("/radar-tech/$id")({
 
     const url = "https://digitaltech.digital/radar-tech/" + params.id;
     const published = isoDateTimeRadar(item.data_atualizacao);
-    const coverImage = urlFonteSegura(
+    const coverImage = urlImagemSegura(
       item.evidencias?.find((e) => e.tipo === "imagem_item_visual" && e.imagem_url)?.imagem_url || "",
     );
     return {
@@ -106,7 +107,12 @@ function RadarTechDetailPage() {
   if (!item) return null;
 
   const evidencias = Array.isArray(item.evidencias) ? item.evidencias : [];
-  const imagens = evidencias.filter((e) => e.tipo === "imagem_item_visual" && urlFonteSegura(e.imagem_url || ""));
+  const imagens = evidencias.filter((e) => e.tipo === "imagem_item_visual"
+    && Boolean(urlImagemSegura(e.imagem_url || ""))
+    && Boolean(e.imagem_autor?.trim())
+    && Boolean(urlImagemSegura(e.imagem_credito_url || ""))
+    && Boolean(e.imagem_licenca?.trim())
+    && Boolean(urlImagemSegura(e.imagem_licenca_url || "")));
   const fontes = Array.isArray(item.fontes) ? item.fontes : [];
   const sourceMap = new Map(evidencias.map((e) => [e.url, e]));
   const links = [...new Set(fontes)]
@@ -159,7 +165,7 @@ function RadarTechDetailPage() {
             {imagens.map((imagem, index) => (
               <figure key={imagem.produto || imagem.imagem_url || index} className="overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)]">
                 <img
-                  src={urlFonteSegura(imagem.imagem_url || "") || undefined}
+                  src={urlImagemSegura(imagem.imagem_url || "") || undefined}
                   alt={imagem.imagem_alt || imagem.produto || item.title}
                   loading={index < 2 ? "eager" : "lazy"}
                   decoding="async"
@@ -169,7 +175,7 @@ function RadarTechDetailPage() {
                   {imagem.produto || imagem.imagem_alt || "Imagem ilustrativa"}
                   {imagem.imagem_autor && (
                     <span className="block text-xs text-[var(--text-muted)]">
-                      Crédito: {urlFonteSegura(imagem.imagem_credito_url || "") ? (
+                      Crédito: {urlImagemSegura(imagem.imagem_credito_url || "") ? (
                         <a href={urlFonteSegura(imagem.imagem_credito_url || "")!} target="_blank" rel="noopener noreferrer" className="underline">
                           {imagem.imagem_autor}
                         </a>
@@ -178,7 +184,7 @@ function RadarTechDetailPage() {
                   )}
                   {imagem.imagem_licenca && (
                     <span className="block text-xs text-[var(--text-muted)]">
-                      Licença: {urlFonteSegura(imagem.imagem_licenca_url || "") ? (
+                      Licença: {urlImagemSegura(imagem.imagem_licenca_url || "") ? (
                         <a href={urlFonteSegura(imagem.imagem_licenca_url || "")!} target="_blank" rel="noopener noreferrer" className="underline">
                           {imagem.imagem_licenca.toUpperCase()}
                         </a>

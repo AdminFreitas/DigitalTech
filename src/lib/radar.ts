@@ -21,7 +21,11 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
             FROM jsonb_array_elements(COALESCE(radar_updates.evidencias, '[]'::jsonb))
               WITH ORDINALITY AS item(e, ordem)
             WHERE e->>'tipo' = 'imagem_item_visual'
-              AND NULLIF(e->>'imagem_url', '') IS NOT NULL
+              AND e->>'imagem_url' LIKE 'https://%'
+              AND NULLIF(e->>'imagem_autor', '') IS NOT NULL
+              AND NULLIF(e->>'imagem_credito_url', '') LIKE 'https://%'
+              AND NULLIF(e->>'imagem_licenca', '') IS NOT NULL
+              AND NULLIF(e->>'imagem_licenca_url', '') LIKE 'https://%'
             ORDER BY ordem
             LIMIT 1
           ) AS imagem_url
@@ -77,7 +81,14 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
               'tipo', e->>'tipo'
             ) ORDER BY ev.ordem)
             FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) WITH ORDINALITY AS ev(e, ordem)
-            WHERE NULLIF(e->>'url', '') IS NOT NULL OR NULLIF(e->>'imagem_url', '') IS NOT NULL
+            WHERE NULLIF(e->>'url', '') IS NOT NULL OR (
+              e->>'tipo' = 'imagem_item_visual'
+              AND e->>'imagem_url' LIKE 'https://%'
+              AND NULLIF(e->>'imagem_autor', '') IS NOT NULL
+              AND NULLIF(e->>'imagem_credito_url', '') LIKE 'https://%'
+              AND NULLIF(e->>'imagem_licenca', '') IS NOT NULL
+              AND NULLIF(e->>'imagem_licenca_url', '') LIKE 'https://%'
+            )
           ), '[]'::jsonb) AS evidencias,
           COALESCE(r.fontes, '[]'::jsonb) AS fontes,
           r.data_atualizacao,

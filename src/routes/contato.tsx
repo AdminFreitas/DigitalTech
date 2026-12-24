@@ -41,6 +41,7 @@ function ContatoPage() {
           mensagem: String(dados.get("mensagem") ?? ""),
           consentimentoContato: dados.get("consentimento_contato") === "on",
           honeypot: String(dados.get("_gotcha") ?? ""),
+          requestId: crypto.randomUUID(),
         },
       });
       form.reset();

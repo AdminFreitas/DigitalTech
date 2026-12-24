@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import type { RadarUpdateSummary } from "@/types/radar";
-import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao, urlFonteSegura } from "@/lib/radar-format";
+import { formatarDataRadar, isoDateTimeRadar, rotuloClassificacao, urlImagemSegura } from "@/lib/radar-format";
 
 export function RadarCard({ item }: { item: RadarUpdateSummary }) {
-  const imagemUrl = item.imagem_url ? urlFonteSegura(item.imagem_url) : null;
+  const imagemUrl = item.imagem_url ? urlImagemSegura(item.imagem_url) : null;
 
   return (
     <Link
@@ -40,6 +40,7 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
       >
         Atualizado em {formatarDataRadar(item.data_atualizacao)}
       </time>
+      {imagemUrl && <span className="mt-2 block text-[11px] text-[var(--text-muted)]">Créditos e licença na análise completa</span>}
       <span className="mt-4 inline-flex text-sm font-medium text-[color:var(--primary-cyan)]">
         Ver análise →
       </span>
