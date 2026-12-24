@@ -29,7 +29,7 @@ export const Route = createFileRoute("/investigacao-digital/")({
       { property: "og:type", content: "website" },
       {
         property: "og:image",
-        content: "https://www.digitaltech.digitalhttps://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_740,h_344,q_100,f_auto/v1798144543/digitaltech/homepage/investigacao-digital-cadeado-binario.jpg",
+        content: "https://www.digitaltech.digitalhttps://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1400,h_788,q_auto:best,f_auto/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg",
       },
     ],
     links: [
@@ -52,7 +52,7 @@ function Page() {
       <div className="mx-auto max-w-6xl">
         <header className="relative isolate overflow-hidden rounded-3xl border border-[#7f1d1d]/80 bg-[#10090c] shadow-[0_24px_80px_rgba(127,29,29,.16)]">
           <img
-            src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_740,h_344,q_100,f_auto/v1798144543/digitaltech/homepage/investigacao-digital-cadeado-binario.jpg"
+            src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1400,h_788,q_auto:best,f_auto/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg"
             alt=""
             aria-hidden="true"
             className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80"
@@ -118,7 +118,7 @@ function Page() {
                     />
                   ) : (
                     <img
-                      src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_740,h_344,q_100,f_auto/v1798144543/digitaltech/homepage/investigacao-digital-cadeado-binario.jpg"
+                      src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1400,h_788,q_auto:best,f_auto/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg"
                       alt=""
                       aria-hidden="true"
                       className="h-full min-h-64 w-full object-cover"
@@ -166,7 +166,7 @@ function Page() {
                       />
                     ) : (
                       <img
-                        src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_740,h_344,q_100,f_auto/v1798144543/digitaltech/homepage/investigacao-digital-cadeado-binario.jpg"
+                        src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1400,h_788,q_auto:best,f_auto/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg"
                         alt=""
                         aria-hidden="true"
                         loading="lazy"
