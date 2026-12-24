@@ -53,15 +53,10 @@ jobs:
 
           lint_files=()
           glass_search_changed=false
-          root_changed=false
           for file in "${changed[@]}"; do
             [[ -f "${file}" ]] || continue
             if [[ "${file}" == "src/components/liquid-glass/glass-search.tsx" ]]; then
               glass_search_changed=true
-              continue
-            fi
-            if [[ "${file}" == "src/routes/__root.tsx" ]]; then
-              root_changed=true
               continue
             fi
             [[ "${file}" == "src/routeTree.gen.ts" ]] && continue
@@ -77,10 +72,6 @@ jobs:
             npx eslint --rule 'prettier/prettier: off' src/components/liquid-glass/glass-search.tsx
           fi
 
-          if [[ "${root_changed}" == true ]]; then
-            # Preserve the existing root layout formatting debt while checking its other rules.
-            npx eslint --rule 'prettier/prettier: off' src/routes/__root.tsx
-          fi
 
           git diff --check "${BASE_SHA}" "${HEAD_SHA}"
 
