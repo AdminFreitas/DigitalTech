@@ -242,10 +242,10 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
         <Link to="/" className="flex shrink-0 items-center gap-2.5">
           <span
-            className="text-[1.05rem] font-bold tracking-[-0.02em] text-[var(--text-primary)]"
+            className="text-[1.05rem] font-extrabold tracking-[0.08em] text-[var(--text-primary)] drop-shadow-[0_0_12px_rgba(0,212,255,0.18)]"
             style={{ fontFamily: '"Space Grotesk", sans-serif' }}
           >
-            digitaltech<span className="text-[#00D4FF]">.</span>
+            DIGITALTECH<span className="ml-0.5 text-[#00D4FF]">.</span>
           </span>
         </Link>
 
