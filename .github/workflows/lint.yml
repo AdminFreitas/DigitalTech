@@ -6,7 +6,7 @@ on:
       - main
       - feat/investigacao-digital-editoria
   pull_request:
-    branches: [main]
+    branches: [main, feat/investigacao-digital-editoria]
   workflow_dispatch:
 
 permissions:
@@ -39,5 +39,11 @@ jobs:
           'src/routes/investigacao-digital/$slug.tsx'
           src/routes/__root.tsx
           src/components/Header.tsx
+      - name: Lint card metadata files
+        if: github.head_ref == 'fix/editorial-card-metadata'
+        run: npx eslint src/components/noticias/NewsCard.tsx src/lib/artigos.ts src/lib/reading-time.ts
+      - name: Test reading-time normalization
+        if: github.head_ref == 'fix/editorial-card-metadata'
+        run: npm run test:unit
       - name: Run ESLint
         run: npm run lint
