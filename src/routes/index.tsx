@@ -151,15 +151,17 @@ function SectionHeading({ eyebrow, title, href, linkLabel }: { eyebrow: string; 
 
 function ArticleMini({ item }: { item: any }) {
   return (
-    <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex min-h-[132px] gap-4 rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-3 transition hover:border-[var(--primary-cyan)]/45">
-      <div className="h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-secondary)]">
-        {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent_55%),#101a2c]" />}
+    <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex min-h-[148px] items-stretch gap-0 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/45">
+      <div className="w-[30%] min-w-[104px] shrink-0 self-stretch overflow-hidden bg-[var(--bg-secondary)]">
+        {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} loading="lazy" className="h-full min-h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full min-h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent 55%),#101a2c]" />}
       </div>
-      <div className="min-w-0 py-1">
-        <p className="text-[9px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p>
-        <h3 className="mt-2 text-sm font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>
-        {item.resumo ? <p className="mt-1 text-xs leading-5 text-[var(--text-secondary)]">{item.resumo}</p> : null}
-        <div className="mt-2 flex flex-wrap gap-2 text-[10px] text-[var(--text-muted)]">
+      <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
+        <div className="min-w-0">
+          <p className="text-[9px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p>
+          <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>
+          {item.resumo ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--text-secondary)]">{item.resumo}</p> : null}
+        </div>
+        <div className="mt-3 flex flex-wrap gap-2 text-[10px] text-[var(--text-muted)]">
           <time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>
           {item.tempo_leitura ? <span>{item.tempo_leitura} min de leitura</span> : null}
         </div>
@@ -167,7 +169,6 @@ function ArticleMini({ item }: { item: any }) {
     </Link>
   );
 }
-
 function ArticleCard({ item }: { item: any }) {
   return (
     <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition duration-300 hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45">
