@@ -40,18 +40,6 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
           ), r.title) AS imagem_alt
         FROM radar_updates r
         WHERE r.status = 'aprovado'
-          AND (
-            r.verificacao_factual->>'estado_visual' = 'pronto'
-            OR (
-              r.verificacao_factual->>'estado_visual' IS NULL
-              AND EXISTS (
-                SELECT 1
-                FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS visual(e)
-                WHERE e->>'tipo' = 'imagem_item_visual'
-                  AND NULLIF(e->>'imagem_url', '') IS NOT NULL
-              )
-            )
-          )
         ORDER BY r.data_atualizacao DESC, r.id DESC
         LIMIT ${limit + 1} OFFSET ${offset}
       `;
@@ -114,18 +102,6 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
         FROM radar_updates r
         WHERE r.id = ${id}
           AND r.status = 'aprovado'
-          AND (
-            r.verificacao_factual->>'estado_visual' = 'pronto'
-            OR (
-              r.verificacao_factual->>'estado_visual' IS NULL
-              AND EXISTS (
-                SELECT 1
-                FROM jsonb_array_elements(COALESCE(r.evidencias, '[]'::jsonb)) AS visual(e)
-                WHERE e->>'tipo' = 'imagem_item_visual'
-                  AND NULLIF(e->>'imagem_url', '') IS NOT NULL
-              )
-            )
-          )
         LIMIT 1
       `;
 
