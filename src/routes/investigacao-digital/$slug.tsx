@@ -244,7 +244,11 @@ function Page() {
       <div className="mx-auto max-w-3xl">
         <nav aria-label="Breadcrumb" className="text-xs text-[var(--text-muted)]">
           <Link to="/investigacao-digital" search={{ pagina: 1 }}>Investigação Digital</Link> /{" "}
-          <Link to="/investigacao-digital/$slug" params={{ slug: item.subcategoria_slug }} search={{ pagina: 1 }}>
+          <Link
+            to="/investigacao-digital/$slug"
+            params={{ slug: item.subcategoria_slug }}
+            search={{ pagina: 1 }}
+          >
             {item.subcategoria}
           </Link>
         </nav>
