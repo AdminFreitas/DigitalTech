@@ -14,9 +14,10 @@ type CadastroAssinante = {
 export const cadastrarAssinante = createServerFn({ method: "POST" })
   .validator((data: CadastroAssinante) => {
     const nome = String(data.nome ?? "").trim();
-    const emailInformado = String(data.email ?? "").trim().toLowerCase();
-    const telefoneInformado = String(data.telefone ?? "")
-      .replace(/\D/g, "");
+    const emailInformado = String(data.email ?? "")
+      .trim()
+      .toLowerCase();
+    const telefoneInformado = String(data.telefone ?? "").replace(/\D/g, "");
     const receberEmail = data.receberEmail === true;
     const receberWhatsapp = data.receberWhatsapp === true;
 
@@ -45,9 +46,10 @@ export const cadastrarAssinante = createServerFn({ method: "POST" })
       telefone: receberWhatsapp ? telefoneInformado : null,
       receberEmail,
       receberWhatsapp,
-      origem: String(data.origem ?? "footer")
-        .trim()
-        .slice(0, 80) || "footer",
+      origem:
+        String(data.origem ?? "footer")
+          .trim()
+          .slice(0, 80) || "footer",
     };
   })
   .handler(async ({ data }) => {
