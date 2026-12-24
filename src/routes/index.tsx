@@ -708,11 +708,7 @@ function ArticleCard({ a, large = false }: { a: Article; large?: boolean }) {
         style={a.imageUrl ? undefined : { background: a.cover }}
       >
         {a.imageUrl && (
-          <img
-            src={a.imageUrl}
-            alt=""
-            className="absolute inset-0 h-full w-full object-cover"
-          />
+          <img src={a.imageUrl} alt="" className="absolute inset-0 h-full w-full object-cover" />
         )}
         <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_50%_120%,rgba(0,0,0,0.55),transparent_60%)]" />
         <div className="absolute left-4 top-4 inline-flex items-center rounded-full border border-white/15 bg-black/30 px-2.5 py-1 text-[10px] uppercase tracking-[0.18em] text-white/85 backdrop-blur">
