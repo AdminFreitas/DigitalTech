@@ -118,12 +118,13 @@ export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(
   
   `;
   
-  return raizes.map((r: any) => ({
-  
-    ...r,
-  
-    filhosIds: [r.id, ...todasFilhas.filter((f: any) => f.parent_id === r.id).map((f: any) => f.id)],
-  
-  }));
+  return raizes.map((r: any) => {
+    const filhos = todasFilhas.filter((f: any) => f.parent_id === r.id);
+    return {
+      ...r,
+      filhosIds: [r.id, ...filhos.map((f: any) => f.id)],
+      filhos,
+    };
+  });
   
 });
