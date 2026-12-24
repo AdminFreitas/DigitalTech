@@ -29,7 +29,7 @@ export const Route = createFileRoute("/investigacao-digital/")({
       { property: "og:type", content: "website" },
       {
         property: "og:image",
-        content: "https://www.digitaltech.digitalhttps://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1400,h_788,q_auto:best,f_auto/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg",
+        content: "https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1400,h_788,q_auto:best,f_auto/v1798145649/digitaltech/homepage/investigacao-digital-cadeado-direita.jpg",
       },
     ],
     links: [
