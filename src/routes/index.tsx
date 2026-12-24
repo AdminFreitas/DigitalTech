@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
     const [artigos, noticias, radar, investigacoes, categorias] = await Promise.all([
       getArtigos(),
       getNoticias(),
-      getRadarUpdates({ data: { limit: 3, offset: 0 } }),
+      getRadarUpdates({ data: { limit: 4, offset: 0 } }),
       getInvestigacoes({ data: { limit: 4, offset: 0 } }),
       getCategoriasComFilhas(),
     ]);
@@ -45,8 +45,8 @@ function Home() {
   const destaque = artigos.find((item) => Boolean(item.editoria_destaque)) ?? artigos[0];
   const secundarios = artigos.filter((item) => item.id !== destaque?.id).slice(0, 3);
   const noticiaDestaque = noticias.find((item) => Boolean(item.destaque)) ?? noticias[0];
-  const noticiasRecentes = noticias.filter((item) => item.id !== noticiaDestaque?.id).slice(0, 4);
-  const recentes = artigos.filter((item) => item.id !== destaque?.id).slice(0, 6);
+  const noticiasRecentes = noticias.filter((item) => item.id !== noticiaDestaque?.id).slice(0, 3);
+  const artigosDaSecao = artigos.filter((item) => item.id !== destaque?.id).slice(0, 4);
   const recomendados = artigos.filter((item) => Boolean(item.editoria_destaque) && item.id !== destaque?.id).slice(0, 3);
 
   return (
@@ -104,26 +104,42 @@ function Home() {
         </section>
       ) : <EmptySection title="Artigos em preparação" text="Os artigos publicados aparecerão nesta área." />}
 
+      <InvestigacaoHomeSection />
+
       <section className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/40">
         <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
-          <SectionHeading eyebrow="Acompanhe o setor" title="Últimas notícias" href="/noticias" linkLabel="Ver todas as notícias" />
-          {noticiaDestaque ? <div className="mt-6 grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-            <Link to="/noticias/$slug" params={{ slug: noticiaDestaque.slug }} className="group grid overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:grid-cols-[.9fr_1.1fr]">
-              {noticiaDestaque.cover_image ? <img src={noticiaDestaque.cover_image} alt={noticiaDestaque.titulo} className="h-56 w-full object-cover md:h-full" /> : <div className="min-h-48 bg-[linear-gradient(135deg,#13243c,#0b1020)]" />}
-              <div className="p-6 md:p-7"><span className="text-[10px] font-bold uppercase tracking-widest text-[var(--secondary-jade)]">{noticiaDestaque.categoria_nome}</span><h3 className="mt-3 font-display text-xl font-bold leading-snug group-hover:text-[var(--primary-cyan)] md:text-2xl">{noticiaDestaque.titulo}</h3><p className="mt-3 line-clamp-3 text-sm leading-6 text-[var(--text-secondary)]">{noticiaDestaque.resumo}</p><div className="mt-5 text-xs text-[var(--text-muted)]">{noticiaDestaque.fonte ? noticiaDestaque.fonte + " · " : ""}{formatarData(dataISO(noticiaDestaque.data_publicacao))}</div></div>
+          <SectionHeading eyebrow="Acompanhe o setor" title="Notícias" href="/noticias" linkLabel="Ver todas as notícias" />
+          {noticiaDestaque ? <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
+            <Link to="/noticias/$slug" params={{ slug: noticiaDestaque.slug }} className="group relative min-h-[320px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:min-h-[420px]">
+              {noticiaDestaque.cover_image ? <img src={noticiaDestaque.cover_image} alt={noticiaDestaque.titulo} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /> : <div className="absolute inset-0 bg-[linear-gradient(135deg,#13243c,#0b1020)]" />}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-[#080d18]/45 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-6 md:p-8"><span className="text-[10px] font-bold uppercase tracking-widest text-cyan-200">{noticiaDestaque.categoria_nome}</span><h3 className="mt-3 font-display text-2xl font-bold leading-tight text-white md:text-3xl">{noticiaDestaque.titulo}</h3><p className="mt-3 line-clamp-2 text-sm text-white/75">{noticiaDestaque.resumo}</p><time className="mt-4 block text-xs text-white/60">{formatarData(dataISO(noticiaDestaque.data_publicacao))}</time></div>
             </Link>
-            <div className="grid gap-3 sm:grid-cols-2">{noticiasRecentes.map((item) => <Link key={item.id} to="/noticias/$slug" params={{ slug: item.slug }} className="group flex min-h-[148px] items-stretch gap-0 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/40"><div className="w-[30%] min-w-[104px] shrink-0 self-stretch overflow-hidden bg-[var(--bg-secondary)]">{item.cover_image ? <img src={item.cover_image} alt={item.titulo} loading="lazy" className="h-full min-h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full min-h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent 55%),#101a2c]" />}</div><div className="flex min-w-0 flex-1 flex-col justify-between p-4"><div className="min-w-0"><span className="text-[9px] font-bold uppercase tracking-wider text-[var(--secondary-jade)]">{item.categoria_nome}</span><h3 className="mt-2 line-clamp-2 text-sm font-semibold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>{item.resumo ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--text-secondary)]">{item.resumo}</p> : null}</div><time className="mt-3 block text-[10px] text-[var(--text-muted)]">{formatarData(dataISO(item.data_publicacao))}</time></div></Link>)}</div>
+            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+              {noticiasRecentes.map((item) => <ArticleMini key={item.id} item={{...item, imagem_url:item.cover_image, categoria:item.categoria_nome, tempo_leitura:null}} href="/noticias/$slug" />)}
+              {noticiasRecentes.length === 0 ? <p className="rounded-2xl border border-[var(--glass-border)] p-5 text-sm text-[var(--text-secondary)]">Novas notícias serão apresentadas aqui.</p> : null}
+            </div>
           </div> : <p className="mt-6 text-sm text-[var(--text-secondary)]">Nenhuma notícia publicada no momento.</p>}
         </div>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
-        <SectionHeading eyebrow="Aprofundamento" title="Artigos recentes" href="/artigos" linkLabel="Arquivo de artigos" />
-        {recentes.length ? <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{recentes.map((item) => <ArticleCard key={item.id} item={item} />)}</div> : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
+      <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
+        <Link to="/servicos" className="group relative block overflow-hidden rounded-3xl border border-cyan-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(0,212,255,.2),transparent_45%),linear-gradient(120deg,#101b31,#0b1020)] p-7 transition hover:border-cyan-300/60 md:p-10">
+          <div className="max-w-3xl"><p className="text-[10px] font-bold uppercase tracking-[.24em] text-cyan-200">Soluções digitais</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Serviços DigitalTech</h2><p className="mt-3 text-sm leading-6 text-white/70 md:text-base">Tecnologia aplicada para melhorar sua presença digital, produtividade e operação.</p><span className="mt-5 inline-flex rounded-lg border border-cyan-200/40 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100 transition group-hover:bg-cyan-300/20">Conhecer serviços →</span></div>
+          <span aria-hidden="true" className="absolute -bottom-12 -right-3 hidden font-display text-[180px] font-black leading-none text-cyan-200/[.06] md:block">DT</span>
+        </Link>
+      </section>
+
+      <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-14">
+        <SectionHeading eyebrow="Aprofundamento" title="Artigos" href="/artigos" linkLabel="Ver todos os artigos" />
+        {artigosDaSecao.length ? <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
+          <ArticleFeature item={artigosDaSecao[0]} />
+          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">{artigosDaSecao.slice(1,4).map((item)=><ArticleMini key={item.id} item={item}/>)}</div>
+        </div> : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
       </section>
 
       <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radar} /></div>
-      <InvestigacaoHomeSection items={investigacoes} />
+      <InvestigacaoHomeSection />
 
       {recomendados.length ? <section className="mx-auto max-w-7xl px-5 pb-12 md:px-8 md:pb-16"><SectionHeading eyebrow="Seleção editorial" title="Leituras recomendadas" href="/artigos" linkLabel="Explorar artigos" /><div className="mt-6 grid gap-4 md:grid-cols-3">{recomendados.map((item) => <ArticleCard key={item.id} item={item} />)}</div></section> : null}
 
@@ -149,7 +165,15 @@ function SectionHeading({ eyebrow, title, href, linkLabel }: { eyebrow: string; 
   return <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[.22em] text-[var(--primary-cyan)]">{eyebrow}</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">{title}</h2></div>{href && linkLabel ? <Link to={href} className="text-sm font-semibold text-[var(--primary-cyan)] hover:text-white">{linkLabel} →</Link> : null}</div>;
 }
 
-function ArticleMini({ item }: { item: any }) {
+function ArticleFeature({ item }: { item: any }) {
+  return <Link to="/artigos/$slug" params={{slug:item.slug}} className="group relative min-h-[320px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:min-h-[420px]">
+    {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"/> : <div className="absolute inset-0 bg-[linear-gradient(135deg,#15223a,#0b1020)]"/>}
+    <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-[#080d18]/45 to-transparent"/>
+    <div className="absolute inset-x-0 bottom-0 p-6 md:p-8"><span className="text-[10px] font-bold uppercase tracking-widest text-cyan-200">{item.categoria}</span><h3 className="mt-3 font-display text-2xl font-bold leading-tight text-white md:text-3xl">{item.titulo}</h3><p className="mt-3 line-clamp-2 text-sm text-white/75">{item.resumo}</p><time className="mt-4 block text-xs text-white/60">{formatarData(dataISO(item.data_publicacao))}</time></div>
+  </Link>;
+}
+
+function ArticleMini({ item, href = "/artigos/$slug" }: { item: any; href?: string }) {
   return (
     <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex min-h-[148px] items-stretch gap-0 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/45">
       <div className="w-[30%] min-w-[104px] shrink-0 self-stretch overflow-hidden bg-[var(--bg-secondary)]">
