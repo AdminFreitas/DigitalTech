@@ -186,8 +186,8 @@ function ArticleFeature({ item }: { item: any }) {
 
 function ArticleMini({ item, href = "/artigos/$slug" }: { item: any; href?: string }) {
   return (
-    <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex min-h-[148px] items-stretch gap-0 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/45">
-      <div className="w-[30%] min-w-[104px] shrink-0 self-stretch overflow-hidden bg-[var(--bg-secondary)]">
+    <Link to={href} params={{ slug: item.slug }} className="group flex min-h-[148px] items-stretch gap-0 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/45">
+      <div className="w-[35%] min-w-[112px] max-w-[190px] shrink-0 self-stretch overflow-hidden bg-[var(--bg-secondary)]">
         {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} loading="lazy" className="h-full min-h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full min-h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent 55%),#101a2c]" />}
       </div>
       <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
