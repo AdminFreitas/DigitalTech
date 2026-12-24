@@ -17,6 +17,7 @@ import {
   pesquisarRadar,
 } from "@/lib/pesquisa";
 import { pesquisarInvestigacoes } from "@/lib/investigacoes";
+import { pesquisarCategorias } from "@/lib/categorias";
 
 const SWEEP_COLORS = ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"];
 
@@ -120,6 +121,20 @@ export function Header() {
             })),
       },
       {
+        value: "categories",
+        label: "Editorias",
+        icon: <Compass />,
+        search: async (query, signal) => {
+          const results = await pesquisarCategorias({ data: query });
+          if (signal.aborted) return [];
+          return results.map((item) => ({
+            value: item.url,
+            label: item.titulo,
+            description: item.resumo,
+          }));
+        },
+      },
+      {
         value: "pages",
         label: "Páginas",
         icon: <Compass />,
@@ -209,15 +224,13 @@ export function Header() {
   }, []);
 
   const links = [
+    { href: "/", label: "Início" },
     { href: "/noticias", label: "Notícias" },
+    { href: "/artigos", label: "Artigos" },
     { href: "/radar-tech", label: "Radar Tech" },
     { href: "/investigacao-digital", label: "Investigação Digital" },
-    { href: "/artigos", label: "Artigos" },
-    { href: "/servicos", label: "Serviços" },
     { href: "/ferramentas", label: "Ferramentas" },
-    { href: "/#categorias", label: "Categorias" },
-    { href: "/#faq", label: "FAQ" },
-    { href: "/contato", label: "Contato" },
+    { href: "/servicos", label: "Serviços" },
   ];
 
   return (
@@ -260,7 +273,7 @@ export function Header() {
                     ].map(([label, slug]) => (
                       <li key={slug}>
                         <a
-                          href={"/investigacao-digital/" + slug}
+                          href={"/categorias/" + slug}
                           className="block rounded-lg px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-white/5 hover:text-white"
                         >
                           {label}
@@ -298,11 +311,11 @@ export function Header() {
                 </GlassMenuItem>
               ))}
               {[
-                ["Submundo Digital", "/investigacao-digital/submundo-digital"],
-                ["Arquivos Ocultos", "/investigacao-digital/arquivos-ocultos"],
-                ["Teorias sob Investigação", "/investigacao-digital/teorias-sob-investigacao"],
-                ["Laboratório Hacker", "/investigacao-digital/laboratorio-hacker"],
-                ["Fronteiras da Tecnologia", "/investigacao-digital/fronteiras-da-tecnologia"],
+                ["Submundo Digital", "/categorias/submundo-digital"],
+                ["Arquivos Ocultos", "/categorias/arquivos-ocultos"],
+                ["Teorias sob Investigação", "/categorias/teorias-sob-investigacao"],
+                ["Laboratório Hacker", "/categorias/laboratorio-hacker"],
+                ["Fronteiras da Tecnologia", "/categorias/fronteiras-da-tecnologia"],
               ].map(([label, href]) => (
                 <GlassMenuItem
                   key={href}
