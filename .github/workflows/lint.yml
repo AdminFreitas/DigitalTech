@@ -1,4 +1,4 @@
-name: Lint and build
+name: Lint
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  quality:
+  lint:
     runs-on: ubuntu-latest
     env:
       # Build-time placeholder only. No database connection is opened by the build.
