@@ -51,57 +51,41 @@ function Home() {
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
-      <section className="border-b border-[var(--glass-border)] bg-[radial-gradient(ellipse_at_top_right,rgba(0,212,255,.13),transparent_45%),linear-gradient(180deg,#101a30,#0b1020)]">
-        <div className="mx-auto max-w-7xl px-5 pb-12 pt-28 md:px-8 md:pb-16 md:pt-36">
-          <div className="flex flex-wrap items-center gap-2 text-[11px] font-bold uppercase tracking-[.22em] text-[var(--primary-cyan)]">
-            <span>DigitalTech</span><span className="text-white/30">/</span><span>Publicação independente</span>
-          </div>
-          <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(280px,.7fr)] lg:items-end">
-            <div>
-              <Shuffle
-                tag="h1"
-                text="DIGITALTECH"
-                textAlign="left"
-                className="max-w-4xl font-display text-4xl font-bold leading-[1.04] tracking-tight text-[var(--text-primary)] md:text-6xl"
-                fontSpec='700 1em "Plus Jakarta Sans"'
-                effect="slide"
-                shuffleDirection="right"
-                duration={0.35}
-                animationMode="evenodd"
-                shuffleTimes={1}
-                ease="power3.out"
-                stagger={0.03}
-                threshold={0.1}
-                triggerOnce
-                triggerOnHover
-                hoverRadius={0}
-                motionBlur={false}
-                respectReducedMotion
-                maxDelay={0}
-                scrambleCharset=""
-                loop={false}
-                loopDelay={0}
-              />
-              <h2 className="mt-3 font-display text-lg font-semibold text-[var(--secondary-jade)] md:text-2xl">
-                Tecnologia em um Minuto
-              </h2>
-              <p className="mt-4 max-w-2xl text-base leading-7 text-[var(--text-secondary)] md:text-lg">
-                Notícias, artigos e investigações sobre tecnologia, inteligência artificial, programação, dados e segurança digital.
-              </p>
-            </div>
-            <div className="border-l-2 border-[var(--primary-cyan)]/60 pl-5 text-sm leading-6 text-[var(--text-secondary)]">
-              <p className="font-semibold text-[var(--text-primary)]">Tecnologia em um Minuto</p>
-              <p className="mt-1">Informação contextualizada, fontes identificadas e conteúdo organizado por editorias.</p>
-              <Link to="/artigos" className="mt-4 inline-flex items-center gap-2 font-semibold text-[var(--primary-cyan)] hover:text-white">Explorar artigos <span aria-hidden>→</span></Link>
-            </div>
-          </div>
+      <section className="border-b border-[var(--glass-border)] bg-[radial-gradient(ellipse_at_top,rgba(0,212,255,.12),transparent_55%),linear-gradient(180deg,#101a30,#0b1020)]">
+        <div className="mx-auto max-w-7xl px-5 pb-5 pt-20 text-center md:px-8 md:pb-7 md:pt-24">
+          <Shuffle
+            tag="h1"
+            text="DIGITALTECH"
+            textAlign="center"
+            className="font-display text-4xl font-bold leading-none tracking-tight text-[var(--text-primary)] md:text-6xl"
+            fontSpec='700 1em "Plus Jakarta Sans"'
+            effect="slide"
+            shuffleDirection="right"
+            duration={0.35}
+            animationMode="evenodd"
+            shuffleTimes={1}
+            ease="power3.out"
+            stagger={0.03}
+            threshold={0.1}
+            triggerOnce
+            triggerOnHover
+            hoverRadius={0}
+            motionBlur={false}
+            respectReducedMotion
+            maxDelay={0}
+            scrambleCharset=""
+            loop={false}
+            loopDelay={0}
+          />
+          <h2 className="mt-2 font-display text-base font-semibold text-[var(--secondary-jade)] md:text-xl">
+            Tecnologia em um Minuto
+          </h2>
         </div>
       </section>
 
       {destaque ? (
-        <section className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
-          <SectionHeading eyebrow="Edição em destaque" title="Leitura principal" href="/artigos" linkLabel="Todos os artigos" />
-          <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
+        <section aria-label="Artigos em destaque" className="mx-auto max-w-7xl px-5 pb-10 pt-5 md:px-8 md:pb-14 md:pt-7">
+          <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
             <Link to="/artigos/$slug" params={{ slug: destaque.slug }} className="group relative min-h-[360px] overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:min-h-[470px]">
               {destaque.imagem_url ? <img src={destaque.imagem_url} alt={destaque.titulo} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(0,212,255,.25),transparent_50%),linear-gradient(135deg,#15223a,#0b1020)]" />}
               <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-[#080d18]/45 to-transparent" />
