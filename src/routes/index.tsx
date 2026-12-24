@@ -139,6 +139,11 @@ function Home() {
       </section>
 
       <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radar} /></div>
+      <section className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
+        <Link to="/ferramentas" className="group relative block overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] p-7 transition hover:border-violet-300/60 md:p-9">
+          <p className="text-[10px] font-bold uppercase tracking-[.24em] text-violet-200">Utilidade e produtividade</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Ferramentas Digitais</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">Acesse utilitários para produtividade, desenvolvimento, análise e tarefas técnicas.</p><span className="mt-5 inline-flex rounded-lg border border-violet-200/40 bg-violet-300/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition group-hover:bg-violet-300/20">Explorar ferramentas →</span>
+        </Link>
+      </section>
       <InvestigacaoHomeSection />
 
       {recomendados.length ? <section className="mx-auto max-w-7xl px-5 pb-12 md:px-8 md:pb-16"><SectionHeading eyebrow="Seleção editorial" title="Leituras recomendadas" href="/artigos" linkLabel="Explorar artigos" /><div className="mt-6 grid gap-4 md:grid-cols-3">{recomendados.map((item) => <ArticleCard key={item.id} item={item} />)}</div></section> : null}
@@ -152,7 +157,6 @@ function Home() {
       <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
         <SectionHeading eyebrow="Mais do DigitalTech" title="Explore outras áreas" />
         <div className="mt-6 grid gap-4 md:grid-cols-3">
-          <Link to="/ferramentas" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)]">Utilidade</p><h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Ferramentas digitais</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Utilitários para produtividade, desenvolvimento e tarefas técnicas.</p><span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Acessar ferramentas →</span></Link>
           <Link to="/servicos" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--secondary-jade)]">Soluções</p><h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Serviços DigitalTech</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Conheça os serviços e soluções digitais disponíveis.</p><span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Conhecer serviços →</span></Link>
           <Link to="/contato" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-amber)]">Comunidade</p><h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Fale com a redação</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Envie sugestões de pauta, dúvidas ou propostas de colaboração.</p><span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Entrar em contato →</span></Link>
         </div>
