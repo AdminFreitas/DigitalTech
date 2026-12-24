@@ -61,6 +61,7 @@ function Page() {
                 key={category.slug}
                 to="/investigacao-digital/$slug"
                 params={{ slug: category.slug }}
+                search={{ pagina: 1 }}
                 className="rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs text-white/85 hover:border-[#a99cff]"
               >
                 {category.nome}
@@ -86,6 +87,7 @@ function Page() {
                 <Link
                   to="/investigacao-digital/$slug"
                   params={{ slug: featured.slug }}
+                  search={{ pagina: 1 }}
                   className="group mt-4 grid overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:grid-cols-2"
                 >
                   {featured.imagem_url ? (
@@ -121,6 +123,7 @@ function Page() {
                     key={item.id}
                     to="/investigacao-digital/$slug"
                     params={{ slug: item.slug }}
+                    search={{ pagina: 1 }}
                     className="group overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] hover:border-[#8b7cff]/60"
                   >
                     {item.imagem_url && (
