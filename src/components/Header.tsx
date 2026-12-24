@@ -17,6 +17,7 @@ import {
   pesquisarRadar,
 } from "@/lib/pesquisa";
 import { pesquisarInvestigacoes } from "@/lib/investigacoes";
+import { pesquisarCategorias } from "@/lib/categorias";
 
 const SWEEP_COLORS = ["#007BFF", "#00D4FF", "#7DEAFF", "#E3FBFF"];
 
@@ -118,6 +119,20 @@ export function Header() {
               label: item.titulo,
               description: item.resumo,
             })),
+      },
+      {
+        value: "categories",
+        label: "Editorias",
+        icon: <Compass />,
+        search: async (query, signal) => {
+          const results = await pesquisarCategorias({ data: query });
+          if (signal.aborted) return [];
+          return results.map((item) => ({
+            value: item.url,
+            label: item.titulo,
+            description: item.resumo,
+          }));
+        },
       },
       {
         value: "pages",
