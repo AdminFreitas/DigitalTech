@@ -40,7 +40,10 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
-  const normalizedError = useMemo(() => (error instanceof Error ? error : new Error(String(error))), [error]);
+  const normalizedError = useMemo(
+    () => (error instanceof Error ? error : new Error(String(error))),
+    [error],
+  );
   console.error(normalizedError);
   const router = useRouter();
   useEffect(() => {
