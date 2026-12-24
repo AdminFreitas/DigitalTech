@@ -44,8 +44,12 @@ export function NewsCardGrande({ n }: { n: Noticia }) {
         <p className="mt-2 text-sm text-[var(--text-secondary)] leading-relaxed line-clamp-2">{n.resumo}</p>
         <div className="mt-3 flex items-center gap-2 text-xs text-[var(--text-muted)]">
           <time dateTime={n.dataISO}>{n.data}</time>
-          <span>·</span>
-          {tempoLeitura && <span>{tempoLeitura} de leitura</span>}
+          {tempoLeitura && (
+            <>
+              <span aria-hidden="true">·</span>
+              <span>{tempoLeitura} de leitura</span>
+            </>
+          )}
         </div>
       </div>
     </Link>
