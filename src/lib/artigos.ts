@@ -1,33 +1,38 @@
-// src/lib/artigos.ts
 import { createServerFn } from "@tanstack/react-start";
 import { sql } from "./db";
 
 export const getArtigos = createServerFn({ method: "GET" }).handler(async () => {
-  const rows = await sql`
-    SELECT 
-      a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao, a.imagem_url,
-      c.nome AS categoria, c.slug AS categoria_slug
+  return sql`
+    SELECT
+      a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao,
+      a.imagem_url, a.imagem_alt, a.editoria_destaque, a.atualizado_em,
+      a.categoria_id, c.nome AS categoria, c.slug AS categoria_slug
     FROM artigos a
     JOIN categorias c ON c.id = a.categoria_id
     WHERE a.status = 'publicado'
-      AND NOT EXISTS (SELECT 1 FROM categorias p WHERE p.id = c.parent_id AND p.slug = 'investigacao-digital')
-    ORDER BY a.data_publicacao DESC
+      AND NOT EXISTS (
+        SELECT 1 FROM categorias p
+        WHERE p.id = c.parent_id AND p.slug = 'investigacao-digital'
+      )
+    ORDER BY a.editoria_destaque DESC, a.data_publicacao DESC, a.id DESC
+    LIMIT 120
   `;
-  return rows;
 });
 
 export const getArtigoPorSlug = createServerFn({ method: "GET" })
-  .validator((slug: string) => slug)
+  .validator((slug: string) => slug.trim().slice(0, 180))
   .handler(async ({ data: slug }) => {
     const rows = await sql`
-      SELECT 
+      SELECT
         a.*,
         c.nome AS categoria,
-        c.slug AS categoria_slug
+        c.slug AS categoria_slug,
+        p.nome AS categoria_pai,
+        p.slug AS categoria_pai_slug
       FROM artigos a
       JOIN categorias c ON c.id = a.categoria_id
+      LEFT JOIN categorias p ON p.id = c.parent_id
       WHERE a.slug = ${slug} AND a.status = 'publicado'
-        AND NOT EXISTS (SELECT 1 FROM categorias p WHERE p.id = c.parent_id AND p.slug = 'investigacao-digital')
       LIMIT 1
     `;
     return rows[0] ?? null;
