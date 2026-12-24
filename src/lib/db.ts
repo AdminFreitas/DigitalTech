@@ -35,7 +35,9 @@ export const sql = new Proxy(rawSql, {
 
     let key: string;
     try {
-      key = JSON.stringify([query, args.slice(1)]);
+      const serialized = JSON.stringify([query, args.slice(1)]);
+      if (!serialized) return Reflect.apply(target, thisArg, args);
+      key = serialized;
     } catch {
       return Reflect.apply(target, thisArg, args);
     }
