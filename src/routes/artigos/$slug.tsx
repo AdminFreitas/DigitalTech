@@ -3,11 +3,9 @@ import { formatarData } from "@/lib/content";
 import { getArtigoPorSlug } from "@/lib/artigos";
 import { ServiceCTA } from "@/components/ServiceCTA";
 
-type ArtigoDb = NonNullable<Awaited<ReturnType<typeof getArtigoPorSlug>>>;
-
 function normalizarHtml(html: string) {
   let index = 0;
-  return html.replace(/<(h2|h3)([^>]*)>([\s\\S]*?)<\/\\1>/gi, (match, tag: string, attrs: string, content: string) => {
+  return html.replace(/<(h2|h3)([^>]*)>([\s\S]*?)<\/\1>/gi, (match, tag: string, attrs: string, content: string) => {
     if (/\bid=/.test(attrs)) return match;
     const plain = content.replace(/<[^>]*>/g, "").replace(/&[^;]+;/g, " ").trim();
     const slug = plain.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "secao";
@@ -22,7 +20,7 @@ export const Route = createFileRoute("/artigos/$slug")({
     if (!row) throw notFound();
     const data = row.data_publicacao instanceof Date ? row.data_publicacao.toISOString().slice(0, 10) : String(row.data_publicacao).slice(0, 10);
     const html = String(row.conteudo_html ?? "");
-    const headings = [...html.matchAll(/<h([23])[^>]*>([\s\\S]*?)<\/h[23]>/gi)].map((match, index) => {
+    const headings = [...html.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h[23]>/gi)].map((match, index) => {
       const title = match[2].replace(/<[^>]*>/g, "").replace(/&[^;]+;/g, " ").trim();
       const slug = title.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "secao";
       return { level: Number(match[1]), title, id: `sec-${slug}-${index + 1}` };
