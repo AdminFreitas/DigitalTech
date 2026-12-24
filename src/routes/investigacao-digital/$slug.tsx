@@ -248,7 +248,7 @@ function Page() {
     : [];
   const minutos =
     item.tempo_leitura ||
-    Math.max(1, Math.ceil(item.conteudo_md.trim().split(/\s+/).length / 220)) + " min";
+    Math.max(1, Math.ceil((item.conteudo_md || "").trim().split(/\s+/).length / 220)) + " min";
 
   return (
     <article className="min-h-screen bg-[var(--bg-primary)] px-6 pb-24 pt-28 text-[var(--text-primary)]">
