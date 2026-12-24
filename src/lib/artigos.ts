@@ -37,3 +37,23 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
     `;
     return rows[0] ?? null;
   });
+
+export const getArtigosRelacionados = createServerFn({ method: "GET" })
+  .validator((data: { categoriaId: number; slug: string }) => ({
+    categoriaId: Math.max(0, Math.trunc(Number(data.categoriaId) || 0)),
+    slug: String(data.slug ?? "").trim().slice(0, 180),
+  }))
+  .handler(async ({ data }) => {
+    if (!data.categoriaId || !data.slug) return [];
+    return sql`
+      SELECT a.id, a.titulo, a.slug, a.resumo, a.imagem_url, a.data_publicacao,
+             a.tempo_leitura, c.nome AS categoria
+      FROM artigos a
+      JOIN categorias c ON c.id = a.categoria_id
+      WHERE a.status = 'publicado'
+        AND a.categoria_id = ${data.categoriaId}
+        AND a.slug <> ${data.slug}
+      ORDER BY a.editoria_destaque DESC, a.data_publicacao DESC
+      LIMIT 3
+    `;
+  });
