@@ -33,11 +33,17 @@ export const SUBCATEGORIAS_INVESTIGACAO = [
 ] as const;
 
 export const getInvestigacoes = createServerFn({ method: "GET" })
-  .validator((value: { limit?: number; offset?: number; subcategoria?: string }) => ({
-    limit: Math.min(Math.max(Number(value.limit ?? 12), 1), 30),
-    offset: Math.max(Number(value.offset ?? 0), 0),
-    subcategoria: value.subcategoria?.slice(0, 80) || null,
-  }))
+  .validator((value: { limit?: number; offset?: number; subcategoria?: string }) => {
+    const limit = Number(value.limit ?? 12);
+    const offset = Number(value.offset ?? 0);
+
+    return {
+      limit: Number.isFinite(limit) ? Math.min(Math.max(Math.trunc(limit), 1), 30) : 12,
+      offset: Number.isFinite(offset) ? Math.max(Math.trunc(offset), 0) : 0,
+      subcategoria:
+        typeof value.subcategoria === "string" ? value.subcategoria.slice(0, 80) || null : null,
+    };
+  })
   .handler(async ({ data }) => {
     const rows = await sql`
       SELECT
