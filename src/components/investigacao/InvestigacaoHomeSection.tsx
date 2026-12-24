@@ -8,7 +8,7 @@ export function InvestigacaoHomeSection() {
         search={{ pagina: 1 }}
         className="group relative isolate block min-h-[230px] overflow-hidden rounded-3xl border border-[#991b1b]/75 bg-[#100609] shadow-[0_18px_60px_rgba(127,29,29,.18)] transition hover:border-[#ef4444] md:min-h-[270px]"
       >
-        <img src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1400,h_320,q_auto,f_auto/v1798142411/digitaltech/homepage/digitaltech/investigacao-digital-cadeado.webp" alt="" aria-hidden="true" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-[1.025]" />
+        <img src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_1200,h_520,q_auto,f_auto/v1798144543/digitaltech/homepage/investigacao-digital-cadeado-binario.jpg" alt="Cadeado vermelho sobre fundo de código binário, imagem enviada pelo usuário para representar segurança e conteúdo oculto" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-85 transition duration-700 group-hover:scale-[1.025]" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,9,.96)_0%,rgba(12,5,9,.84)_48%,rgba(20,3,8,.2)_100%)]" />
         <div className="relative flex min-h-[230px] flex-col justify-center p-7 md:min-h-[270px] md:p-10">
           <span className="inline-flex w-fit items-center gap-2 rounded border border-red-500/55 bg-red-950/80 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-red-200">
