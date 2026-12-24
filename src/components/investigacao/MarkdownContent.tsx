@@ -103,11 +103,7 @@ function renderInline(tokens: MdToken[]): ReactNode[] {
         ) : null;
       }
       case "text":
-        return (
-          <span key={key}>
-            {token.tokens?.length ? children : token.text || ""}
-          </span>
-        );
+        return <span key={key}>{token.tokens?.length ? children : token.text || ""}</span>;
       case "html":
       case "escape":
         return <span key={key}>{token.text || token.raw || ""}</span>;
@@ -151,11 +147,7 @@ function renderBlocks(tokens: MdToken[]): ReactNode[] {
           <List
             key={key}
             start={token.ordered ? token.start : undefined}
-            className={
-              token.ordered
-                ? "list-decimal space-y-2 pl-6"
-                : "list-disc space-y-2 pl-6"
-            }
+            className={token.ordered ? "list-decimal space-y-2 pl-6" : "list-disc space-y-2 pl-6"}
           >
             {(token.items || []).map((item, itemIndex) => (
               <li key={itemIndex}>
@@ -206,10 +198,7 @@ function renderBlocks(tokens: MdToken[]): ReactNode[] {
                 {(token.rows || []).map((row, rowIndex) => (
                   <tr key={rowIndex}>
                     {row.map((cell, cellIndex) => (
-                      <td
-                        key={cellIndex}
-                        className="border border-[var(--glass-border)] px-3 py-2"
-                      >
+                      <td key={cellIndex} className="border border-[var(--glass-border)] px-3 py-2">
                         {renderInline(tokenList(cell.tokens))}
                       </td>
                     ))}
