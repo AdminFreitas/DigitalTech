@@ -7,7 +7,7 @@ import {
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useMemo, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/digital-error-reporting";
 import { Header } from "../components/Header";
@@ -40,7 +40,7 @@ function NotFoundComponent() {
 }
 
 function ErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
-  const normalizedError = error instanceof Error ? error : new Error(String(error));
+  const normalizedError = useMemo(() => (error instanceof Error ? error : new Error(String(error))), [error]);
   console.error(normalizedError);
   const router = useRouter();
   useEffect(() => {
@@ -117,7 +117,6 @@ function RootShell({ children }: { children: ReactNode }) {
         <HeadContent />
       </head>
       <body>
-
         {children}
         <Scripts />
       </body>
