@@ -132,7 +132,7 @@ export const pesquisarCategorias = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 100))
   .handler(async ({ data: query }) => {
     if (query.length < 2) return [];
-    const term = `%${query.replace(/[\\\\%_]/g, "\\\\$&")} %`.replace(" %", "%");
+    const term = `%${query}%`;
     const rows = await sql`
       SELECT c.nome, c.slug, c.descricao, p.nome AS categoria_pai
       FROM categorias c
