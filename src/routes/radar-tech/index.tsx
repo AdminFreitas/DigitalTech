@@ -1,7 +1,12 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getRadarUpdates } from "@/lib/radar";
 import { RadarCard } from "@/components/radar/RadarCard";
-import { formatarDataRadar } from "@/lib/radar-format";
+import {
+  formatarDataRadar,
+  isoDateTimeRadar,
+  rotuloClassificacao,
+  urlImagemSegura,
+} from "@/lib/radar-format";
 
 const PAGE_SIZE = 12;
 
@@ -55,10 +60,13 @@ export const Route = createFileRoute("/radar-tech/")({
 function RadarTechPage() {
   const result = Route.useLoaderData();
   const { pagina = 1 } = Route.useSearch();
+  const principal = result.ok ? result.items[0] : undefined;
+  const secundarias = result.ok ? result.items.slice(1, 4) : [];
+  const demais = result.ok ? result.items.slice(4) : [];
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)]">
-      <section className="mx-auto max-w-6xl px-6 pb-12 pt-[var(--header-clearance)]">
+      <section className="mx-auto max-w-6xl px-6 pb-8 pt-[var(--header-clearance)]">
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--primary-cyan)]">
           Tecnologia em um Minuto
         </p>
@@ -73,9 +81,9 @@ function RadarTechPage() {
           As atualizações são exibidas após validação editorial automatizada. Consulte as fontes de
           cada análise.
         </p>
-        {result.ok && result.items[0] && (
+        {principal && (
           <p className="mt-2 text-xs text-[var(--text-muted)]">
-            Última atualização: {formatarDataRadar(result.items[0].data_atualizacao)}
+            Última atualização: {formatarDataRadar(principal.data_atualizacao)}
           </p>
         )}
       </section>
@@ -88,7 +96,7 @@ function RadarTechPage() {
           >
             O Radar Tech está temporariamente indisponível. Tente novamente mais tarde.
           </div>
-        ) : result.items.length === 0 ? (
+        ) : !principal ? (
           <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-8 text-center">
             <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
               Nenhuma atualização disponível
@@ -99,11 +107,38 @@ function RadarTechPage() {
           </div>
         ) : (
           <>
-            <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {result.items.map((item) => (
-                <RadarCard key={item.id} item={item} />
-              ))}
-            </div>
+            <section aria-label="Radar Tech em destaque">
+              <div className="grid gap-4 lg:grid-cols-3">
+                <RadarFeature item={principal} />
+                <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
+                  {secundarias.map((item, index) => (
+                    <RadarMini key={item.id} item={item} hiddenOnMobile={index === 2} />
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            {demais.length > 0 && (
+              <section className="pt-10">
+                <div className="mb-5 flex items-end justify-between">
+                  <div>
+                    <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--primary-cyan)]">
+                      Mais descobertas
+                    </p>
+                    <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
+                      Outras atualizações
+                    </h2>
+                  </div>
+                  <span className="text-xs text-[var(--text-muted)]">{demais.length} sinais</span>
+                </div>
+                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                  {demais.map((item) => (
+                    <RadarCard key={item.id} item={item} />
+                  ))}
+                </div>
+              </section>
+            )}
+
             <nav
               aria-label="Paginação do Radar Tech"
               className="mt-10 flex items-center justify-between"
@@ -133,5 +168,78 @@ function RadarTechPage() {
         )}
       </section>
     </main>
+  );
+}
+
+function RadarFeature({ item }: { item: NonNullable<Awaited<ReturnType<typeof getRadarUpdates>>["items"]>[number] }) {
+  const imagem = urlImagemSegura(item.imagem_url);
+  return (
+    <a
+      href={"/radar-tech/" + item.id}
+      className="group relative block min-h-[310px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:col-span-2 lg:min-h-[440px]"
+    >
+      {imagem ? (
+        <img
+          src={imagem}
+          alt={item.imagem_alt || item.title}
+          className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+          loading="eager"
+        />
+      ) : (
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(0,212,255,.24),transparent_55%),#101a2c]" />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/55 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
+        <span className="mb-2 inline-block rounded-full border border-[color:var(--primary-cyan)]/30 bg-[color:var(--primary-cyan)]/10 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)]">
+          {item.categoria || "Radar Tech"} · {rotuloClassificacao(item.classificacao)}
+        </span>
+        <h2 className="line-clamp-3 font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-3xl">
+          {item.title}
+        </h2>
+        <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-6 text-white/80">{item.resumo}</p>
+        <time dateTime={isoDateTimeRadar(item.data_atualizacao)} className="mt-3 block text-xs text-white/65">
+          Atualizado em {formatarDataRadar(item.data_atualizacao)}
+        </time>
+      </div>
+    </a>
+  );
+}
+
+function RadarMini({
+  item,
+  hiddenOnMobile = false,
+}: {
+  item: NonNullable<Awaited<ReturnType<typeof getRadarUpdates>>["items"]>[number];
+  hiddenOnMobile?: boolean;
+}) {
+  const imagem = urlImagemSegura(item.imagem_url);
+  return (
+    <a
+      href={"/radar-tech/" + item.id}
+      className={`group relative block min-h-[145px] overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:min-h-0 lg:flex-1 ${hiddenOnMobile ? "hidden lg:block" : ""}`}
+    >
+      {imagem ? (
+        <img
+          src={imagem}
+          alt={item.imagem_alt || item.title}
+          loading="lazy"
+          className="absolute inset-0 h-full w-full object-cover opacity-65 transition duration-500 group-hover:scale-105 group-hover:opacity-85"
+        />
+      ) : (
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.2),transparent_55%),#101a2c]" />
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/45 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 p-3">
+        <span className="mb-1 inline-block rounded bg-[var(--bg-primary)]/55 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--secondary-jade)]">
+          {item.categoria || "Radar Tech"}
+        </span>
+        <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-sm">
+          {item.title}
+        </h3>
+        <time dateTime={isoDateTimeRadar(item.data_atualizacao)} className="mt-1 block text-[10px] text-white/65">
+          {formatarDataRadar(item.data_atualizacao)}
+        </time>
+      </div>
+    </a>
   );
 }
