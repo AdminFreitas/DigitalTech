@@ -24,7 +24,10 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
   .handler(async ({ data: slug }) => {
     const rows = await sql`
       SELECT
-        a.*,
+        a.id, a.titulo, a.slug, a.resumo, a.conteudo_md,
+        a.tempo_leitura, a.data_publicacao, a.atualizado_em,
+        a.categoria_id, a.imagem_url, a.imagem_alt, a.imagem_fonte,
+        a.imagem_autor, a.imagem_link,
         c.nome AS categoria,
         c.slug AS categoria_slug,
         p.nome AS categoria_pai,
