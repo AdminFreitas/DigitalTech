@@ -92,7 +92,7 @@ function FerramentasPage() {
       <p className="mt-3 text-[15px] text-[var(--text-secondary)]">
         {grupos.reduce((acc, g) => acc + g.itens.length, 0)} ferramentas gratuitas para desenvolvedores e o dia a dia.
       </p>
-      <div className="mt-8 grid overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[linear-gradient(120deg,rgba(0,212,255,.09),rgba(22,31,48,.72))] md:grid-cols-[1.05fr_.95fr] md:items-stretch">
+      <div className="mt-8 grid overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[linear-gradient(120deg,rgba(0,212,255,.09),rgba(22,31,48,.72))] md:grid-cols-[1.85fr_1fr] md:items-stretch">
         <div className="flex flex-col justify-center p-7 md:p-9">
           <p className="text-[10px] font-bold uppercase tracking-[.22em] text-[var(--primary-cyan)]">Dados e produtividade</p>
           <h2 className="mt-3 font-display text-2xl font-bold text-[var(--text-primary)] md:text-3xl">Tecnologia para transformar informação em decisão.</h2>
