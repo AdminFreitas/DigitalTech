@@ -18,7 +18,12 @@ export const getNoticias = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const getCategorias = createServerFn({ method: "GET" }).handler(async () => {
-  const rows = await sql`SELECT id, nome, slug, cor FROM categorias WHERE ativo = true ORDER BY nome`;
+  const rows = await sql`
+    SELECT id, nome, slug, cor
+    FROM categorias
+    WHERE ativo = true
+    ORDER BY nome
+  `;
   return rows;
 });
 
@@ -26,8 +31,13 @@ export const getNoticiaPorSlug = createServerFn({ method: "GET" })
   .validator((slug: string) => slug)
   .handler(async ({ data: slug }) => {
     const rows = await sql`
-      SELECT n.*, c.nome as categoria_nome, c.slug as categoria_slug,
-             i.url as cover_image
+      SELECT
+        n.id, n.titulo, n.slug, n.resumo, n.conteudo_md,
+        n.meta_title, n.meta_description, n.imagem_alt, n.destaque,
+        n.fonte, n.data_publicacao, n.tempo_leitura, n.categoria_id,
+        n.imagem_url, n.imagem_autor, n.imagem_link,
+        c.nome as categoria_nome, c.slug as categoria_slug,
+        i.url as cover_image
       FROM noticias n
       LEFT JOIN categorias c ON n.categoria_id = c.id
       LEFT JOIN imagens i ON i.noticia_id = n.id AND i.principal = true
@@ -36,4 +46,3 @@ export const getNoticiaPorSlug = createServerFn({ method: "GET" })
     `;
     return rows[0] ?? null;
   });
-  
