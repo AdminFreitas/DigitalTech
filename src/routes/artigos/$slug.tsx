@@ -1,5 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { marked } from "marked";
 import { formatarData } from "@/lib/content";
 import { getArtigoPorSlug, getArtigosRelacionados } from "@/lib/artigos";
 import { ServiceCTA } from "@/components/ServiceCTA";
@@ -21,7 +20,7 @@ export const Route = createFileRoute("/artigos/$slug")({
     if (!row) throw notFound();
     const relacionados = await getArtigosRelacionados({ data: { categoriaId: Number(row.categoria_id), slug: row.slug } });
     const data = row.data_publicacao instanceof Date ? row.data_publicacao.toISOString().slice(0, 10) : String(row.data_publicacao).slice(0, 10);
-    const html = marked.parse(String(row.conteudo_md ?? ""), { async: false }) as string;
+    const html = String(row.conteudo_html ?? "");
     const headings = [...html.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h[23]>/gi)].map((match, index) => {
       const title = match[2].replace(/<[^>]*>/g, "").replace(/&[^;]+;/g, " ").trim();
       const slug = title.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "secao";
