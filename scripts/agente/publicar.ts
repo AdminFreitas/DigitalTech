@@ -1,5 +1,4 @@
 import { neon } from "@neondatabase/serverless";
-import { marked } from "marked";
 import type { ArtigoParaPublicar } from "./types.js";
 
 const sql = neon(process.env.DATABASE_URL!);
@@ -29,7 +28,6 @@ export async function slugJaExiste(slug: string): Promise<boolean> {
 }
 
 export async function publicarArtigo(artigo: ArtigoParaPublicar): Promise<void> {
-  const conteudoHtml = await marked(artigo.corpoMarkdown);
   const tempoLeitura = calcularTempoLeitura(artigo.corpoMarkdown);
 
   await sql`
@@ -38,7 +36,7 @@ export async function publicarArtigo(artigo: ArtigoParaPublicar): Promise<void> 
       categoria, autor_id, status, tempo_leitura,
       imagem_url, imagem_autor, imagem_link, data_publicacao
     ) VALUES (
-      ${artigo.titulo}, ${artigo.slug}, ${artigo.resumo}, ${artigo.corpoMarkdown}, ${conteudoHtml},
+      ${artigo.titulo}, ${artigo.slug}, ${artigo.resumo}, ${artigo.corpoMarkdown}, '',
       ${artigo.categoria}, ${AUTOR_ID_AGENTE}, 'publicado', ${tempoLeitura},
       ${artigo.imagemUrl}, ${artigo.imagemCreditoAutor}, ${artigo.imagemCreditoLink}, ${artigo.publicadoEm}
     )
