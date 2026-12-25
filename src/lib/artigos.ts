@@ -6,9 +6,11 @@ export const getArtigos = createServerFn({ method: "GET" }).handler(async () => 
     SELECT
       a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao,
       a.imagem_url, a.imagem_alt, a.editoria_destaque, a.atualizado_em,
-      a.categoria_id, c.nome AS categoria, c.slug AS categoria_slug
+      a.categoria_id, c.nome AS categoria, c.slug AS categoria_slug,
+      au.nome AS autor_nome
     FROM artigos a
     JOIN categorias c ON c.id = a.categoria_id
+    LEFT JOIN autores au ON au.id = a.autor_id
     WHERE a.status = 'publicado'
       AND NOT EXISTS (
         SELECT 1 FROM categorias p
@@ -41,7 +43,9 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
   .validator((data: { categoriaId: number; slug: string }) => ({
     categoriaId: Math.max(0, Math.trunc(Number(data.categoriaId) || 0)),
-    slug: String(data.slug ?? "").trim().slice(0, 180),
+    slug: String(data.slug ?? "")
+      .trim()
+      .slice(0, 180),
   }))
   .handler(async ({ data }) => {
     if (!data.categoriaId || !data.slug) return [];
