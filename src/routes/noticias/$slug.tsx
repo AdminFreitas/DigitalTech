@@ -14,6 +14,9 @@ function paraNoticia(n: any): Noticia {
     slug: n.slug,
     titulo: n.titulo,
     resumo: n.resumo,
+    metaTitle: n.meta_title ?? n.titulo,
+    metaDescription: n.meta_description ?? n.resumo,
+    coverImageAlt: n.imagem_alt ?? n.titulo,
     conteudoMd: n.conteudo_md ?? "",
     conteudoHtml: n.conteudo_html ?? "",
     categoria: n.categoria_slug ?? "",
@@ -48,16 +51,16 @@ export const Route = createFileRoute("/noticias/$slug")({
     const url = `https://www.digitaltech.digital/noticias/${noticia.slug}`;
     return {
       meta: [
-        { title: `${noticia.titulo} — DIGITALTECH` },
-        { name: "description", content: noticia.resumo },
+        { title: `${noticia.metaTitle || noticia.titulo} — DIGITALTECH` },
+        { name: "description", content: noticia.metaDescription || noticia.resumo },
         { property: "og:type", content: "article" },
-        { property: "og:title", content: noticia.titulo },
-        { property: "og:description", content: noticia.resumo },
+        { property: "og:title", content: noticia.metaTitle || noticia.titulo },
+        { property: "og:description", content: noticia.metaDescription || noticia.resumo },
         { property: "og:image", content: noticia.coverImage },
         { property: "og:url", content: url },
         { property: "og:site_name", content: "DIGITALTECH" },
         { name: "twitter:card", content: "summary_large_image" },
-        { name: "twitter:title", content: noticia.titulo },
+        { name: "twitter:title", content: noticia.metaTitle || noticia.titulo },
       ],
       links: [{ rel: "canonical", href: url }],
     };
@@ -85,8 +88,8 @@ function NoticiaPage() {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
-    headline: noticia.titulo,
-    description: noticia.resumo,
+    headline: noticia.metaTitle || noticia.titulo,
+    description: noticia.metaDescription || noticia.resumo,
     image: noticia.coverImage ? [noticia.coverImage] : [],
     datePublished: noticia.dataISO,
     publisher: { "@type": "Organization", name: "DIGITALTECH" },
@@ -119,7 +122,7 @@ function NoticiaPage() {
 
         {noticia.coverImage && (
           <div className="mt-6 rounded-2xl overflow-hidden border border-[var(--glass-border)]">
-            <img src={noticia.coverImage} alt={noticia.titulo} className="w-full h-64 object-cover" />
+            <img src={noticia.coverImage} alt={noticia.coverImageAlt || noticia.titulo} className="w-full h-64 object-cover" />
           </div>
         )}
 
