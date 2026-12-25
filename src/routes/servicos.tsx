@@ -1,5 +1,8 @@
+/* eslint-disable prettier/prettier */
+
 import { createFileRoute } from "@tanstack/react-router";
 import { getServiceContactUrl, trackServiceWhatsAppClick } from "@/lib/contato";
+import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
 import {
   ArrowRight,
   Check,
@@ -154,7 +157,8 @@ function ServicosPage() {
             <div className="relative mx-auto w-full max-w-[280px] md:max-w-none">
               <div className="absolute -inset-3 rounded-[2rem] bg-[radial-gradient(circle,rgba(0,212,255,.22),transparent_68%)] blur-2xl" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-[1.75rem] border border-[color:var(--primary-cyan)]/30 bg-[var(--bg-card)] p-2 shadow-[0_24px_80px_rgba(0,212,255,.12)]">
-                <video className="aspect-[2/3] w-full rounded-[1.25rem] object-cover" autoPlay muted loop playsInline preload="metadata" poster="/media/servicos-digitaltech-dashboard-poster.jpg" aria-label="Demonstração visual de um dashboard de produtividade">
+                <ResponsiveSectionImage alt="Painel digital com gráficos e indicadores para ilustrar os serviços DigitalTech" desktopSrc="/images/sections/servicos-digitaltech-desktop.jpg" mobileSrc="/images/sections/servicos-digitaltech-mobile.jpg" width={1200} height={800} mobileWidth={736} mobileHeight={736} loading="eager" fetchPriority="high" className="block aspect-[3/2] w-full rounded-[1.25rem] object-cover md:aspect-[3/2]" />
+                <video className="mt-3 aspect-video w-full rounded-[1.25rem] object-cover" autoPlay muted loop playsInline preload="metadata" poster="/media/servicos-digitaltech-dashboard-poster.jpg" aria-label="Demonstração visual de um dashboard de produtividade">
                   <source src="/media/servicos-digitaltech-dashboard.mp4" type="video/mp4" />
                 </video>
                 <p className="px-2 pb-1 pt-3 text-center text-[10px] font-semibold uppercase tracking-[.18em] text-[var(--text-muted)]">Ideias que viram sistemas</p>

@@ -1,5 +1,8 @@
+/* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
+
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { getInvestigacoes, SUBCATEGORIAS_INVESTIGACAO } from "@/lib/investigacoes";
+import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
 
 export const Route = createFileRoute("/investigacao-digital/")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -51,14 +54,7 @@ function Page() {
     <main className="min-h-screen bg-[var(--bg-primary)] px-6 pb-24 pt-28 text-[var(--text-primary)]">
       <div className="mx-auto max-w-6xl">
         <header className="relative isolate overflow-hidden rounded-3xl border border-[#7f1d1d]/80 bg-[#10090c] shadow-[0_24px_80px_rgba(127,29,29,.16)]">
-          <img
-            src="/images/covers/investigacao-digital-cadeado-circuitos.webp"
-            srcSet="/images/covers/investigacao-digital-cadeado-circuitos-mobile.webp 720w, /images/covers/investigacao-digital-cadeado-circuitos.webp 1672w"
-            sizes="(max-width: 768px) 100vw, 1200px"
-            alt=""
-            aria-hidden="true"
-            className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80"
-          />
+          <ResponsiveSectionImage alt="Cadeado digital iluminado por circuitos vermelhos" desktopSrc="/images/sections/investigacao-digital-desktop.jpg" mobileSrc="/images/sections/investigacao-digital-mobile.jpg" width={1600} height={900} mobileWidth={900} mobileHeight={1200} loading="eager" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80" />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,8,12,.98)_0%,rgba(12,8,12,.88)_44%,rgba(15,7,10,.35)_100%)]" />
           <div className="relative max-w-3xl p-7 md:p-12">
             <div className="inline-flex items-center gap-2 rounded-md border border-[#ef4444]/50 bg-[#450a0a]/75 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-[#fca5a5]">

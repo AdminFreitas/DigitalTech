@@ -1,3 +1,5 @@
+/* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
+
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { formatarData } from "@/lib/content";
@@ -7,6 +9,7 @@ import {
   getArtigosPorCategoria,
   getNoticiasPorCategoria,
 } from "@/lib/categorias";
+import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
 
 export const Route = createFileRoute("/categorias/$categoria")({
   loader: async ({ params }) => {
@@ -93,6 +96,11 @@ function CategoriaPage() {
       <h1 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
         {categoria.nome}
       </h1>
+      {categoria.slug === "investigacao-digital" && (
+        <div className="mt-8 overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--bg-primary)]">
+          <ResponsiveSectionImage alt="Cadeado digital iluminado por circuitos vermelhos" desktopSrc="/images/sections/investigacao-digital-desktop.jpg" mobileSrc="/images/sections/investigacao-digital-mobile.jpg" width={1600} height={900} mobileWidth={900} mobileHeight={1200} loading="eager" fetchPriority="high" className="block aspect-[3/4] w-full object-cover sm:aspect-[16/9]" />
+        </div>
+      )}
       {categoria.descricao && (
         <p className="mt-3 text-[15px] text-[var(--text-secondary)] max-w-2xl">
           {categoria.descricao}
