@@ -40,12 +40,12 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
     if (!row) return null;
 
     const htmlArmazenado = String(row.conteudo_html ?? "").trim();
-    return {
-      ...row,
-      conteudo_html:
-        htmlArmazenado ||
-        (marked.parse(String(row.conteudo_md ?? ""), { async: false }) as string),
-    };
+    if (!htmlArmazenado) {
+      row.conteudo_html = marked.parse(String(row.conteudo_md ?? ""), {
+        async: false,
+      }) as string;
+    }
+    return row;
   });
 
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
