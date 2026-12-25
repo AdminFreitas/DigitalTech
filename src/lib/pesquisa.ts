@@ -111,7 +111,7 @@ export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
               a.titulo,
               a.resumo,
               a.conteudo_md,
-              regexp_replace(COALESCE(a.conteudo_html, ''), '<[^>]*>', ' ', 'g'),
+
               c.nome
             )), ${ACENTOS}, ${SEM_ACENTOS}) NOT LIKE '%' || termo || '%'
           )
@@ -161,7 +161,7 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
               n.titulo,
               n.resumo,
               n.conteudo_md,
-              regexp_replace(COALESCE(n.conteudo_html, ''), '<[^>]*>', ' ', 'g'),
+
               c.nome
             )), ${ACENTOS}, ${SEM_ACENTOS}) NOT LIKE '%' || termo || '%'
           )
