@@ -2,11 +2,7 @@ import { Link } from "@tanstack/react-router";
 import type { Noticia } from "./dados";
 import { normalizarTempoLeitura } from "@/lib/reading-time";
 
-const ACCENTS = [
-  "var(--primary-cyan)",
-  "var(--secondary-jade)",
-  "var(--accent-amber)",
-];
+const ACCENTS = ["var(--primary-cyan)", "var(--secondary-jade)", "var(--accent-amber)"];
 
 function corCategoria(categoria: string) {
   let hash = 0;
@@ -16,13 +12,7 @@ function corCategoria(categoria: string) {
   return ACCENTS[hash % ACCENTS.length];
 }
 
-function NewsImage({
-  src,
-  compact = false,
-}: {
-  src: string;
-  compact?: boolean;
-}) {
+function NewsImage({ src, compact = false }: { src: string; compact?: boolean }) {
   return (
     <div
       className={
@@ -70,11 +60,7 @@ export function NewsCardGrande({ n }: { n: Noticia }) {
           >
             {n.categoriaLabel}
           </span>
-          {n.fonte ? (
-            <span className="text-xs text-[var(--text-muted)]">
-              {n.fonte}
-            </span>
-          ) : null}
+          {n.fonte ? <span className="text-xs text-[var(--text-muted)]">{n.fonte}</span> : null}
         </div>
         <h2 className="font-display text-lg font-bold leading-snug text-[var(--text-primary)] group-hover:text-[var(--primary-cyan)]">
           {n.titulo}
