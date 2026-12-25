@@ -22,11 +22,7 @@ export const getArtigos = createServerFn({ method: "GET" }).handler(async () => 
 });
 
 export const getArtigoPorSlug = createServerFn({ method: "GET" })
-  .validator((slug: string) =>
-    slug
-      .trim()
-      .slice(0, 180),
-  )
+  .validator((slug: string) => slug.trim().slice(0, 180))
   .handler(async ({ data: slug }) => {
     const rows = await sql`
       SELECT
@@ -47,7 +43,9 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
   .validator((data: { categoriaId: number; slug: string }) => ({
     categoriaId: Math.max(0, Math.trunc(Number(data.categoriaId) || 0)),
-    slug: String(data.slug ?? "").trim().slice(0, 180),
+    slug: String(data.slug ?? "")
+      .trim()
+      .slice(0, 180),
   }))
   .handler(async ({ data }) => {
     if (!data.categoriaId || !data.slug) return [];
