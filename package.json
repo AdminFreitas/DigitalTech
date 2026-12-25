@@ -8,6 +8,7 @@
     "dev": "vite dev",
     "build": "vite build && npm run typecheck && npm run lint:targeted",
     "typecheck": "tsc --noEmit",
+    "test:unit": "node --experimental-strip-types --test tests/*.test.mjs",
     "lint:targeted": "eslint src/components/Header.tsx src/lib/content.ts src/lib/pesquisa.ts src/lib/radar.ts src/routes/__root.tsx src/routes/radar/index.tsx 'src/routes/radar/$id.tsx' && eslint --rule 'prettier/prettier: off' src/components/liquid-glass/glass-search.tsx",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
