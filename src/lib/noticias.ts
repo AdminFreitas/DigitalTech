@@ -3,7 +3,7 @@ import { sql } from "./db";
 
 export const getNoticias = createServerFn({ method: "GET" }).handler(async () => {
   const rows = await sql`
-    SELECT n.id, n.titulo, n.slug, n.resumo, n.destaque, n.fonte,
+    SELECT n.id, n.titulo, n.slug, n.resumo, n.meta_title, n.meta_description, n.imagem_alt, n.destaque, n.fonte,
            n.data_publicacao, n.tempo_leitura,
            c.nome as categoria_nome, c.slug as categoria_slug, c.cor as categoria_cor,
            i.url as cover_image
