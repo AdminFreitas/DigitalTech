@@ -22,7 +22,11 @@ export const getArtigos = createServerFn({ method: "GET" }).handler(async () => 
 });
 
 export const getArtigoPorSlug = createServerFn({ method: "GET" })
-  .validator((slug: string) => slug.trim().slice(0, 180))
+  .validator((slug: string) =>
+    slug
+      .trim()
+      .slice(0, 180),
+  )
   .handler(async ({ data: slug }) => {
     const rows = await sql`
       SELECT
