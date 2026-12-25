@@ -2,6 +2,27 @@ import { createServerFn } from "@tanstack/react-start";
 import { marked } from "marked";
 import { sql } from "./db";
 
+type ArtigoPorSlugRow = {
+  id: number;
+  titulo: string;
+  slug: string;
+  resumo: string;
+  conteudo_md: string | null;
+  tempo_leitura: string | null;
+  data_publicacao: Date | string;
+  atualizado_em: Date | string | null;
+  categoria_id: number;
+  imagem_url: string | null;
+  imagem_alt: string | null;
+  imagem_fonte: string | null;
+  imagem_autor: string | null;
+  imagem_link: string | null;
+  categoria: string;
+  categoria_slug: string;
+  categoria_pai: string | null;
+  categoria_pai_slug: string | null;
+};
+
 export const getArtigos = createServerFn({ method: "GET" }).handler(async () => {
   return sql`
     SELECT
@@ -39,7 +60,7 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
       WHERE a.slug = ${slug} AND a.status = 'publicado'
       LIMIT 1
     `;
-    const row = rows[0];
+    const row = rows[0] as ArtigoPorSlugRow | undefined;
     if (!row) return null;
 
     return {
