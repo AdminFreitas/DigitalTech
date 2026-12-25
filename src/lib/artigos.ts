@@ -1,4 +1,5 @@
 import { createServerFn } from "@tanstack/react-start";
+import { marked } from "marked";
 import { sql } from "./db";
 
 export const getArtigos = createServerFn({ method: "GET" }).handler(async () => {
@@ -38,7 +39,15 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
       WHERE a.slug = ${slug} AND a.status = 'publicado'
       LIMIT 1
     `;
-    return rows[0] ?? null;
+    const row = rows[0];
+    if (!row) return null;
+
+    return {
+      ...row,
+      conteudo_html: marked.parse(String(row.conteudo_md ?? ""), {
+        async: false,
+      }) as string,
+    };
   });
 
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
