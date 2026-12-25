@@ -2,6 +2,7 @@
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { formatarData } from "@/lib/content";
+import { normalizarTempoLeitura } from "@/lib/reading-time";
 import { getArtigos } from "@/lib/artigos";
 import { getNoticias } from "@/lib/noticias";
 import { getRadarUpdates } from "@/lib/radar";
@@ -96,7 +97,7 @@ function Home() {
                 <span className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-cyan-200">{destaque.categoria}</span>
                 <h2 className="mt-4 max-w-3xl font-display text-2xl font-bold leading-tight text-white md:text-4xl group-hover:text-cyan-100">{destaque.titulo}</h2>
                 <p className="mt-3 max-w-2xl line-clamp-2 text-sm leading-6 text-white/75 md:text-base">{destaque.resumo}</p>
-                <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/60"><time dateTime={dataISO(destaque.data_publicacao)}>{formatarData(dataISO(destaque.data_publicacao))}</time>{destaque.tempo_leitura ? <span>{destaque.tempo_leitura} de leitura</span> : null}</div>
+                <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/60"><span>{destaque.autor_nome ?? "Redação DigitalTech"}</span><time dateTime={dataISO(destaque.data_publicacao)}>{formatarData(dataISO(destaque.data_publicacao))}</time>{normalizarTempoLeitura(destaque.tempo_leitura) ? <span>{normalizarTempoLeitura(destaque.tempo_leitura)} de leitura</span> : null}</div>
               </div>
             </Link>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
@@ -206,8 +207,9 @@ function ArticleMini({ item, href = "/artigos/$slug" }: { item: any; href?: stri
           {item.resumo ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--text-secondary)]">{item.resumo}</p> : null}
         </div>
         <div className="mt-3 flex flex-wrap gap-2 text-[10px] text-[var(--text-muted)]">
+          <span>{item.autor_nome ?? "Redação DigitalTech"}</span>
           <time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>
-          {item.tempo_leitura ? <span>{item.tempo_leitura} min de leitura</span> : null}
+          {normalizarTempoLeitura(item.tempo_leitura) ? <span>{normalizarTempoLeitura(item.tempo_leitura)} de leitura</span> : null}
         </div>
       </div>
     </Link>
@@ -224,8 +226,9 @@ function ArticleCard({ item }: { item: any }) {
         <h3 className="mt-2 font-display text-lg font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>
         {item.resumo ? <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{item.resumo}</p> : null}
         <div className="mt-auto flex flex-wrap gap-3 pt-5 text-[11px] text-[var(--text-muted)]">
+          <span>{item.autor_nome ?? "Redação DigitalTech"}</span>
           <time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>
-          {item.tempo_leitura ? <span>{item.tempo_leitura} min de leitura</span> : null}
+          {normalizarTempoLeitura(item.tempo_leitura) ? <span>{normalizarTempoLeitura(item.tempo_leitura)} de leitura</span> : null}
         </div>
       </div>
     </Link>
