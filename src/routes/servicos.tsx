@@ -118,7 +118,7 @@ function ServicosPage() {
             className="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[520px] w-[900px] -translate-x-1/2 rounded-full opacity-40 blur-3xl"
             style={{ background: "radial-gradient(closest-side, rgba(0,212,255,0.24), transparent 72%)" }}
           />
-          <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-20 pt-28 md:grid-cols-[1fr_0.58fr] md:items-center md:gap-14 md:pb-28 md:pt-36">
+          <div className="mx-auto grid max-w-6xl gap-10 px-6 pb-20 pt-28 md:grid-cols-[1.85fr_1fr] md:items-center md:gap-14 md:pb-28 md:pt-36">
             <div className="max-w-3xl">
               <div className="inline-flex items-center gap-2 rounded-full border border-[color:var(--primary-cyan)]/30 bg-[color:var(--primary-cyan)]/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.16em] text-[var(--primary-cyan)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--primary-cyan)]" />
@@ -154,9 +154,10 @@ function ServicosPage() {
             <div className="relative mx-auto w-full max-w-[280px] md:max-w-none">
               <div className="absolute -inset-3 rounded-[2rem] bg-[radial-gradient(circle,rgba(0,212,255,.22),transparent_68%)] blur-2xl" aria-hidden="true" />
               <div className="relative overflow-hidden rounded-[1.75rem] border border-[color:var(--primary-cyan)]/30 bg-[var(--bg-card)] p-2 shadow-[0_24px_80px_rgba(0,212,255,.12)]">
-                <video className="aspect-[2/3] w-full rounded-[1.25rem] object-cover" autoPlay muted loop playsInline preload="metadata" poster="/media/servicos-digitaltech-dashboard-poster.jpg" aria-label="Demonstração visual de um dashboard de produtividade">
-                  <source src="/media/servicos-digitaltech-dashboard.mp4" type="video/mp4" />
-                </video>
+                <div className="relative aspect-[16/10] overflow-hidden rounded-[1.25rem] md:aspect-[4/5]">
+                  <img src="https://res.cloudinary.com/djhg8wqnd/image/upload/c_fill,w_900,h_520,q_auto,f_auto/v1798143187/digitaltech/homepage/servicos-sites-apps-crm-sistemas.webp" alt="Composição de sites, aplicativos, painéis de gestão e sistemas CRM como soluções digitais" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-[#07111f]/35 via-transparent to-cyan-300/10" />
+                </div>
                 <p className="px-2 pb-1 pt-3 text-center text-[10px] font-semibold uppercase tracking-[.18em] text-[var(--text-muted)]">Ideias que viram sistemas</p>
               </div>
             </div>
