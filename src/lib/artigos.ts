@@ -6,9 +6,11 @@ export const getArtigos = createServerFn({ method: "GET" }).handler(async () => 
     SELECT
       a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao,
       a.imagem_url, a.imagem_alt, a.editoria_destaque, a.atualizado_em,
-      a.categoria_id, c.nome AS categoria, c.slug AS categoria_slug
+      a.categoria_id, c.nome AS categoria, c.slug AS categoria_slug,
+      au.nome AS autor_nome
     FROM artigos a
     JOIN categorias c ON c.id = a.categoria_id
+    LEFT JOIN autores au ON au.id = a.autor_id
     WHERE a.status = 'publicado'
       AND NOT EXISTS (
         SELECT 1 FROM categorias p
