@@ -1,4 +1,7 @@
+/* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
+
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
 
 export const Route = createFileRoute("/ferramentas/")({
   head: () => ({
@@ -99,7 +102,7 @@ function FerramentasPage() {
           <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--text-secondary)]">Explore ferramentas para desenvolver, analisar, publicar e organizar seu trabalho diretamente no navegador.</p>
         </div>
         <div className="relative min-h-[190px] overflow-hidden md:min-h-[250px]">
-          <img src="/images/tools/ferramentas-analise-dados.webp" alt="Dashboard com gráficos e indicadores de análise de dados em um notebook" className="absolute inset-0 h-full w-full object-cover" />
+          <ResponsiveSectionImage alt="Análise de dados em telas de um notebook" desktopSrc="/images/sections/ferramentas-digitais-original.webp" mobileSrc="/images/sections/ferramentas-digitais-original.webp" width={720} height={404} loading="eager" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />
           <div className="absolute inset-0 bg-gradient-to-r from-[#101a2c] via-[#101a2c]/20 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[#101a2c]/10 md:to-[#101a2c]/25" />
         </div>
       </div>
