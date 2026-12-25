@@ -2,6 +2,9 @@ export type Noticia = {
   slug: string;
   titulo: string;
   resumo: string;
+  metaTitle?: string;
+  metaDescription?: string;
+  coverImageAlt?: string;
 
   conteudoMd?: string;
   conteudoHtml?: string;
