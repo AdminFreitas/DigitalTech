@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { sql } from "./db";
+import { marked } from "marked";
 
 export const getArtigos = createServerFn({ method: "GET" }).handler(async () => {
   return sql`
@@ -35,13 +36,24 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
       WHERE a.slug = ${slug} AND a.status = 'publicado'
       LIMIT 1
     `;
-    return rows[0] ?? null;
+    const row = rows[0] ?? null;
+    if (!row) return null;
+
+    const htmlArmazenado = String(row.conteudo_html ?? "").trim();
+    if (!htmlArmazenado) {
+      row.conteudo_html = marked.parse(String(row.conteudo_md ?? ""), {
+        async: false,
+      }) as string;
+    }
+    return row;
   });
 
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
   .validator((data: { categoriaId: number; slug: string }) => ({
     categoriaId: Math.max(0, Math.trunc(Number(data.categoriaId) || 0)),
-    slug: String(data.slug ?? "").trim().slice(0, 180),
+    slug: String(data.slug ?? "")
+      .trim()
+      .slice(0, 180),
   }))
   .handler(async ({ data }) => {
     if (!data.categoriaId || !data.slug) return [];
