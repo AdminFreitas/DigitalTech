@@ -51,7 +51,9 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
   .validator((data: { categoriaId: number; slug: string }) => ({
     categoriaId: Math.max(0, Math.trunc(Number(data.categoriaId) || 0)),
-    slug: String(data.slug ?? "").trim().slice(0, 180),
+    slug: String(data.slug ?? "")
+      .trim()
+      .slice(0, 180),
   }))
   .handler(async ({ data }) => {
     if (!data.categoriaId || !data.slug) return [];
