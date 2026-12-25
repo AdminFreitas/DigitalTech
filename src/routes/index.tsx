@@ -124,7 +124,7 @@ function Home() {
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
-        <Link to="/servicos" className="group grid overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0b1425] transition hover:border-cyan-300/60 md:min-h-[270px] md:grid-cols-[1.05fr_.95fr]">
+        <Link to="/servicos" className="group grid overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0b1425] transition hover:border-cyan-300/60 md:min-h-[270px] md:grid-cols-[1.85fr_1fr]">
           <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-10">
             <p className="text-[10px] font-bold uppercase tracking-[.24em] text-cyan-200">Soluções digitais</p>
             <h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Serviços DigitalTech</h2>
@@ -148,7 +148,7 @@ function Home() {
 
       <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radar} /></div>
       <section className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
-        <Link to="/ferramentas" className="group grid overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] transition hover:border-violet-300/60 md:grid-cols-[1.05fr_.95fr]">
+        <Link to="/ferramentas" className="group grid overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] transition hover:border-violet-300/60 md:grid-cols-[1.85fr_1fr]">
           <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-9">
             <p className="text-[10px] font-bold uppercase tracking-[.24em] text-violet-200">Utilidade e produtividade</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Ferramentas Digitais</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">Acesse utilitários para produtividade, desenvolvimento, análise e tarefas técnicas.</p><span className="mt-5 inline-flex rounded-lg border border-violet-200/40 bg-violet-300/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition group-hover:bg-violet-300/20">Explorar ferramentas →</span>
           </div>
