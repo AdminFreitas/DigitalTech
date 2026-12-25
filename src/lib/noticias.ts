@@ -18,7 +18,12 @@ export const getNoticias = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const getCategorias = createServerFn({ method: "GET" }).handler(async () => {
-  const rows = await sql`SELECT id, nome, slug, cor FROM categorias WHERE ativo = true ORDER BY nome`;
+  const rows = await sql`
+    SELECT id, nome, slug, cor
+    FROM categorias
+    WHERE ativo = true
+    ORDER BY nome
+  `;
   return rows;
 });
 
@@ -41,4 +46,3 @@ export const getNoticiaPorSlug = createServerFn({ method: "GET" })
     `;
     return rows[0] ?? null;
   });
-  
