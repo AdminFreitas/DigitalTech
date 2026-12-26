@@ -139,12 +139,12 @@ function RadarTechPage() {
         {!result.ok ? (
           <div
             role="alert"
-            className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-6 text-sm text-[var(--text-secondary)]"
+            className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-5 text-sm text-[var(--text-secondary)]"
           >
             O Radar Tech está temporariamente indisponível. Tente novamente mais tarde.
           </div>
         ) : !principal ? (
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-8 text-center">
+          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 text-center">
             <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
               Nenhuma atualização disponível
             </h2>
