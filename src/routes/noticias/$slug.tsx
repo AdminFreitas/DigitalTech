@@ -5,7 +5,9 @@ import type { Noticia } from "@/components/noticias/dados";
 import { formatarData } from "@/lib/content";
 import { getNoticiaPorSlug, getNoticias } from "@/lib/noticias";
 
-function paraNoticia(n: any): Noticia {
+type NoticiaRow = NonNullable<Awaited<ReturnType<typeof getNoticiaPorSlug>>>;
+
+function paraNoticia(n: NoticiaRow): Noticia {
   const dataISO =
     n.data_publicacao instanceof Date
       ? n.data_publicacao.toISOString().slice(0, 10)
@@ -77,7 +79,10 @@ function NoticiaPage() {
         <div className="mx-auto max-w-2xl px-4 py-20 text-center">
           <p className="text-6xl mb-4 text-[var(--text-muted)]">404</p>
           <h1 className="font-display text-2xl font-bold text-white">Notícia não encontrada</h1>
-          <Link to="/noticias" className="mt-4 inline-block text-[color:var(--primary-cyan)] hover:underline">
+          <Link
+            to="/noticias"
+            className="mt-4 inline-block text-[color:var(--primary-cyan)] hover:underline"
+          >
             Voltar para notícias
           </Link>
         </div>
@@ -101,51 +106,62 @@ function NoticiaPage() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <main className="mx-auto max-w-3xl px-4 pt-[var(--header-clearance)] pb-10">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <main className="mx-auto max-w-3xl px-4 pt-[var(--header-clearance)] pb-8">
         <Link to="/noticias" className="text-sm text-[color:var(--primary-cyan)] hover:underline">
           ← Notícias
         </Link>
 
-        <div className="mt-6">
-          <div className="flex items-center gap-2 mb-3">
+        <div className="mt-3">
+          <div className="mb-2 flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-[color:var(--primary-cyan)] bg-[color:var(--primary-cyan)]/10">
               {noticia.categoriaLabel}
             </span>
             <span className="text-xs text-[var(--text-muted)]">{noticia.tempoLeitura} min</span>
           </div>
-          <h1 className="font-display text-3xl font-bold text-white leading-tight">{noticia.titulo}</h1>
+          <h1 className="font-display text-3xl font-bold text-white leading-tight">
+            {noticia.titulo}
+          </h1>
           <time dateTime={noticia.dataISO} className="mt-2 block text-sm text-[var(--text-muted)]">
             {noticia.data}
           </time>
         </div>
 
         {noticia.coverImage && (
-          <div className="mt-6 rounded-2xl overflow-hidden border border-[var(--glass-border)]">
-            <img src={noticia.coverImage} alt={noticia.coverImageAlt || noticia.titulo} className="w-full h-64 object-cover" />
+          <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--glass-border)]">
+            <img
+              src={noticia.coverImage}
+              alt={noticia.coverImageAlt || noticia.titulo}
+              className="w-full h-64 object-cover"
+            />
           </div>
         )}
 
-        <div className="mt-8 rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5">
+        <div className="mt-5 rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-4">
           <p className="text-[var(--text-primary)] text-lg leading-relaxed font-medium">
             {noticia.resumo}
           </p>
         </div>
 
         <div
-          className="prose prose-invert max-w-none mt-8 text-[var(--text-primary)]"
+          className="prose prose-invert max-w-none mt-5 text-[var(--text-primary)] [&_h2]:mb-3 [&_h2]:mt-7 [&_h3]:mb-2 [&_h3]:mt-5 [&_p]:my-3 [&_ul]:my-3 [&_ol]:my-3 [&_li]:my-1 [&_img]:my-5"
           dangerouslySetInnerHTML={{ __html: corpoHtml }}
         />
 
-        <p className="mt-6 text-sm text-[var(--text-muted)]">
+        <p className="mt-4 text-sm text-[var(--text-muted)]">
           Fonte original:{" "}
           <span className="text-[var(--text-secondary)] font-medium">{noticia.fonte}</span>
         </p>
 
         {relacionadas.length > 0 && (
-          <section className="mt-14">
-            <h2 className="font-display font-bold text-lg text-white mb-4">Notícias relacionadas</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <section className="mt-8">
+            <h2 className="mb-3 font-display text-lg font-bold text-white">
+              Notícias relacionadas
+            </h2>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               {relacionadas.map((n) => (
                 <NewsCardPequeno key={n.slug} n={n} />
               ))}

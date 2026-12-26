@@ -30,7 +30,7 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
           />
         </div>
       )}
-      <div className="p-4">
+      <div className="p-3">
         <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold uppercase tracking-wider">
           {item.categoria && (
             <span className="rounded-full bg-[color:var(--primary-cyan)]/10 px-2.5 py-1 text-[color:var(--primary-cyan)]">
@@ -41,19 +41,19 @@ export function RadarCard({ item }: { item: RadarUpdateSummary }) {
             {rotuloClassificacao(item.classificacao)}
           </span>
         </div>
-        <h3 className="mt-2 font-display text-lg font-semibold text-[var(--text-primary)] transition group-hover:text-[color:var(--primary-cyan)]">
+        <h3 className="mt-1 font-display text-base font-semibold text-[var(--text-primary)] transition group-hover:text-[color:var(--primary-cyan)]">
           {item.title}
         </h3>
-        <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-1 line-clamp-3 text-sm leading-snug text-[var(--text-secondary)]">
           {item.resumo}
         </p>
         <time
           dateTime={isoDateTimeRadar(item.data_atualizacao)}
-          className="mt-3 block text-xs text-[var(--text-muted)]"
+          className="mt-2 block text-xs text-[var(--text-muted)]"
         >
           Atualizado em {formatarDataRadar(item.data_atualizacao)}
         </time>
-        <span className="mt-3 inline-flex text-sm font-medium text-[color:var(--primary-cyan)]">
+        <span className="mt-2 inline-flex text-sm font-medium text-[color:var(--primary-cyan)]">
           Ver análise →
         </span>
       </div>

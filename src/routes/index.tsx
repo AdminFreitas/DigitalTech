@@ -105,7 +105,7 @@ function Home() {
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <section className="border-b border-[var(--glass-border)] bg-[radial-gradient(ellipse_at_top,rgba(0,212,255,.12),transparent_55%),linear-gradient(180deg,#101a30,#0b1020)]">
-        <div className="mx-auto max-w-7xl px-5 pb-5 pt-20 text-center md:px-8 md:pb-7 md:pt-24">
+        <div className="mx-auto max-w-7xl px-5 pb-0 pt-20 text-center md:px-8 md:pb-0 md:pt-24">
           <Shuffle
             tag="h1"
             text="DIGITALTECH"
@@ -136,27 +136,29 @@ function Home() {
         </div>
       </section>
 
-      {destaque ? (
-        <EditorialHighlights
-          label="Últimas publicações de todas as editorias"
-          featured={{
-            href: destaque.href,
-            title: destaque.title,
-            category: destaque.category,
-            image: destaque.image,
-            summary: destaque.summary,
-            meta: [formatarData(dataISO(destaque.dataPublicacao)), destaque.metaExtra].filter(Boolean).join(" · "),
-          }}
-          secondary={secundarios.map((item) => ({
-            href: item.href,
-            title: item.title,
-            category: item.category,
-            image: item.image,
-            summary: item.summary,
-            meta: formatarData(dataISO(item.dataPublicacao)),
-          }))}
-        />
-      ) : <EmptySection title="Publicações em preparação" text="As publicações aparecerão nesta área assim que forem publicadas." />}
+      <div className="-mt-[var(--header-clearance)]">
+        {destaque ? (
+          <EditorialHighlights
+            label="Últimas publicações de todas as editorias"
+            featured={{
+              href: destaque.href,
+              title: destaque.title,
+              category: destaque.category,
+              image: destaque.image,
+              summary: destaque.summary,
+              meta: [formatarData(dataISO(destaque.dataPublicacao)), destaque.metaExtra].filter(Boolean).join(" · "),
+            }}
+            secondary={secundarios.map((item) => ({
+              href: item.href,
+              title: item.title,
+              category: item.category,
+              image: item.image,
+              summary: item.summary,
+              meta: formatarData(dataISO(item.dataPublicacao)),
+            }))}
+          />
+        ) : <EmptySection title="Publicações em preparação" text="As publicações aparecerão nesta área assim que forem publicadas." />}
+      </div>
 
       <InvestigacaoHomeSection />
 
