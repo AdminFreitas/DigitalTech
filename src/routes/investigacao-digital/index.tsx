@@ -72,7 +72,7 @@ function Page() {
   }, [busca, buscaParam, navigate]);
 
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] pb-24 text-[var(--text-primary)]">
+    <main className="min-h-screen bg-[var(--bg-primary)] pb-10 text-[var(--text-primary)]">
       <div className="mx-auto max-w-6xl">
         <EditorialHighlights
           label="Investigações em destaque"
@@ -100,18 +100,18 @@ function Page() {
 
         <InvestigacaoCategoriasCard />
 
-        <header className="mx-auto max-w-6xl px-6 pb-6 pt-6">
+        <header className="mx-auto max-w-6xl px-6 pb-4 pt-4">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">
             Dossiês · Evidências · Análise
           </p>
-          <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white md:text-5xl">
+          <h1 className="mt-2 font-display text-3xl font-extrabold tracking-tight text-white md:text-5xl">
             Investigação Digital
           </h1>
-          <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
             Investigações, descobertas e análises aprofundadas sobre os bastidores da tecnologia e
             do mundo digital. Informação sob análise. Nada de conclusões sem evidências.
           </p>
-          <div className="mt-6 max-w-2xl">
+          <div className="mt-3 max-w-2xl">
             <EditorialSearch
               value={busca}
               onChange={setBusca}
@@ -171,15 +171,15 @@ function Page() {
                           className="aspect-video w-full object-cover"
                         />
                       )}
-                      <div className="p-5">
+                      <div className="p-4">
                         <p className="text-[10px] font-bold uppercase tracking-wider text-[#fbbf24]">
                           {item.subcategoria}
                         </p>
-                        <h3 className="mt-2 font-semibold text-white group-hover:text-[#fca5a5]">
+                        <h3 className="mt-1 font-semibold text-white group-hover:text-[#fca5a5]">
                           {item.titulo}
                         </h3>
-                        <p className="mt-2 line-clamp-3 text-sm text-white/60">{item.resumo}</p>
-                        <time className="mt-4 block text-xs text-white/40">
+                        <p className="mt-1 line-clamp-3 text-sm text-white/60">{item.resumo}</p>
+                        <time className="mt-3 block text-xs text-white/40">
                           {new Date(item.data_publicacao).toLocaleDateString("pt-BR")}
                         </time>
                       </div>
@@ -191,7 +191,7 @@ function Page() {
 
             <nav
               aria-label="Paginação das investigações"
-              className="mx-6 mt-10 flex items-center justify-between"
+              className="mx-6 mt-6 flex items-center justify-between"
             >
               {pagina > 1 ? (
                 <Link
