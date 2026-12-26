@@ -37,7 +37,7 @@ export const Route = createFileRoute("/artigos/")({
         imagem: row.imagem_url,
         destaque: Boolean(row.editoria_destaque),
       })),
-      categorias: roots.filter((item: any) => item.slug !== "investigacao-digital").map((item: any) => ({
+      categorias: roots.filter((item) => item.slug !== "investigacao-digital").map((item) => ({
         slug: item.slug,
         nome: item.nome,
         ids: item.filhosIds,
