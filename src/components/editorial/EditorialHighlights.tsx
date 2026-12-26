@@ -61,9 +61,7 @@ export function EditorialHighlights({
                 {featured.summary}
               </p>
             ) : null}
-            {featured.meta ? (
-              <p className="mt-3 text-xs text-white/65">{featured.meta}</p>
-            ) : null}
+            {featured.meta ? <p className="mt-3 text-xs text-white/65">{featured.meta}</p> : null}
           </div>
         </Link>
 
@@ -93,9 +91,7 @@ export function EditorialHighlights({
                 <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-sm">
                   {item.title}
                 </h3>
-                {item.meta ? (
-                  <p className="mt-1 text-[10px] text-white/65">{item.meta}</p>
-                ) : null}
+                {item.meta ? <p className="mt-1 text-[10px] text-white/65">{item.meta}</p> : null}
               </div>
             </Link>
           ))}
