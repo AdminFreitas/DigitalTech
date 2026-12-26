@@ -7,12 +7,7 @@ type EditorialSearchProps = {
   label: string;
 };
 
-export function EditorialSearch({
-  value,
-  onChange,
-  placeholder,
-  label,
-}: EditorialSearchProps) {
+export function EditorialSearch({ value, onChange, placeholder, label }: EditorialSearchProps) {
   return (
     <label className="relative block w-full">
       <span className="sr-only">{label}</span>
