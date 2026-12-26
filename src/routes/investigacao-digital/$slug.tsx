@@ -34,6 +34,8 @@ export const Route = createFileRoute("/investigacao-digital/$slug")({
   }),
   loaderDeps: ({ search }) => ({ pagina: search.pagina }),
   loader: async ({ params, deps }) => {
+    if (params.slug === "teorias-sob-investigacao") throw notFound();
+
     const category = SUBCATEGORIAS_INVESTIGACAO.find((item) => item.slug === params.slug);
 
     if (category) {
