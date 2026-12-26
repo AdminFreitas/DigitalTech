@@ -134,7 +134,7 @@ function Home() {
         </div>
       </section>
 
-      <div className="-mt-[var(--header-clearance)]">
+      <div className="-mt-[var(--header-clearance)] pt-3">
         {destaque ? (
           <EditorialHighlights
             label="Últimas publicações de todas as editorias"
