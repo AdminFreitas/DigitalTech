@@ -50,7 +50,7 @@ export const Route = createFileRoute("/sitemap.xml")({
             sql`SELECT slug, data_publicacao FROM noticias WHERE status = 'publicado' AND slug IS NOT NULL`,
             sql`SELECT id::text AS id, data_atualizacao FROM radar_updates WHERE status = 'aprovado'`,
             sql`SELECT a.slug, a.data_publicacao FROM artigos a JOIN categorias c ON c.id=a.categoria_id JOIN categorias p ON p.id=c.parent_id WHERE a.status='publicado' AND p.slug='investigacao-digital' AND a.slug IS NOT NULL`,
-            sql`SELECT slug FROM categorias WHERE ativo=true`,
+            sql`SELECT slug FROM categorias WHERE ativo=true AND slug <> 'teorias-sob-investigacao'`,
           ]);
 
           for (const row of categorias) {
