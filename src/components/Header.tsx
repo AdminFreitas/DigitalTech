@@ -301,43 +301,50 @@ export function Header() {
             >
               <div className="p-2">{searchField("w-full")}</div>
               <GlassMenuSeparator />
-              {links
-                .filter((link) => link.href !== "/investigacao-digital")
-                .map((link) => (
+              {links.map((link) =>
+                link.href === "/investigacao-digital" ? (
+                  <div key={link.label} className="flex flex-col">
+                    <GlassMenuItem
+                      onSelect={() =>
+                        navigateWithSweep(link.href, ref.current ?? document.body)
+                      }
+                    >
+                      {link.label}
+                    </GlassMenuItem>
+                    <div
+                      role="group"
+                      aria-label="Subcategorias de Investigação Digital"
+                      className="ml-5 flex flex-col border-l border-[var(--glass-border)] pl-2"
+                    >
+                      {[
+                        ["Submundo Digital", "/categorias/submundo-digital"],
+                        ["Arquivos Ocultos", "/categorias/arquivos-ocultos"],
+                        ["Laboratório Hacker", "/categorias/laboratorio-hacker"],
+                        ["Fronteiras da Tecnologia", "/categorias/fronteiras-da-tecnologia"],
+                      ].map(([label, href]) => (
+                        <GlassMenuItem
+                          key={href}
+                          className="h-9 text-sm opacity-80"
+                          onSelect={() =>
+                            navigateWithSweep(href, ref.current ?? document.body)
+                          }
+                        >
+                          {label}
+                        </GlassMenuItem>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
                   <GlassMenuItem
                     key={link.label}
-                    onSelect={() => navigateWithSweep(link.href, ref.current ?? document.body)}
+                    onSelect={() =>
+                      navigateWithSweep(link.href, ref.current ?? document.body)
+                    }
                   >
                     {link.label}
                   </GlassMenuItem>
-                ))}
-              <GlassMenuItem
-                onSelect={() =>
-                  navigateWithSweep("/investigacao-digital", ref.current ?? document.body)
-                }
-              >
-                Investigação Digital
-              </GlassMenuItem>
-              <div
-                role="group"
-                aria-label="Subcategorias de Investigação Digital"
-                className="ml-5 flex flex-col border-l border-[var(--glass-border)] pl-2"
-              >
-                {[
-                  ["Submundo Digital", "/categorias/submundo-digital"],
-                  ["Arquivos Ocultos", "/categorias/arquivos-ocultos"],
-                  ["Laboratório Hacker", "/categorias/laboratorio-hacker"],
-                  ["Fronteiras da Tecnologia", "/categorias/fronteiras-da-tecnologia"],
-                ].map(([label, href]) => (
-                  <GlassMenuItem
-                    key={href}
-                    className="h-9 text-sm opacity-80"
-                    onSelect={() => navigateWithSweep(href, ref.current ?? document.body)}
-                  >
-                    {label}
-                  </GlassMenuItem>
-                ))}
-              </div>
+                ),
+              )}
             </GlassMenuContent>
           </GlassMenu>
         </div>
