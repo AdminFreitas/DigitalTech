@@ -121,7 +121,7 @@ function Page() {
             sizes="(max-width: 768px) 100vw, 1200px"
                       alt=""
                       aria-hidden="true"
-                      className="h-full min-h-64 w-full object-cover"
+                      className="h-40 w-full object-cover md:h-full md:min-h-[270px]"
                     />
                   )}
                   <div className="flex flex-col justify-center p-5 md:p-7">
