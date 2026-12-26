@@ -55,14 +55,24 @@ export function Footer({ showNewsletter = true }: { showNewsletter?: boolean }) 
             </div>
           </div>
 
-          <div className="grid grid-cols-3 items-start gap-3 sm:gap-6">
+          <div className="grid grid-cols-3 items-start gap-2 sm:gap-6">
             <div className="min-w-0">
               <h3 className="mb-3 font-semibold text-[var(--text-primary)]">Navegação</h3>
-              <ul className="space-y-2 break-words text-xs text-[var(--text-secondary)] sm:text-sm">
-                <li><Link to="/">Início</Link></li>
-                <li><Link to="/investigacao-digital" search={{ pagina: 1 }}>Investigação Digital</Link></li>
-                <li><Link to="/noticias">Notícias</Link></li>
-                <li><Link to="/servicos">Serviços DigitalTech</Link></li>
+              <ul className="space-y-2 break-words text-[11px] text-[var(--text-secondary)] sm:text-sm">
+                <li>
+                  <Link to="/">Início</Link>
+                </li>
+                <li>
+                  <Link to="/investigacao-digital" search={{ pagina: 1 }}>
+                    Investigação Digital
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/noticias">Notícias</Link>
+                </li>
+                <li>
+                  <Link to="/servicos">Serviços DigitalTech</Link>
+                </li>
               </ul>
             </div>
 
@@ -70,37 +80,43 @@ export function Footer({ showNewsletter = true }: { showNewsletter?: boolean }) 
               <h3 className="mb-3 font-semibold text-[var(--text-primary)]">
                 <Link to="/artigos">Artigos</Link>
               </h3>
-              <ul className="space-y-2 break-words text-xs text-[var(--text-secondary)] sm:text-sm">
-                <li><Link to="/radar-tech">Radar Tech</Link></li>
-                <li><Link to="/ferramentas">Ferramentas Digitais</Link></li>
-                <li><Link to="/contato">Contato</Link></li>
+              <ul className="space-y-2 break-words text-[11px] text-[var(--text-secondary)] sm:text-sm">
+                <li>
+                  <Link to="/radar-tech">Radar Tech</Link>
+                </li>
+                <li>
+                  <Link to="/ferramentas">Ferramentas Digitais</Link>
+                </li>
+                <li>
+                  <Link to="/contato">Contato</Link>
+                </li>
               </ul>
             </div>
 
             <div className="min-w-0">
               <h3 className="mb-3 font-semibold text-[var(--text-primary)]">Comunidade</h3>
-              <ul className="space-y-2 break-words text-xs text-[var(--text-secondary)] sm:text-sm">
-                <li><a href="#newsletter">Newsletter</a></li>
-                <li><Link to="/contato">Sugestões e correções</Link></li>
-              </ul>
-
-              <h3 className="mb-3 mt-6 font-semibold text-[var(--text-primary)]">Institucional</h3>
-              <ul className="space-y-2 break-words text-xs text-[var(--text-secondary)] sm:text-sm">
-                <li><Link to="/sobre">Sobre o DigitalTech</Link></li>
-                <li><Link to="/politica-de-privacidade">Política de Privacidade</Link></li>
-                <li><Link to="/termos">Termos de Uso</Link></li>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
-                    className="text-left"
-                  >
-                    Preferências de cookies
-                  </button>
-                </li>
-              </ul>
+              <p className="break-words text-[11px] text-[var(--text-secondary)] sm:text-sm">
+                Conteúdo da comunidade
+              </p>
             </div>
           </div>
+
+          <nav
+            aria-label="Links institucionais"
+            className="mt-8 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[var(--glass-border)] pt-5 text-xs text-[var(--text-secondary)]"
+          >
+            <Link to="/sobre">Sobre o DigitalTech</Link>
+            <Link to="/politica-de-privacidade">Política de Privacidade</Link>
+            <Link to="/termos">Termos de Uso</Link>
+            <Link to="/contato">Sugestões e correções</Link>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(CONSENT_OPEN_EVENT))}
+              className="text-left"
+            >
+              Preferências de cookies
+            </button>
+          </nav>
 
           <div className="mt-10 flex items-center justify-between border-t border-[var(--glass-border)] pt-6">
             <p className="text-[13px] text-[var(--text-secondary)]">
