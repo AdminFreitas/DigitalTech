@@ -104,19 +104,19 @@ function RadarTechPage() {
       )}
 
       <section
-        className={`mx-auto max-w-6xl px-6 pb-4 ${result.ok && principal ? "pt-4" : "pt-[var(--header-clearance)]"}`}
+        className={`mx-auto max-w-6xl px-6 pb-3 ${result.ok && principal ? "pt-3" : "pt-[var(--header-clearance)]"}`}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--primary-cyan)]">
           Tecnologia em um Minuto
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] md:text-5xl">
+        <h1 className="mt-1 font-display text-3xl font-bold text-[var(--text-primary)] md:text-5xl">
           Radar Tech
         </h1>
-        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-1 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           Tendências e assuntos relevantes do universo da tecnologia, identificados a partir de
           fontes públicas e apresentados com contexto, evidências e classificação editorial.
         </p>
-        <div className="mt-3 max-w-2xl">
+        <div className="mt-2 max-w-2xl">
           <EditorialSearch
             value={busca}
             onChange={setBusca}
@@ -124,7 +124,7 @@ function RadarTechPage() {
             label="Pesquisar no Radar Tech"
           />
         </div>
-        <p className="mt-3 text-xs text-[var(--text-muted)]">
+        <p className="mt-2 text-xs text-[var(--text-muted)]">
           As atualizações são exibidas após validação editorial automatizada. Consulte as fontes de
           cada análise.
         </p>
@@ -135,7 +135,7 @@ function RadarTechPage() {
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-10">
+      <section className="mx-auto max-w-6xl px-6 pb-8">
         {!result.ok ? (
           <div
             role="alert"
@@ -155,13 +155,13 @@ function RadarTechPage() {
         ) : (
           <>
             {demais.length > 0 && (
-              <section className="pt-4">
-                <div className="mb-3 flex items-end justify-between">
+              <section className="pt-3">
+                <div className="mb-2 flex items-end justify-between">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--primary-cyan)]">
                       Mais descobertas
                     </p>
-                    <h2 className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
+                    <h2 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)]">
                       Outras atualizações
                     </h2>
                   </div>
@@ -177,7 +177,7 @@ function RadarTechPage() {
 
             <nav
               aria-label="Paginação do Radar Tech"
-              className="mt-6 flex items-center justify-between"
+              className="mt-4 flex items-center justify-between"
             >
               {pagina > 1 ? (
                 <a
