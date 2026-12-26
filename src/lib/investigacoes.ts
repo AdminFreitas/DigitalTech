@@ -72,7 +72,7 @@ export const getInvestigacoes = createServerFn({ method: "GET" })
           OR a.conteudo_md ILIKE ${term}
           OR c.nome ILIKE ${term}
         )
-      ORDER BY a.editoria_destaque DESC, a.data_publicacao DESC, a.id DESC
+      ORDER BY a.data_publicacao DESC, a.id DESC
       LIMIT ${data.limit} OFFSET ${data.offset}
     `;
 

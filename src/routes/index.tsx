@@ -31,8 +31,8 @@ export const Route = createFileRoute("/")({
     const [artigos, noticias, radar, investigacoes, categorias] = await Promise.all([
       getArtigos(),
       getNoticias(),
-      getRadarUpdates({ data: { limit: 4, offset: 0 } }),
-      getInvestigacoes({ data: { limit: 4, offset: 0 } }),
+      getRadarUpdates({ data: { limit: 30, offset: 0 } }),
+      getInvestigacoes({ data: { limit: 30, offset: 0 } }),
       getCategoriasComFilhas(),
     ]);
     return { artigos, noticias, radar, investigacoes, categorias };
@@ -47,11 +47,60 @@ function dataISO(value: unknown) {
 
 function Home() {
   const { artigos, noticias, radar, investigacoes, categorias } = Route.useLoaderData();
-  const destaque = artigos.find((item) => Boolean(item.editoria_destaque)) ?? artigos[0];
-  const secundarios = artigos.filter((item) => item.id !== destaque?.id).slice(0, 2);
-  const noticiaDestaque = noticias.find((item) => Boolean(item.destaque)) ?? noticias[0];
-  const noticiasRecentes = noticias.filter((item) => item.id !== noticiaDestaque?.id).slice(0, 2);
-  const artigosDaSecao = artigos.filter((item) => item.id !== destaque?.id).slice(0, 3);
+  const publicacoes = [
+    ...artigos.map((item) => ({
+      id: "artigo-" + item.id,
+      href: "/artigos/" + item.slug,
+      title: item.titulo,
+      category: item.categoria,
+      image: item.imagem_url,
+      summary: item.resumo,
+      dataPublicacao: item.data_publicacao,
+      metaExtra: item.tempo_leitura ? item.tempo_leitura + " min de leitura" : "",
+    })),
+    ...noticias.map((item) => ({
+      id: "noticia-" + item.id,
+      href: "/noticias/" + item.slug,
+      title: item.titulo,
+      category: item.categoria_nome || "Notícias",
+      image: item.cover_image,
+      summary: item.resumo,
+      dataPublicacao: item.data_publicacao,
+      metaExtra: item.fonte || "",
+    })),
+    ...investigacoes.map((item) => ({
+      id: "investigacao-" + item.id,
+      href: "/investigacao-digital/" + item.slug,
+      title: item.titulo,
+      category: item.subcategoria || "Investigação Digital",
+      image: item.imagem_url,
+      summary: item.resumo,
+      dataPublicacao: item.data_publicacao,
+      metaExtra: item.tempo_leitura ? item.tempo_leitura + " min de leitura" : "",
+    })),
+    ...(radar.ok ? radar.items : []).map((item) => ({
+      id: "radar-" + item.id,
+      href: "/radar-tech/" + item.id,
+      title: item.title,
+      category: item.categoria || "Radar Tech",
+      image: item.imagem_url,
+      summary: item.resumo,
+      dataPublicacao: item.data_atualizacao,
+      metaExtra: "Radar Tech",
+    })),
+  ].sort((a, b) => {
+    const diferenca = new Date(String(b.dataPublicacao)).getTime() - new Date(String(a.dataPublicacao)).getTime();
+    return diferenca || b.id.localeCompare(a.id);
+  });
+  const [destaque, ...restantes] = publicacoes;
+  const secundarios = restantes.slice(0, 3);
+  const idsDestaques = new Set(publicacoes.slice(0, 4).map((item) => item.id));
+  const noticiasDisponiveis = noticias.filter((item) => !idsDestaques.has("noticia-" + item.id));
+  const artigosDisponiveis = artigos.filter((item) => !idsDestaques.has("artigo-" + item.id));
+  const radarDisponivel = { ...radar, items: radar.ok ? radar.items.filter((item) => !idsDestaques.has("radar-" + item.id)) : [] };
+  const noticiaDestaque = noticiasDisponiveis[0];
+  const noticiasRecentes = noticiasDisponiveis.slice(1, 3);
+  const artigosDaSecao = artigosDisponiveis.slice(0, 3);
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -89,25 +138,25 @@ function Home() {
 
       {destaque ? (
         <EditorialHighlights
-          label="Destaques"
+          label="Últimas publicações de todas as editorias"
           featured={{
-            href: `/artigos/${destaque.slug}`,
-            title: destaque.titulo,
-            category: destaque.categoria,
-            image: destaque.imagem_url,
-            summary: destaque.resumo,
-            meta: [formatarData(dataISO(destaque.data_publicacao)), destaque.tempo_leitura ? `${destaque.tempo_leitura} min de leitura` : ""].filter(Boolean).join(" · "),
+            href: destaque.href,
+            title: destaque.title,
+            category: destaque.category,
+            image: destaque.image,
+            summary: destaque.summary,
+            meta: [formatarData(dataISO(destaque.dataPublicacao)), destaque.metaExtra].filter(Boolean).join(" · "),
           }}
           secondary={secundarios.map((item) => ({
-            href: `/artigos/${item.slug}`,
-            title: item.titulo,
-            category: item.categoria,
-            image: item.imagem_url,
-            summary: item.resumo,
-            meta: formatarData(dataISO(item.data_publicacao)),
+            href: item.href,
+            title: item.title,
+            category: item.category,
+            image: item.image,
+            summary: item.summary,
+            meta: formatarData(dataISO(item.dataPublicacao)),
           }))}
         />
-      ) : <EmptySection title="Artigos em preparação" text="Os artigos publicados aparecerão nesta área." />}
+      ) : <EmptySection title="Publicações em preparação" text="As publicações aparecerão nesta área assim que forem publicadas." />}
 
       <InvestigacaoHomeSection />
 
@@ -178,7 +227,7 @@ function Home() {
         ) : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
       </section>
 
-      <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radar} /></div>
+      <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radarDisponivel} /></div>
       <section className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
         <Link to="/ferramentas" className="group grid overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] transition hover:border-violet-300/60 md:grid-cols-[1.05fr_.95fr]">
           <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-9">

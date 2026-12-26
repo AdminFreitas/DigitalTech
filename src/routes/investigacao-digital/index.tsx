@@ -2,10 +2,10 @@
 
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { getInvestigacoes, SUBCATEGORIAS_INVESTIGACAO } from "@/lib/investigacoes";
+import { getInvestigacoes } from "@/lib/investigacoes";
 import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
 import { EditorialSearch } from "@/components/editorial/EditorialSearch";
-import { InvestigacaoHomeSection } from "@/components/investigacao/InvestigacaoHomeSection";
+import { InvestigacaoCategoriasCard } from "@/components/investigacao/InvestigacaoCategoriasCard";
 
 export const Route = createFileRoute("/investigacao-digital/")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -56,8 +56,8 @@ function Page() {
   const [busca, setBusca] = useState(buscaParam);
   const featured = items.find((item) => item.editoria_destaque) ?? items[0] ?? null;
   const others = items.filter((item) => item.id !== featured?.id);
-  const secundarias = others.slice(0, 2);
-  const demais = others.slice(2);
+  const secundarias = others.slice(0, 3);
+  const demais = others.slice(3);
 
   useEffect(() => setBusca(buscaParam), [buscaParam]);
   useEffect(() => {
@@ -98,8 +98,6 @@ function Page() {
           }))}
         />
 
-        <InvestigacaoHomeSection />
-
         <header className="mx-auto max-w-6xl px-6 pb-8 pt-8">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">
             Dossiês · Evidências · Análise
@@ -119,20 +117,9 @@ function Page() {
               label="Pesquisar investigações"
             />
           </div>
-          <nav aria-label="Subcategorias de investigação" className="mt-5 flex flex-wrap gap-2">
-            {SUBCATEGORIAS_INVESTIGACAO.map((category) => (
-              <Link
-                key={category.slug}
-                to="/investigacao-digital/$slug"
-                params={{ slug: category.slug }}
-                search={{ pagina: 1 }}
-                className="rounded-full border border-[var(--glass-border)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition hover:border-[var(--primary-cyan)]/50 hover:text-white"
-              >
-                {category.nome}
-              </Link>
-            ))}
-          </nav>
         </header>
+
+        <InvestigacaoCategoriasCard />
 
         {items.length === 0 ? (
           <div className="mx-6 mt-2 rounded-2xl border border-[#7f1d1d]/40 bg-[#180d11] p-8 text-center">

@@ -14,7 +14,7 @@ export const getArtigos = createServerFn({ method: "GET" }).handler(async () => 
         SELECT 1 FROM categorias p
         WHERE p.id = c.parent_id AND p.slug = 'investigacao-digital'
       )
-    ORDER BY a.editoria_destaque DESC, a.data_publicacao DESC, a.id DESC
+    ORDER BY a.data_publicacao DESC, a.id DESC
     LIMIT 120
   `;
 });
@@ -41,7 +41,9 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
   .validator((data: { categoriaId: number; slug: string }) => ({
     categoriaId: Math.max(0, Math.trunc(Number(data.categoriaId) || 0)),
-    slug: String(data.slug ?? "").trim().slice(0, 180),
+    slug: String(data.slug ?? "")
+      .trim()
+      .slice(0, 180),
   }))
   .handler(async ({ data }) => {
     if (!data.categoriaId || !data.slug) return [];
