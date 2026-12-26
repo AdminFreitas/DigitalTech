@@ -105,9 +105,7 @@ export function NewsletterSection() {
                   setValor("");
                   setErro("");
                 }}
-                className={
-                  canal === "email" ? "px-4 py-2 text-sm font-bold" : "px-4 py-2 text-sm"
-                }
+                className={canal === "email" ? "px-4 py-2 text-sm font-bold" : "px-4 py-2 text-sm"}
               >
                 <Mail className="mr-2 inline h-4 w-4" />
                 E-mail
@@ -130,7 +128,9 @@ export function NewsletterSection() {
             </div>
 
             <div className="flex flex-col gap-3 @md:flex-row @md:items-start">
-              <label className="sr-only" htmlFor="footer-nome">Nome (opcional)</label>
+              <label className="sr-only" htmlFor="footer-nome">
+                Nome (opcional)
+              </label>
               <input
                 id="footer-nome"
                 value={nome}
@@ -154,7 +154,13 @@ export function NewsletterSection() {
                   maxLength={160}
                   size="lg"
                   clearLabel={canal === "email" ? "Limpar e-mail" : "Limpar WhatsApp"}
-                  start={canal === "email" ? <Mail className="h-4 w-4" /> : <MessageCircle className="h-4 w-4" />}
+                  start={
+                    canal === "email" ? (
+                      <Mail className="h-4 w-4" />
+                    ) : (
+                      <MessageCircle className="h-4 w-4" />
+                    )
+                  }
                   className="w-full"
                 />
                 <div className="absolute inset-x-0 top-full mt-2">
@@ -176,12 +182,22 @@ export function NewsletterSection() {
                   type="button"
                   size="lg"
                   material="tinted"
-                  className={canal === "whatsapp" ? "bg-[#25D366] text-[#075E54]" : "bg-[var(--primary-cyan)] text-[var(--bg-primary)]"}
+                  className={
+                    canal === "whatsapp"
+                      ? "bg-[#25D366] text-[#075E54]"
+                      : "bg-[var(--primary-cyan)] text-[var(--bg-primary)]"
+                  }
                   pendingLabel="Inscrevendo..."
                   successLabel="Inscrição registrada"
                   errorLabel="Falha ao inscrever — tente novamente"
                   disabled={enviando}
-                  icon={canal === "whatsapp" ? <MessageCircle className="h-4 w-4" /> : <Mail className="h-4 w-4" />}
+                  icon={
+                    canal === "whatsapp" ? (
+                      <MessageCircle className="h-4 w-4" />
+                    ) : (
+                      <Mail className="h-4 w-4" />
+                    )
+                  }
                   onAction={async () => {
                     const form = slot.current?.closest("form");
                     if (form && !form.reportValidity()) {
