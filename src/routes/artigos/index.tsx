@@ -3,6 +3,8 @@ import { useMemo, useState } from "react";
 import { formatarData } from "@/lib/content";
 import { getArtigos } from "@/lib/artigos";
 import { getCategoriasComFilhas } from "@/lib/categorias";
+import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
+import { EditorialSearch } from "@/components/editorial/EditorialSearch";
 
 export const Route = createFileRoute("/artigos/")({
   head: () => ({
@@ -71,31 +73,25 @@ function ArtigosPage() {
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] px-5 pb-24 text-[var(--text-primary)] md:px-8">
       <div className="mx-auto max-w-6xl">
-        {destaque ? <section aria-label="Artigos em destaque" className="pt-[var(--header-clearance)] pb-8">
-          <div className="grid gap-4 lg:grid-cols-3">
-            <Link to="/artigos/$slug" params={{ slug: destaque.slug }} className="group relative block min-h-[310px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:col-span-2 lg:min-h-[440px]">
-              {destaque.imagem ? <img src={destaque.imagem} alt={destaque.titulo} className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-90" /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_25%,rgba(0,212,255,.24),transparent_55%),#101a2c]" />}
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/55 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-                <span className="mb-2 inline-block rounded-full border border-[color:var(--primary-cyan)]/30 bg-[color:var(--primary-cyan)]/10 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)]">{destaque.categoria}</span>
-                <h1 className="font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-3xl line-clamp-3">{destaque.titulo}</h1>
-                <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-6 text-white/80">{destaque.resumo}</p>
-                <div className="mt-3 flex flex-wrap gap-3 text-xs text-white/65"><time dateTime={destaque.data}>{formatarData(destaque.data)}</time>{destaque.leitura ? <span>{destaque.leitura} min de leitura</span> : null}</div>
-              </div>
-            </Link>
-            <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
-              {secundarias.map((item, index) => <Link key={item.id} to="/artigos/$slug" params={{ slug: item.slug }} className={`group relative block min-h-[145px] overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:min-h-0 lg:flex-1 ${index === 2 ? "hidden lg:block" : ""}`}>
-                {item.imagem ? <img src={item.imagem} alt={item.titulo} loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-65 transition duration-500 group-hover:scale-105 group-hover:opacity-85" /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.2),transparent_55%),#101a2c]" />}
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/45 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 p-3">
-                  <span className="mb-1 inline-block rounded bg-[var(--bg-primary)]/55 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--secondary-jade)]">{item.categoria}</span>
-                  <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-sm">{item.titulo}</h3>
-                  <time dateTime={item.data} className="mt-1 block text-[10px] text-white/65">{formatarData(item.data)}</time>
-                </div>
-              </Link>)}
-            </div>
-          </div>
-        </section> : null}
+        <EditorialHighlights
+          label="Artigos em destaque"
+          featured={destaque ? {
+            href: `/artigos/${destaque.slug}`,
+            title: destaque.titulo,
+            category: destaque.categoria,
+            image: destaque.imagem,
+            summary: destaque.resumo,
+            meta: [formatarData(destaque.data), destaque.leitura ? `${destaque.leitura} min de leitura` : ""].filter(Boolean).join(" · "),
+          } : null}
+          secondary={secundarias.map((item) => ({
+            href: `/artigos/${item.slug}`,
+            title: item.titulo,
+            category: item.categoria,
+            image: item.imagem,
+            summary: item.resumo,
+            meta: formatarData(item.data),
+          }))}
+        />
 
         <header className="border-b border-[var(--glass-border)] pb-7 pt-8 md:pt-10">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">Biblioteca editorial</p>
@@ -104,7 +100,12 @@ function ArtigosPage() {
             <span className="text-xs text-[var(--text-muted)]">{filtrados.length} publicação(ões)</span>
           </div>
           <div className="mt-6 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
-            <label className="block"><span className="sr-only">Pesquisar artigos</span><input value={busca} onChange={(event) => { setBusca(event.target.value); setPagina(1); }} placeholder="Buscar por título, assunto ou resumo..." className="w-full rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] px-4 py-3 text-sm text-white outline-none placeholder:text-[var(--text-muted)] focus:border-[var(--primary-cyan)]" /></label>
+<EditorialSearch
+              value={busca}
+              onChange={(value) => { setBusca(value); setPagina(1); }}
+              placeholder="Buscar por título, assunto ou resumo..."
+              label="Pesquisar artigos"
+            />
             <select value={categoria} onChange={(event) => { setCategoria(event.target.value); setPagina(1); }} className="rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] px-4 py-3 text-sm text-white outline-none focus:border-[var(--primary-cyan)]"><option value="todas">Todas as editorias</option>{categorias.map((item) => <option key={item.slug} value={item.slug}>{item.nome}</option>)}</select>
           </div>
           <nav aria-label="Editorias" className="mt-4 flex flex-wrap gap-2"><Link to="/categorias/$categoria" params={{ categoria: "investigacao-digital" }} className="rounded-full border border-violet-300/30 bg-violet-300/10 px-3 py-1.5 text-xs text-violet-200 hover:bg-violet-300/20">Investigação Digital</Link>{categorias.map((item) => <Link key={item.slug} to="/categorias/$categoria" params={{ categoria: item.slug }} className="rounded-full border border-[var(--glass-border)] px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:border-[var(--primary-cyan)]/50 hover:text-white">{item.nome}</Link>)}</nav>
