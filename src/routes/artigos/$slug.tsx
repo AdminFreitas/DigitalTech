@@ -13,12 +13,13 @@ function normalizarHtml(html: string) {
         .replace(/<[^>]*>/g, "")
         .replace(/&[^;]+;/g, " ")
         .trim();
-      const slug = plain
-        .toLocaleLowerCase("pt-BR")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "secao";
+      const slug =
+        plain
+          .toLocaleLowerCase("pt-BR")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "") || "secao";
       index += 1;
       return `<${tag}${attrs} id="sec-${slug}-${index}">${content}</${tag}>`;
     },
@@ -39,13 +40,17 @@ export const Route = createFileRoute("/artigos/$slug")({
     const html = String(row.conteudo_html ?? "");
     const headings = [...html.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h[23]>/gi)]
       .map((match, index) => {
-        const title = match[2].replace(/<[^>]*>/g, "").replace(/&[^;]+;/g, " ").trim();
-        const slug = title
-          .toLocaleLowerCase("pt-BR")
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/^-|-$/g, "") || "secao";
+        const title = match[2]
+          .replace(/<[^>]*>/g, "")
+          .replace(/&[^;]+;/g, " ")
+          .trim();
+        const slug =
+          title
+            .toLocaleLowerCase("pt-BR")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") || "secao";
         return { level: Number(match[1]), title, id: `sec-${slug}-${index + 1}` };
       })
       .filter((item) => item.title);
