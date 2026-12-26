@@ -54,7 +54,11 @@ export const Route = createFileRoute("/sitemap.xml")({
           ]);
 
           for (const row of categorias) {
-            entries.push({ path: "/categorias/" + encodeURIComponent(String(row.slug)), changefreq: "weekly", priority: "0.6" });
+            entries.push({
+              path: "/categorias/" + encodeURIComponent(String(row.slug)),
+              changefreq: "weekly",
+              priority: "0.6",
+            });
           }
 
           for (const row of artigos) {
