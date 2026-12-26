@@ -15,11 +15,6 @@ export const SUBCATEGORIAS_INVESTIGACAO = [
       "Documentos, registros históricos e evidências digitais recuperadas de fontes públicas.",
   },
   {
-    nome: "Teorias sob Investigação",
-    slug: "teorias-sob-investigacao",
-    descricao: "Hipóteses examinadas criticamente e separadas de fatos comprovados.",
-  },
-  {
     nome: "Laboratório Hacker",
     slug: "laboratorio-hacker",
     descricao:
