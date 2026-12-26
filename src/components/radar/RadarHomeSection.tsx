@@ -21,7 +21,7 @@ export function RadarHomeSection({ result }: { result: RadarListResult }) {
       ) : (
         <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
           <RadarCard item={featured} />
-          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
             {others.slice(0,3).map((item) => (
               <Link key={item.id} to="/radar-tech/$id" params={{id:item.id}} className="group flex min-h-[132px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[color:var(--primary-cyan)]/50">
                 {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.title} loading="lazy" className="w-[34%] min-w-[110px] object-cover"/> : <div className="w-[34%] min-w-[110px] bg-[linear-gradient(135deg,#13243c,#0b1020)]"/>}
