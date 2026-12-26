@@ -3,7 +3,7 @@ import { SUBCATEGORIAS_INVESTIGACAO } from "@/lib/investigacoes";
 
 export function InvestigacaoCategoriasCard() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
+    <section className="mx-auto max-w-7xl px-5 py-6 md:px-8">
       <div className="group relative isolate flex min-h-[230px] items-center overflow-hidden rounded-3xl border border-[#991b1b]/75 bg-[#100609] shadow-[0_18px_60px_rgba(127,29,29,.18)] md:min-h-[270px]">
         <img
           src="/images/covers/investigacao-digital-cadeado-circuitos.webp"
