@@ -161,14 +161,14 @@ function CategoriaPage() {
           >
             ← Categorias
           </Link>
-          <div className="mt-6 text-[11px] uppercase tracking-[0.22em] text-[color:var(--primary-cyan)]">
+          <div className="mt-3 text-[11px] uppercase tracking-[0.22em] text-[color:var(--primary-cyan)]">
             Categoria
           </div>
           <h1 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
             {categoria.nome}
           </h1>
           {categoria.descricao && (
-            <p className="mt-3 max-w-2xl text-[15px] text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-2xl text-[15px] text-[var(--text-secondary)]">
               {categoria.descricao}
             </p>
           )}
@@ -233,7 +233,7 @@ function CategoriaPage() {
             <span className="text-xs text-[var(--text-muted)]">{demais.length} publicação(ões)</span>
           </div>
           {demais.length === 0 ? (
-            <p className="py-12 text-[15px] text-[var(--text-secondary)]">
+            <p className="py-8 text-[15px] text-[var(--text-secondary)]">
               {filtrados.length === 0
                 ? `Nenhum conteúdo encontrado em ${categoria.nome}.`
                 : "Não há outras publicações além dos destaques."}
