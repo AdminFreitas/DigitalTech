@@ -4,11 +4,7 @@ import { getRadarUpdates } from "@/lib/radar";
 import { RadarCard } from "@/components/radar/RadarCard";
 import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
 import { EditorialSearch } from "@/components/editorial/EditorialSearch";
-import {
-  formatarDataRadar,
-  rotuloClassificacao,
-  urlImagemSegura,
-} from "@/lib/radar-format";
+import { formatarDataRadar, rotuloClassificacao, urlImagemSegura } from "@/lib/radar-format";
 
 const PAGE_SIZE = 12;
 
@@ -20,7 +16,9 @@ export const Route = createFileRoute("/radar-tech/")({
   },
   loaderDeps: ({ search }) => ({ pagina: search.pagina ?? 1, busca: search.busca ?? "" }),
   loader: async ({ deps }) =>
-    getRadarUpdates({ data: { limit: PAGE_SIZE, offset: (deps.pagina - 1) * PAGE_SIZE, query: deps.busca } }),
+    getRadarUpdates({
+      data: { limit: PAGE_SIZE, offset: (deps.pagina - 1) * PAGE_SIZE, query: deps.busca },
+    }),
   pendingComponent: () => (
     <main className="mx-auto min-h-screen max-w-6xl px-6 pt-[var(--header-clearance)]">
       <p className="text-sm text-[var(--text-secondary)]">Carregando Radar Tech...</p>
@@ -105,7 +103,9 @@ function RadarTechPage() {
         />
       )}
 
-      <section className={`mx-auto max-w-6xl px-6 pb-8 ${result.ok && principal ? "pt-8" : "pt-[var(--header-clearance)]"}`}>
+      <section
+        className={`mx-auto max-w-6xl px-6 pb-8 ${result.ok && principal ? "pt-8" : "pt-[var(--header-clearance)]"}`}
+      >
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--primary-cyan)]">
           Tecnologia em um Minuto
         </p>
@@ -117,7 +117,12 @@ function RadarTechPage() {
           fontes públicas e apresentados com contexto, evidências e classificação editorial.
         </p>
         <div className="mt-6 max-w-2xl">
-          <EditorialSearch value={busca} onChange={setBusca} placeholder="Buscar por tendência, tema ou categoria..." label="Pesquisar no Radar Tech" />
+          <EditorialSearch
+            value={busca}
+            onChange={setBusca}
+            placeholder="Buscar por tendência, tema ou categoria..."
+            label="Pesquisar no Radar Tech"
+          />
         </div>
         <p className="mt-4 text-xs text-[var(--text-muted)]">
           As atualizações são exibidas após validação editorial automatizada. Consulte as fontes de
@@ -176,7 +181,15 @@ function RadarTechPage() {
             >
               {pagina > 1 ? (
                 <a
-                  href={pagina === 2 ? (buscaParam ? "/radar-tech?busca=" + encodeURIComponent(buscaParam) : "/radar-tech") : "/radar-tech?pagina=" + (pagina - 1) + (buscaParam ? "&busca=" + encodeURIComponent(buscaParam) : "")}
+                  href={
+                    pagina === 2
+                      ? buscaParam
+                        ? "/radar-tech?busca=" + encodeURIComponent(buscaParam)
+                        : "/radar-tech"
+                      : "/radar-tech?pagina=" +
+                        (pagina - 1) +
+                        (buscaParam ? "&busca=" + encodeURIComponent(buscaParam) : "")
+                  }
                   className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-sm text-[var(--text-secondary)] hover:border-[color:var(--primary-cyan)]"
                 >
                   ← Anterior
@@ -186,7 +199,11 @@ function RadarTechPage() {
               )}
               {result.hasMore ? (
                 <a
-                  href={"/radar-tech?pagina=" + (pagina + 1) + (buscaParam ? "&busca=" + encodeURIComponent(buscaParam) : "")}
+                  href={
+                    "/radar-tech?pagina=" +
+                    (pagina + 1) +
+                    (buscaParam ? "&busca=" + encodeURIComponent(buscaParam) : "")
+                  }
                   className="rounded-full border border-[var(--glass-border)] px-4 py-2 text-sm text-[var(--text-secondary)] hover:border-[color:var(--primary-cyan)]"
                 >
                   Próxima →
@@ -201,4 +218,3 @@ function RadarTechPage() {
     </main>
   );
 }
-
