@@ -73,7 +73,7 @@ export function EditorialHighlights({
               key={item.href}
               to={item.href as never}
               search={item.search as never}
-              className={`group relative block min-h-[140px] overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:min-h-0 lg:flex-1 ${index === 2 ? "hidden lg:block" : ""}`}
+              className="group relative block min-h-[140px] overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:min-h-0 lg:flex-1"
             >
               {item.image ? (
                 <img
