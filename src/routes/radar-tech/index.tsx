@@ -6,7 +6,6 @@ import { EditorialHighlights } from "@/components/editorial/EditorialHighlights"
 import { EditorialSearch } from "@/components/editorial/EditorialSearch";
 import {
   formatarDataRadar,
-  isoDateTimeRadar,
   rotuloClassificacao,
   urlImagemSegura,
 } from "@/lib/radar-format";
