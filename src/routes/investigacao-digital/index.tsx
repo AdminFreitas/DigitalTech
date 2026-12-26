@@ -97,45 +97,34 @@ function Page() {
         ) : (
           <>
             {featured && (
-              <section className="mt-2">
-                <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#f87171]">
-                  <span className="h-2 w-2 rounded-full bg-[#ef4444]" />
-                  Investigação em destaque
-                </p>
+              <section className="mt-4">
                 <Link
                   to="/investigacao-digital/$slug"
                   params={{ slug: featured.slug }}
                   search={{ pagina: 1 }}
-                  className="group mt-2 grid min-h-[250px] overflow-hidden rounded-2xl border border-[#7f1d1d]/55 bg-[#120d11] transition hover:border-[#ef4444]/70 md:min-h-[270px] md:grid-cols-[0.35fr_0.65fr]"
+                  className="group relative isolate block min-h-[230px] overflow-hidden rounded-3xl border border-[#991b1b]/75 bg-[#100609] shadow-[0_18px_60px_rgba(127,29,29,.18)] transition hover:border-[#ef4444] md:min-h-[270px]"
                 >
-                  {featured.imagem_url ? (
-                    <img
-                      src={featured.imagem_url}
-                      alt={featured.imagem_alt || featured.titulo}
-                      className="aspect-video w-full object-cover md:aspect-auto md:h-full md:min-h-[270px]"
-                    />
-                  ) : (
-                    <img
-                      src="/images/covers/investigacao-digital-cadeado-circuitos.webp"
-            srcSet="/images/covers/investigacao-digital-cadeado-circuitos-mobile.webp 720w, /images/covers/investigacao-digital-cadeado-circuitos.webp 1672w"
-            sizes="(max-width: 768px) 100vw, 1200px"
-                      alt=""
-                      aria-hidden="true"
-                      className="aspect-video w-full object-cover md:aspect-auto md:h-full md:min-h-[270px]"
-                    />
-                  )}
-                  <div className="flex flex-col justify-center p-5 md:p-7">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#fbbf24]">
-                      {featured.subcategoria}
+                  <img
+                    src={featured.imagem_url || "/images/covers/investigacao-digital-cadeado-circuitos.webp"}
+                    alt={featured.imagem_alt || featured.titulo}
+                    className="absolute inset-0 -z-20 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.025]"
+                  />
+                  <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,9,.96)_0%,rgba(12,5,9,.84)_48%,rgba(20,3,8,.2)_100%)]" />
+                  <div className="relative flex min-h-[230px] flex-col justify-center p-7 md:min-h-[270px] md:p-10">
+                    <span className="inline-flex w-fit items-center gap-2 rounded border border-red-500/55 bg-red-950/80 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-red-200">
+                      <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
+                      Investigação especial
                     </span>
-                    <h2 className="mt-3 font-display text-2xl font-bold text-white group-hover:text-[#fca5a5] md:text-3xl">
+                    <p className="mt-5 text-[11px] font-bold uppercase tracking-[.25em] text-amber-300">
+                      {featured.subcategoria} · Dossiê
+                    </p>
+                    <h2 className="mt-2 max-w-3xl font-display text-2xl font-extrabold leading-tight text-white md:text-4xl">
                       {featured.titulo}
                     </h2>
-                    <p className="mt-4 text-sm text-white/65">{featured.resumo}</p>
-                    <time className="mt-6 block text-xs text-white/40">
-                      {new Date(featured.data_publicacao).toLocaleDateString("pt-BR")}
-                    </time>
-                    <span className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#f87171]">
+                    <p className="mt-3 max-w-xl line-clamp-2 text-sm leading-relaxed text-white/75 md:text-base">
+                      {featured.resumo}
+                    </p>
+                    <span className="mt-5 inline-flex w-fit items-center gap-2 border-b border-amber-300/60 pb-1 text-sm font-bold text-amber-200 transition group-hover:text-white">
                       Abrir dossiê <span aria-hidden="true">→</span>
                     </span>
                   </div>
