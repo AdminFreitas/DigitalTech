@@ -44,9 +44,6 @@ export const getInvestigacoes = createServerFn({ method: "GET" })
     const term = `%${data.query}%`;
     const rows = await sql`
       SELECT
-        a.id,")}%`;
-    const rows = await sql`
-      SELECT
         a.id,
         a.titulo,
         a.slug,
