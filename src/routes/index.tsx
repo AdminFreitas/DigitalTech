@@ -105,7 +105,7 @@ function Home() {
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
       <section className="border-b border-[var(--glass-border)] bg-[radial-gradient(ellipse_at_top,rgba(0,212,255,.12),transparent_55%),linear-gradient(180deg,#101a30,#0b1020)]">
-        <div className="mx-auto max-w-7xl px-5 pb-5 pt-20 text-center md:px-8 md:pb-7 md:pt-24">
+        <div className="mx-auto max-w-7xl px-5 pb-0 pt-20 text-center md:px-8 md:pb-0 md:pt-24">
           <Shuffle
             tag="h1"
             text="DIGITALTECH"
