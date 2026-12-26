@@ -46,7 +46,7 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
         SELECT id FROM categorias WHERE parent_id = ${categoria.id} AND ativo = true
           AND slug <> 'teorias-sob-investigacao'
       `;
-      categoriaIds = [categoria.id, ...filhas.map((f: any) => f.id)];
+      categoriaIds = [categoria.id, ...filhas.map((f) => f.id)];
     }
 
     const artigos = await sql`
@@ -80,7 +80,7 @@ export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
       const filhas = await sql`
         SELECT id FROM categorias WHERE parent_id = ${categoria.id} AND ativo = true
       `;
-      categoriaIds = [categoria.id, ...filhas.map((f: any) => f.id)];
+      categoriaIds = [categoria.id, ...filhas.map((f) => f.id)];
     }
 
     const noticias = await sql`
@@ -98,40 +98,30 @@ export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
     return { categoria, noticias };
   });
 export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(async () => {
-
   const raizes = await sql`
-  
     SELECT id, nome, slug, cor
-  
     FROM categorias
-  
     WHERE parent_id IS NULL AND ativo = true
-  
     ORDER BY nome
-  
   `;
-  
+
   const todasFilhas = await sql`
-  
     SELECT id, nome, slug, parent_id
-  
     FROM categorias
-  
     WHERE parent_id IS NOT NULL AND ativo = true
       AND slug <> 'teorias-sob-investigacao'
-  
   `;
-  
-  return raizes.map((r: any) => {
-    const filhos = todasFilhas.filter((f: any) => f.parent_id === r.id);
+
+  return raizes.map((r) => {
+    const filhos = todasFilhas.filter((f) => f.parent_id === r.id);
     return {
       ...r,
-      filhosIds: [r.id, ...filhos.map((f: any) => f.id)],
+      filhosIds: [r.id, ...filhos.map((f) => f.id)],
       filhos,
     };
   });
-  
 });
+
 export const pesquisarCategorias = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 100))
   .handler(async ({ data: query }) => {
@@ -154,7 +144,9 @@ export const pesquisarCategorias = createServerFn({ method: "GET" })
     `;
     return rows.map((row) => ({
       titulo: String(row.nome),
-      resumo: row.categoria_pai ? `${row.categoria_pai} · ${String(row.descricao ?? "Editorias e conteúdos relacionados.")}` : String(row.descricao ?? "Editorias e conteúdos relacionados."),
+      resumo: row.categoria_pai
+        ? `${row.categoria_pai} · ${String(row.descricao ?? "Editorias e conteúdos relacionados.")}`
+        : String(row.descricao ?? "Editorias e conteúdos relacionados."),
       url: "/categorias/" + String(row.slug),
     }));
   });
