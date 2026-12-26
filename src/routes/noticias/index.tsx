@@ -63,7 +63,7 @@ function NoticiasHome() {
   const termo = busca.trim().toLocaleLowerCase("pt-BR");
 
   const destaquePrincipal = noticias.find((n) => n.destaque) ?? noticias[0];
-  const destaquesSecundarios = noticias.filter((n) => n.slug !== destaquePrincipal?.slug).slice(0, 3);
+  const destaquesSecundarios = noticias.filter((n) => n.slug !== destaquePrincipal?.slug).slice(0, 2);
 
   const outras = noticias
     .filter((n) => {
