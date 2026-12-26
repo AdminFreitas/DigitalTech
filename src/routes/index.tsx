@@ -12,6 +12,7 @@ import { RadarHomeSection } from "@/components/radar/RadarHomeSection";
 import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
 import { InvestigacaoHomeSection } from "@/components/investigacao/InvestigacaoHomeSection";
 import { NewsletterSection } from "@/components/NewsletterSection";
+import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -87,43 +88,54 @@ function Home() {
       </section>
 
       {destaque ? (
-        <section aria-label="Artigos em destaque" className="mx-auto max-w-7xl px-5 pb-10 pt-5 md:px-8 md:pb-14 md:pt-7">
-          <div className="grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-            <Link to="/artigos/$slug" params={{ slug: destaque.slug }} className="group relative min-h-[360px] overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:min-h-[470px]">
-              {destaque.imagem_url ? <img src={destaque.imagem_url} alt={destaque.titulo} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /> : <div className="absolute inset-0 bg-[radial-gradient(circle_at_25%_20%,rgba(0,212,255,.25),transparent_50%),linear-gradient(135deg,#15223a,#0b1020)]" />}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-[#080d18]/45 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-9">
-                <span className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-cyan-200">{destaque.categoria}</span>
-                <h2 className="mt-4 max-w-3xl font-display text-2xl font-bold leading-tight text-white md:text-4xl group-hover:text-cyan-100">{destaque.titulo}</h2>
-                <p className="mt-3 max-w-2xl line-clamp-2 text-sm leading-6 text-white/75 md:text-base">{destaque.resumo}</p>
-                <div className="mt-4 flex flex-wrap gap-3 text-xs text-white/60"><time dateTime={dataISO(destaque.data_publicacao)}>{formatarData(dataISO(destaque.data_publicacao))}</time>{destaque.tempo_leitura ? <span>{destaque.tempo_leitura} de leitura</span> : null}</div>
-              </div>
-            </Link>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              {secundarios.map((item) => <ArticleMini key={item.id} item={item} />)}
-              {secundarios.length === 0 ? <p className="rounded-2xl border border-[var(--glass-border)] p-5 text-sm text-[var(--text-secondary)]">Novos artigos serão apresentados aqui após a publicação.</p> : null}
-            </div>
-          </div>
-        </section>
+        <EditorialHighlights
+          label="Destaques"
+          featured={{
+            href: `/artigos/${destaque.slug}`,
+            title: destaque.titulo,
+            category: destaque.categoria,
+            image: destaque.imagem_url,
+            summary: destaque.resumo,
+            meta: [formatarData(dataISO(destaque.data_publicacao)), destaque.tempo_leitura ? `${destaque.tempo_leitura} min de leitura` : ""].filter(Boolean).join(" · "),
+          }}
+          secondary={secundarios.map((item) => ({
+            href: `/artigos/${item.slug}`,
+            title: item.titulo,
+            category: item.categoria,
+            image: item.imagem_url,
+            summary: item.resumo,
+            meta: formatarData(dataISO(item.data_publicacao)),
+          }))}
+        />
       ) : <EmptySection title="Artigos em preparação" text="Os artigos publicados aparecerão nesta área." />}
 
       <InvestigacaoHomeSection />
 
-      <section className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/40">
-        <div className="mx-auto max-w-7xl px-5 py-10 md:px-8 md:py-14">
+      <section className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/40 py-8 md:py-10">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionHeading eyebrow="Acompanhe o setor" title="Notícias" href="/noticias" linkLabel="Ver todas as notícias" />
-          {noticiaDestaque ? <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-            <Link to="/noticias/$slug" params={{ slug: noticiaDestaque.slug }} className="group relative min-h-[320px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:min-h-[420px]">
-              {noticiaDestaque.cover_image ? <img src={noticiaDestaque.cover_image} alt={noticiaDestaque.titulo} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" /> : <div className="absolute inset-0 bg-[linear-gradient(135deg,#13243c,#0b1020)]" />}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-[#080d18]/45 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6 md:p-8"><span className="text-[10px] font-bold uppercase tracking-widest text-cyan-200">{noticiaDestaque.categoria_nome}</span><h3 className="mt-3 font-display text-2xl font-bold leading-tight text-white md:text-3xl">{noticiaDestaque.titulo}</h3><p className="mt-3 line-clamp-2 text-sm text-white/75">{noticiaDestaque.resumo}</p><time className="mt-4 block text-xs text-white/60">{formatarData(dataISO(noticiaDestaque.data_publicacao))}</time></div>
-            </Link>
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-              {noticiasRecentes.map((item) => <ArticleMini key={item.id} item={{...item, imagem_url:item.cover_image, categoria:item.categoria_nome, tempo_leitura:null}} href="/noticias/$slug" />)}
-              {noticiasRecentes.length === 0 ? <p className="rounded-2xl border border-[var(--glass-border)] p-5 text-sm text-[var(--text-secondary)]">Novas notícias serão apresentadas aqui.</p> : null}
-            </div>
-          </div> : <p className="mt-6 text-sm text-[var(--text-secondary)]">Nenhuma notícia publicada no momento.</p>}
         </div>
+        {noticiaDestaque ? (
+          <EditorialHighlights
+            label="Notícias em destaque"
+            featured={{
+              href: `/noticias/${noticiaDestaque.slug}`,
+              title: noticiaDestaque.titulo,
+              category: noticiaDestaque.categoria_nome,
+              image: noticiaDestaque.cover_image,
+              summary: noticiaDestaque.resumo,
+              meta: formatarData(dataISO(noticiaDestaque.data_publicacao)),
+            }}
+            secondary={noticiasRecentes.map((item) => ({
+              href: `/noticias/${item.slug}`,
+              title: item.titulo,
+              category: item.categoria_nome,
+              image: item.cover_image,
+              summary: item.resumo,
+              meta: formatarData(dataISO(item.data_publicacao)),
+            }))}
+          />
+        ) : <p className="mx-auto max-w-7xl px-5 py-8 text-sm text-[var(--text-secondary)]">Nenhuma notícia publicada no momento.</p>}
       </section>
 
       <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
@@ -141,12 +153,29 @@ function Home() {
         </Link>
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-14">
+      <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
         <SectionHeading eyebrow="Aprofundamento" title="Artigos" href="/artigos" linkLabel="Ver todos os artigos" />
-        {artigosDaSecao.length ? <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
-          <ArticleFeature item={artigosDaSecao[0]} />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">{artigosDaSecao.slice(1,3).map((item)=><ArticleMini key={item.id} item={item}/>)}</div>
-        </div> : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
+        {artigosDaSecao.length ? (
+          <EditorialHighlights
+            label="Artigos recentes em destaque"
+            featured={{
+              href: `/artigos/${artigosDaSecao[0].slug}`,
+              title: artigosDaSecao[0].titulo,
+              category: artigosDaSecao[0].categoria,
+              image: artigosDaSecao[0].imagem_url,
+              summary: artigosDaSecao[0].resumo,
+              meta: [formatarData(dataISO(artigosDaSecao[0].data_publicacao)), artigosDaSecao[0].tempo_leitura ? `${artigosDaSecao[0].tempo_leitura} min de leitura` : ""].filter(Boolean).join(" · "),
+            }}
+            secondary={artigosDaSecao.slice(1, 3).map((item) => ({
+              href: `/artigos/${item.slug}`,
+              title: item.titulo,
+              category: item.categoria,
+              image: item.imagem_url,
+              summary: item.resumo,
+              meta: formatarData(dataISO(item.data_publicacao)),
+            }))}
+          />
+        ) : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
       </section>
 
       <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radar} /></div>
@@ -185,34 +214,6 @@ function SectionHeading({ eyebrow, title, href, linkLabel }: { eyebrow: string; 
   return <div className="flex flex-wrap items-end justify-between gap-3"><div><p className="text-[10px] font-bold uppercase tracking-[.22em] text-[var(--primary-cyan)]">{eyebrow}</p><h2 className="mt-2 font-display text-2xl font-bold md:text-3xl">{title}</h2></div>{href && linkLabel ? <Link to={href} className="text-sm font-semibold text-[var(--primary-cyan)] hover:text-white">{linkLabel} →</Link> : null}</div>;
 }
 
-function ArticleFeature({ item }: { item: any }) {
-  return <Link to="/artigos/$slug" params={{slug:item.slug}} className="group relative min-h-[320px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] md:min-h-[420px]">
-    {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"/> : <div className="absolute inset-0 bg-[linear-gradient(135deg,#15223a,#0b1020)]"/>}
-    <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-[#080d18]/45 to-transparent"/>
-    <div className="absolute inset-x-0 bottom-0 p-6 md:p-8"><span className="text-[10px] font-bold uppercase tracking-widest text-cyan-200">{item.categoria}</span><h3 className="mt-3 font-display text-2xl font-bold leading-tight text-white md:text-3xl">{item.titulo}</h3><p className="mt-3 line-clamp-2 text-sm text-white/75">{item.resumo}</p><time className="mt-4 block text-xs text-white/60">{formatarData(dataISO(item.data_publicacao))}</time></div>
-  </Link>;
-}
-
-function ArticleMini({ item, href = "/artigos/$slug" }: { item: any; href?: string }) {
-  return (
-    <Link to={href} params={{ slug: item.slug }} className="group flex min-h-[148px] items-stretch gap-0 overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/45">
-      <div className="w-[35%] min-w-[112px] max-w-[190px] shrink-0 self-stretch overflow-hidden bg-[var(--bg-secondary)]">
-        {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} loading="lazy" className="h-full min-h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full min-h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent 55%),#101a2c]" />}
-      </div>
-      <div className="flex min-w-0 flex-1 flex-col justify-between p-4">
-        <div className="min-w-0">
-          <p className="text-[9px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p>
-          <h3 className="mt-2 line-clamp-2 text-sm font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>
-          {item.resumo ? <p className="mt-1 line-clamp-2 text-xs leading-5 text-[var(--text-secondary)]">{item.resumo}</p> : null}
-        </div>
-        <div className="mt-3 flex flex-wrap gap-2 text-[10px] text-[var(--text-muted)]">
-          <time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>
-          {item.tempo_leitura ? <span>{item.tempo_leitura} min de leitura</span> : null}
-        </div>
-      </div>
-    </Link>
-  );
-}
 function EmptySection({ title, text }: { title: string; text: string }) {
   return <section className="mx-auto max-w-7xl px-5 py-12 md:px-8"><h2 className="font-display text-2xl font-bold">{title}</h2><p className="mt-2 text-sm text-[var(--text-secondary)]">{text}</p></section>;
 }
