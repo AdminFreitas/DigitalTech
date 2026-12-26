@@ -61,7 +61,7 @@ export const Route = createFileRoute("/radar-tech/")({
 function RadarTechPage() {
   const result = Route.useLoaderData();
   const { pagina = 1, busca: buscaParam = "" } = Route.useSearch();
-  const navigate = useNavigate({ from: "/radar-tech" });
+  const navigate = useNavigate({ from: "/radar-tech/" });
   const [busca, setBusca] = useState(buscaParam);
 
   useEffect(() => setBusca(buscaParam), [buscaParam]);
