@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import React from "react";
+import { Fragment } from "react";
 import { useEffect, useMemo, useRef } from "react";
 import { BookOpen, Compass, Menu as MenuIcon, Newspaper, Radar, Wrench } from "lucide-react";
 import {
@@ -305,7 +305,7 @@ export function Header() {
               <div className="p-2">{searchField("w-full")}</div>
               <GlassMenuSeparator />
               {links.map((link) => (
-                <React.Fragment key={link.label}>
+                <Fragment key={link.label}>
                   <GlassMenuItem
                     onSelect={() => navigateWithSweep(link.href, ref.current ?? document.body)}
                   >
@@ -330,7 +330,7 @@ export function Header() {
                       ))}
                     </GlassMenuGroup>
                   )}
-                </React.Fragment>
+                </Fragment>
               ))}
             </GlassMenuContent>
           </GlassMenu>
