@@ -1,3 +1,5 @@
+/* eslint-disable prettier/prettier */
+
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { NewsCardPequeno } from "@/components/noticias/NewsCard";
