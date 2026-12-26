@@ -104,19 +104,19 @@ function RadarTechPage() {
       )}
 
       <section
-        className={`mx-auto max-w-6xl px-6 pb-6 ${result.ok && principal ? "pt-6" : "pt-[var(--header-clearance)]"}`}
+        className={`mx-auto max-w-6xl px-6 pb-4 ${result.ok && principal ? "pt-4" : "pt-[var(--header-clearance)]"}`}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--primary-cyan)]">
           Tecnologia em um Minuto
         </p>
-        <h1 className="mt-3 font-display text-3xl font-bold text-[var(--text-primary)] md:text-5xl">
+        <h1 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] md:text-5xl">
           Radar Tech
         </h1>
-        <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
+        <p className="mt-2 max-w-3xl text-base leading-relaxed text-[var(--text-secondary)]">
           Tendências e assuntos relevantes do universo da tecnologia, identificados a partir de
           fontes públicas e apresentados com contexto, evidências e classificação editorial.
         </p>
-        <div className="mt-6 max-w-2xl">
+        <div className="mt-3 max-w-2xl">
           <EditorialSearch
             value={busca}
             onChange={setBusca}
@@ -124,7 +124,7 @@ function RadarTechPage() {
             label="Pesquisar no Radar Tech"
           />
         </div>
-        <p className="mt-4 text-xs text-[var(--text-muted)]">
+        <p className="mt-3 text-xs text-[var(--text-muted)]">
           As atualizações são exibidas após validação editorial automatizada. Consulte as fontes de
           cada análise.
         </p>
@@ -135,16 +135,16 @@ function RadarTechPage() {
         )}
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 pb-24">
+      <section className="mx-auto max-w-6xl px-6 pb-10">
         {!result.ok ? (
           <div
             role="alert"
-            className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-6 text-sm text-[var(--text-secondary)]"
+            className="rounded-2xl border border-amber-400/30 bg-amber-400/5 p-5 text-sm text-[var(--text-secondary)]"
           >
             O Radar Tech está temporariamente indisponível. Tente novamente mais tarde.
           </div>
         ) : !principal ? (
-          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-8 text-center">
+          <div className="rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 text-center">
             <h2 className="font-display text-xl font-semibold text-[var(--text-primary)]">
               Nenhuma atualização disponível
             </h2>
@@ -155,19 +155,19 @@ function RadarTechPage() {
         ) : (
           <>
             {demais.length > 0 && (
-              <section className="pt-6">
-                <div className="mb-4 flex items-end justify-between">
+              <section className="pt-4">
+                <div className="mb-3 flex items-end justify-between">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--primary-cyan)]">
                       Mais descobertas
                     </p>
-                    <h2 className="mt-2 font-display text-2xl font-bold text-[var(--text-primary)]">
+                    <h2 className="mt-1 font-display text-2xl font-bold text-[var(--text-primary)]">
                       Outras atualizações
                     </h2>
                   </div>
                   <span className="text-xs text-[var(--text-muted)]">{demais.length} sinais</span>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                   {demais.map((item) => (
                     <RadarCard key={item.id} item={item} />
                   ))}
@@ -177,7 +177,7 @@ function RadarTechPage() {
 
             <nav
               aria-label="Paginação do Radar Tech"
-              className="mt-10 flex items-center justify-between"
+              className="mt-6 flex items-center justify-between"
             >
               {pagina > 1 ? (
                 <a

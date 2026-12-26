@@ -131,7 +131,7 @@ function CategoriaPage() {
   const demais = filtrados.filter((item: any) => !heroSlugs.has(item.slug));
 
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] pb-24 text-[var(--text-primary)]">
+    <main className="min-h-screen bg-[var(--bg-primary)] pb-10 text-[var(--text-primary)]">
       <EditorialHighlights
         label={`${aba === "artigos" ? "Artigos" : "Notícias"} em destaque em ${categoria.nome}`}
         featured={destaque ? {
@@ -153,7 +153,7 @@ function CategoriaPage() {
       />
 
       <div className="mx-auto max-w-6xl px-6">
-        <header className="border-b border-[var(--glass-border)] pb-6 pt-6">
+        <header className="border-b border-[var(--glass-border)] pb-4 pt-4">
           <Link
             to="/"
             hash="categorias"
@@ -161,18 +161,18 @@ function CategoriaPage() {
           >
             ← Categorias
           </Link>
-          <div className="mt-6 text-[11px] uppercase tracking-[0.22em] text-[color:var(--primary-cyan)]">
+          <div className="mt-3 text-[11px] uppercase tracking-[0.22em] text-[color:var(--primary-cyan)]">
             Categoria
           </div>
           <h1 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] md:text-4xl">
             {categoria.nome}
           </h1>
           {categoria.descricao && (
-            <p className="mt-3 max-w-2xl text-[15px] text-[var(--text-secondary)]">
+            <p className="mt-2 max-w-2xl text-[15px] text-[var(--text-secondary)]">
               {categoria.descricao}
             </p>
           )}
-          <div className="mt-6 max-w-2xl">
+          <div className="mt-3 max-w-2xl">
             <EditorialSearch
               value={busca}
               onChange={setBusca}
@@ -182,7 +182,7 @@ function CategoriaPage() {
           </div>
 
           {subcategorias.length > 0 && (
-            <nav aria-label="Subcategorias" className="mt-6 flex flex-wrap gap-3">
+            <nav aria-label="Subcategorias" className="mt-3 flex flex-wrap gap-2">
               {subcategorias.map((subcategoria: any) => (
                 <Link
                   key={subcategoria.slug}
@@ -196,7 +196,7 @@ function CategoriaPage() {
             </nav>
           )}
 
-          <div className="mt-8 flex gap-2 border-b border-[var(--glass-border)]">
+          <div className="mt-4 flex gap-2 border-b border-[var(--glass-border)]">
             <button
               onClick={() => setAba("artigos")}
               className={`-mb-px border-b-2 px-4 py-2.5 text-[13px] font-medium transition-colors ${
@@ -220,26 +220,26 @@ function CategoriaPage() {
           </div>
         </header>
 
-        <section className="pt-6">
-          <div className="mb-4 flex items-end justify-between">
+        <section className="pt-4">
+          <div className="mb-3 flex items-end justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--primary-cyan)]">
                 Arquivo
               </p>
-              <h2 className="mt-2 font-display text-2xl font-bold">
+              <h2 className="mt-1 font-display text-2xl font-bold">
                 {aba === "artigos" ? "Artigos recentes" : "Notícias recentes"}
               </h2>
             </div>
             <span className="text-xs text-[var(--text-muted)]">{demais.length} publicação(ões)</span>
           </div>
           {demais.length === 0 ? (
-            <p className="py-12 text-[15px] text-[var(--text-secondary)]">
+            <p className="py-8 text-[15px] text-[var(--text-secondary)]">
               {filtrados.length === 0
                 ? `Nenhum conteúdo encontrado em ${categoria.nome}.`
                 : "Não há outras publicações além dos destaques."}
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {demais.map((item: any) => (
                 <Link
                   key={item.id}
@@ -253,17 +253,17 @@ function CategoriaPage() {
                   ) : (
                     <div className="aspect-[16/9] w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.16),transparent_55%),#101a2c]" />
                   )}
-                  <div className="p-5">
+                  <div className="p-4">
                     <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--primary-cyan)]">
                       {item.categoria || categoria.nome}
                     </div>
-                    <h3 className="mt-2 font-display text-[16px] font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[color:var(--primary-cyan)]">
+                    <h3 className="mt-1 font-display text-[16px] font-semibold leading-snug text-[var(--text-primary)] transition-colors group-hover:text-[color:var(--primary-cyan)]">
                       {item.titulo}
                     </h3>
-                    <p className="mt-2 text-[13px] leading-relaxed text-[var(--text-secondary)]">
+                    <p className="mt-1 text-[13px] leading-relaxed text-[var(--text-secondary)]">
                       {item.resumo}
                     </p>
-                    <div className="mt-4 flex items-center gap-3 text-[12px] text-[var(--text-secondary)]">
+                    <div className="mt-3 flex items-center gap-3 text-[12px] text-[var(--text-secondary)]">
                       <time dateTime={item.dataISO}>{formatarData(item.dataISO)}</time>
                       {item.leitura && (
                         <>

@@ -3,7 +3,7 @@ import { SUBCATEGORIAS_INVESTIGACAO } from "@/lib/investigacoes";
 
 export function InvestigacaoCategoriasCard() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-6 md:px-8">
+    <section className="mx-auto max-w-7xl px-5 py-3 md:px-8">
       <div className="group relative isolate flex min-h-[230px] items-center overflow-hidden rounded-3xl border border-[#991b1b]/75 bg-[#100609] shadow-[0_18px_60px_rgba(127,29,29,.18)] md:min-h-[270px]">
         <img
           src="/images/covers/investigacao-digital-cadeado-circuitos.webp"
@@ -13,7 +13,7 @@ export function InvestigacaoCategoriasCard() {
           className="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]"
         />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,9,.72)_0%,rgba(12,5,9,.48)_45%,rgba(20,3,8,.08)_100%)]" />
-        <div className="relative w-full max-w-3xl p-5 md:p-8">
+        <div className="relative w-full max-w-3xl p-4 md:p-6">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-amber-300">
             Dossiês · Evidências · Análises
           </p>
@@ -22,7 +22,7 @@ export function InvestigacaoCategoriasCard() {
           </h2>
           <nav
             aria-label="Editorias de Investigação Digital"
-            className="mt-4 grid max-w-2xl grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3"
+            className="mt-3 grid max-w-2xl grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-2"
           >
             {SUBCATEGORIAS_INVESTIGACAO.map((category) => (
               <Link
