@@ -41,7 +41,8 @@ export const getInvestigacoes = createServerFn({ method: "GET" })
     };
   })
   .handler(async ({ data }) => {
-    const term = `%${data.query.replace(/[\\%_]/g, "\\\\    const rows = await sql`
+    const term = `%${data.query}%`;
+    const rows = await sql`
       SELECT
         a.id,")}%`;
     const rows = await sql`
