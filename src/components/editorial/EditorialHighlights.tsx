@@ -15,6 +15,7 @@ type EditorialHighlightsProps = {
   featured?: EditorialHighlightItem | null;
   secondary?: EditorialHighlightItem[];
   label?: string;
+  compactSpacing?: boolean;
 };
 
 const fallbackImage =
@@ -24,13 +25,14 @@ export function EditorialHighlights({
   featured,
   secondary = [],
   label = "Conteúdos em destaque",
+  compactSpacing = false,
 }: EditorialHighlightsProps) {
   if (!featured) return null;
 
   return (
     <section
       aria-label={label}
-      className="mx-auto max-w-6xl px-4 pb-3 pt-[var(--header-clearance)] md:px-6"
+      className={`mx-auto max-w-6xl px-4 md:px-6 ${compactSpacing ? "pt-3 pb-3" : "pb-3 pt-[var(--header-clearance)]"}`}
     >
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         <Link
