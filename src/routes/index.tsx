@@ -93,8 +93,8 @@ function Home() {
     return diferenca || b.id.localeCompare(a.id);
   });
   const [destaque, ...restantes] = publicacoes;
-  const secundarios = restantes.slice(0, 3);
-  const idsDestaques = new Set(publicacoes.slice(0, 4).map((item) => item.id));
+  const secundarios = restantes.slice(0, 2);
+  const idsDestaques = new Set(publicacoes.slice(0, 3).map((item) => item.id));
   const noticiasDisponiveis = noticias.filter((item) => !idsDestaques.has("noticia-" + item.id));
   const artigosDisponiveis = artigos.filter((item) => !idsDestaques.has("artigo-" + item.id));
   const radarDisponivel = { ...radar, items: radar.ok ? radar.items.filter((item) => !idsDestaques.has("radar-" + item.id)) : [] };
