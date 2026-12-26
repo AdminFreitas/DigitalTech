@@ -61,7 +61,9 @@ export function EditorialHighlights({
                 {featured.summary}
               </p>
             ) : null}
-            {featured.meta ? <p className="mt-2 text-[10px] text-white/70 md:text-xs">{featured.meta}</p> : null}
+            {featured.meta ? (
+              <p className="mt-2 text-[10px] text-white/70 md:text-xs">{featured.meta}</p>
+            ) : null}
           </div>
         </Link>
 
