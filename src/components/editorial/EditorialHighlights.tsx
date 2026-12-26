@@ -68,7 +68,7 @@ export function EditorialHighlights({
         </Link>
 
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
-          {secondary.slice(0, 3).map((item, index) => (
+          {secondary.slice(0, 2).map((item) => (
             <Link
               key={item.href}
               to={item.href as never}

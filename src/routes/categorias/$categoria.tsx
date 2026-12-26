@@ -126,7 +126,7 @@ function CategoriaPage() {
       .some((value) => String(value ?? "").toLocaleLowerCase("pt-BR").includes(termo))
   );
   const destaque = filtrados.find((item: any) => item.destaque) ?? filtrados[0];
-  const secundarias = filtrados.filter((item: any) => item.slug !== destaque?.slug).slice(0, 3);
+  const secundarias = filtrados.filter((item: any) => item.slug !== destaque?.slug).slice(0, 2);
   const heroSlugs = new Set([destaque?.slug, ...secundarias.map((item: any) => item.slug)]);
   const demais = filtrados.filter((item: any) => !heroSlugs.has(item.slug));
 
