@@ -112,7 +112,12 @@ export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(
       AND slug <> 'teorias-sob-investigacao'
   `;
 
-  return raizes.map((r): (typeof raizes)[number] & { filhosIds: number[]; filhos: (typeof todasFilhas)[number][] } => {
+  return raizes.map(
+    (r): (typeof raizes)[number] & {
+      filhosIds: number[];
+      filhos: (typeof todasFilhas)[number][];
+    } => {
+
     const filhos = todasFilhas.filter((f) => f.parent_id === r.id);
     return {
       ...r,
