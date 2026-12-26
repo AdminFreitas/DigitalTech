@@ -8,6 +8,7 @@ export const getCategoriaPorSlug = createServerFn({ method: "GET" })
       SELECT id, nome, slug, descricao, cor, parent_id
       FROM categorias
       WHERE slug = ${slug} AND ativo = true
+        AND slug <> 'teorias-sob-investigacao'
       LIMIT 1
     `;
     return rows[0] ?? null;
@@ -20,6 +21,7 @@ export const getSubcategorias = createServerFn({ method: "GET" })
       SELECT id, nome, slug, descricao, cor
       FROM categorias
       WHERE parent_id = ${categoriaId} AND ativo = true
+        AND slug <> 'teorias-sob-investigacao'
       ORDER BY nome
     `;
     return rows;
@@ -42,6 +44,7 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
     if (categoria.parent_id === null) {
       const filhas = await sql`
         SELECT id FROM categorias WHERE parent_id = ${categoria.id} AND ativo = true
+          AND slug <> 'teorias-sob-investigacao'
       `;
       categoriaIds = [categoria.id, ...filhas.map((f: any) => f.id)];
     }
@@ -115,6 +118,7 @@ export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(
     FROM categorias
   
     WHERE parent_id IS NOT NULL AND ativo = true
+      AND slug <> 'teorias-sob-investigacao'
   
   `;
   
@@ -138,6 +142,7 @@ export const pesquisarCategorias = createServerFn({ method: "GET" })
       FROM categorias c
       LEFT JOIN categorias p ON p.id = c.parent_id
       WHERE c.ativo = true
+        AND c.slug <> 'teorias-sob-investigacao'
         AND (
           c.nome ILIKE ${term}
           OR c.slug ILIKE ${term}
