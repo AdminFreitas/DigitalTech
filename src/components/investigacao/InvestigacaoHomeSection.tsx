@@ -19,7 +19,8 @@ export function InvestigacaoHomeSection() {
         <div className="relative flex min-h-[230px] flex-col justify-center p-5 md:min-h-[270px] md:p-8">
           <div className="max-w-[min(100%,42rem)]">
             <span className="inline-flex w-fit items-center gap-2 rounded border border-red-500/55 bg-red-950/65 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-red-200 backdrop-blur-sm">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" /> Investigação especial
+              <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
+              Investigação especial
             </span>
             <p className="mt-4 text-[10px] font-bold uppercase tracking-[.25em] text-amber-300">
               Dossiês · Evidências · Análises
