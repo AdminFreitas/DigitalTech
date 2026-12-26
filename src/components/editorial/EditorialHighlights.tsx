@@ -8,6 +8,7 @@ export type EditorialHighlightItem = {
   imageAlt?: string | null;
   summary?: string | null;
   meta?: string | null;
+  search?: Record<string, unknown>;
 };
 
 type EditorialHighlightsProps = {
@@ -34,6 +35,7 @@ export function EditorialHighlights({
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Link
           to={featured.href as never}
+          search={featured.search as never}
           className="group relative block min-h-[230px] overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:col-span-2 md:min-h-[270px]"
         >
           {featured.image ? (
@@ -70,6 +72,7 @@ export function EditorialHighlights({
             <Link
               key={item.href}
               to={item.href as never}
+              search={item.search as never}
               className={`group relative block min-h-[140px] overflow-hidden rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] lg:min-h-0 lg:flex-1 ${index === 2 ? "hidden lg:block" : ""}`}
             >
               {item.image ? (
