@@ -5,7 +5,9 @@ import type { Noticia } from "@/components/noticias/dados";
 import { formatarData } from "@/lib/content";
 import { getNoticiaPorSlug, getNoticias } from "@/lib/noticias";
 
-function paraNoticia(n: any): Noticia {
+type NoticiaRow = NonNullable<Awaited<ReturnType<typeof getNoticiaPorSlug>>>;
+
+function paraNoticia(n: NoticiaRow): Noticia {
   const dataISO =
     n.data_publicacao instanceof Date
       ? n.data_publicacao.toISOString().slice(0, 10)
