@@ -136,27 +136,29 @@ function Home() {
         </div>
       </section>
 
-      {destaque ? (
-        <EditorialHighlights
-          label="Últimas publicações de todas as editorias"
-          featured={{
-            href: destaque.href,
-            title: destaque.title,
-            category: destaque.category,
-            image: destaque.image,
-            summary: destaque.summary,
-            meta: [formatarData(dataISO(destaque.dataPublicacao)), destaque.metaExtra].filter(Boolean).join(" · "),
-          }}
-          secondary={secundarios.map((item) => ({
-            href: item.href,
-            title: item.title,
-            category: item.category,
-            image: item.image,
-            summary: item.summary,
-            meta: formatarData(dataISO(item.dataPublicacao)),
-          }))}
-        />
-      ) : <EmptySection title="Publicações em preparação" text="As publicações aparecerão nesta área assim que forem publicadas." />}
+      <div className="-mt-[var(--header-clearance)]">
+        {destaque ? (
+          <EditorialHighlights
+            label="Últimas publicações de todas as editorias"
+            featured={{
+              href: destaque.href,
+              title: destaque.title,
+              category: destaque.category,
+              image: destaque.image,
+              summary: destaque.summary,
+              meta: [formatarData(dataISO(destaque.dataPublicacao)), destaque.metaExtra].filter(Boolean).join(" · "),
+            }}
+            secondary={secundarios.map((item) => ({
+              href: item.href,
+              title: item.title,
+              category: item.category,
+              image: item.image,
+              summary: item.summary,
+              meta: formatarData(dataISO(item.dataPublicacao)),
+            }))}
+          />
+        ) : <EmptySection title="Publicações em preparação" text="As publicações aparecerão nesta área assim que forem publicadas." />}
+      </div>
 
       <InvestigacaoHomeSection />
 
