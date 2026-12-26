@@ -1,10 +1,13 @@
 import { Link } from "@tanstack/react-router";
+import React from "react";
 import { useEffect, useMemo, useRef } from "react";
 import { BookOpen, Compass, Menu as MenuIcon, Newspaper, Radar, Wrench } from "lucide-react";
 import {
   GlassMenu,
   GlassMenuContent,
+  GlassMenuGroup,
   GlassMenuItem,
+  GlassMenuLabel,
   GlassMenuSeparator,
   GlassMenuTrigger,
 } from "@/components/liquid-glass/glass-menu";
@@ -302,25 +305,32 @@ export function Header() {
               <div className="p-2">{searchField("w-full")}</div>
               <GlassMenuSeparator />
               {links.map((link) => (
-                <GlassMenuItem
-                  key={link.label}
-                  onSelect={() => navigateWithSweep(link.href, ref.current ?? document.body)}
-                >
-                  {link.label}
-                </GlassMenuItem>
-              ))}
-              {[
-                ["Submundo Digital", "/categorias/submundo-digital"],
-                ["Arquivos Ocultos", "/categorias/arquivos-ocultos"],
-                ["Laboratório Hacker", "/categorias/laboratorio-hacker"],
-                ["Fronteiras da Tecnologia", "/categorias/fronteiras-da-tecnologia"],
-              ].map(([label, href]) => (
-                <GlassMenuItem
-                  key={href}
-                  onSelect={() => navigateWithSweep(href, ref.current ?? document.body)}
-                >
-                  {label}
-                </GlassMenuItem>
+                <React.Fragment key={link.label}>
+                  <GlassMenuItem
+                    onSelect={() => navigateWithSweep(link.href, ref.current ?? document.body)}
+                  >
+                    {link.label}
+                  </GlassMenuItem>
+                  {link.href === "/investigacao-digital" && (
+                    <GlassMenuGroup className="ml-3 border-l border-white/15 pl-2">
+                      <GlassMenuLabel>Seções de Investigação Digital</GlassMenuLabel>
+                      {[
+                        ["Submundo Digital", "/categorias/submundo-digital"],
+                        ["Arquivos Ocultos", "/categorias/arquivos-ocultos"],
+                        ["Laboratório Hacker", "/categorias/laboratorio-hacker"],
+                        ["Fronteiras da Tecnologia", "/categorias/fronteiras-da-tecnologia"],
+                      ].map(([label, href]) => (
+                        <GlassMenuItem
+                          key={href}
+                          className="pl-5"
+                          onSelect={() => navigateWithSweep(href, ref.current ?? document.body)}
+                        >
+                          {label}
+                        </GlassMenuItem>
+                      ))}
+                    </GlassMenuGroup>
+                  )}
+                </React.Fragment>
               ))}
             </GlassMenuContent>
           </GlassMenu>
