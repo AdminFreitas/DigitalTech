@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { getInvestigacoes, SUBCATEGORIAS_INVESTIGACAO } from "@/lib/investigacoes";
 import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
 import { EditorialSearch } from "@/components/editorial/EditorialSearch";
+import { InvestigacaoHomeSection } from "@/components/investigacao/InvestigacaoHomeSection";
 
 export const Route = createFileRoute("/investigacao-digital/")({
   validateSearch: (search: Record<string, unknown>) => {
@@ -55,8 +56,8 @@ function Page() {
   const [busca, setBusca] = useState(buscaParam);
   const featured = items.find((item) => item.editoria_destaque) ?? items[0] ?? null;
   const others = items.filter((item) => item.id !== featured?.id);
-  const secundarias = others.slice(0, 3);
-  const demais = others.slice(3);
+  const secundarias = others.slice(0, 2);
+  const demais = others.slice(2);
 
   useEffect(() => setBusca(buscaParam), [buscaParam]);
   useEffect(() => {
@@ -96,6 +97,8 @@ function Page() {
             meta: new Date(item.data_publicacao).toLocaleDateString("pt-BR"),
           }))}
         />
+
+        <InvestigacaoHomeSection />
 
         <header className="mx-auto max-w-6xl px-6 pb-8 pt-8">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">
