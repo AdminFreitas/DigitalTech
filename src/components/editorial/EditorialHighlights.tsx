@@ -30,9 +30,9 @@ export function EditorialHighlights({
   return (
     <section
       aria-label={label}
-      className="mx-auto max-w-6xl px-4 pb-6 pt-[var(--header-clearance)] md:px-6"
+      className="mx-auto max-w-6xl px-4 pb-3 pt-[var(--header-clearance)] md:px-6"
     >
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         <Link
           to={featured.href as never}
           search={featured.search as never}
@@ -49,8 +49,8 @@ export function EditorialHighlights({
             <div className={`absolute inset-0 ${fallbackImage}`} />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/95 via-[var(--bg-primary)]/35 via-35% to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 max-w-[92%] p-4 md:max-w-[82%] md:p-6">
-            <span className="mb-2 inline-block rounded-full border border-[color:var(--primary-cyan)]/35 bg-[var(--bg-primary)]/45 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)] backdrop-blur-sm">
+          <div className="absolute inset-x-0 bottom-0 max-w-[92%] p-3 md:max-w-[82%] md:p-5">
+            <span className="mb-1 inline-block rounded-full border border-[color:var(--primary-cyan)]/35 bg-[var(--bg-primary)]/45 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)] backdrop-blur-sm">
               {featured.category}
             </span>
             <h2 className="line-clamp-2 font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-3xl">
@@ -67,7 +67,7 @@ export function EditorialHighlights({
           </div>
         </Link>
 
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-1">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1">
           {secondary.slice(0, 2).map((item) => (
             <Link
               key={item.href}
@@ -86,7 +86,7 @@ export function EditorialHighlights({
                 <div className={`absolute inset-0 ${fallbackImage}`} />
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/90 via-[var(--bg-primary)]/25 via-40% to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 max-w-[94%] p-3">
+              <div className="absolute inset-x-0 bottom-0 max-w-[94%] p-2">
                 <span className="mb-1 inline-block rounded bg-[var(--bg-primary)]/45 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--secondary-jade)] backdrop-blur-sm">
                   {item.category}
                 </span>
