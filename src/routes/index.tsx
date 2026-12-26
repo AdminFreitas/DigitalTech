@@ -11,6 +11,7 @@ import Shuffle from "@/components/Shuffle";
 import { RadarHomeSection } from "@/components/radar/RadarHomeSection";
 import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
 import { InvestigacaoHomeSection } from "@/components/investigacao/InvestigacaoHomeSection";
+import { NewsletterSection } from "@/components/NewsletterSection";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -46,11 +47,10 @@ function dataISO(value: unknown) {
 function Home() {
   const { artigos, noticias, radar, investigacoes, categorias } = Route.useLoaderData();
   const destaque = artigos.find((item) => Boolean(item.editoria_destaque)) ?? artigos[0];
-  const secundarios = artigos.filter((item) => item.id !== destaque?.id).slice(0, 3);
+  const secundarios = artigos.filter((item) => item.id !== destaque?.id).slice(0, 2);
   const noticiaDestaque = noticias.find((item) => Boolean(item.destaque)) ?? noticias[0];
-  const noticiasRecentes = noticias.filter((item) => item.id !== noticiaDestaque?.id).slice(0, 3);
-  const artigosDaSecao = artigos.filter((item) => item.id !== destaque?.id).slice(0, 4);
-  const recomendados = artigos.filter((item) => Boolean(item.editoria_destaque) && item.id !== destaque?.id).slice(0, 3);
+  const noticiasRecentes = noticias.filter((item) => item.id !== noticiaDestaque?.id).slice(0, 2);
+  const artigosDaSecao = artigos.filter((item) => item.id !== destaque?.id).slice(0, 3);
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -118,7 +118,7 @@ function Home() {
               <div className="absolute inset-0 bg-gradient-to-t from-[#080d18] via-[#080d18]/45 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-6 md:p-8"><span className="text-[10px] font-bold uppercase tracking-widest text-cyan-200">{noticiaDestaque.categoria_nome}</span><h3 className="mt-3 font-display text-2xl font-bold leading-tight text-white md:text-3xl">{noticiaDestaque.titulo}</h3><p className="mt-3 line-clamp-2 text-sm text-white/75">{noticiaDestaque.resumo}</p><time className="mt-4 block text-xs text-white/60">{formatarData(dataISO(noticiaDestaque.data_publicacao))}</time></div>
             </Link>
-            <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
               {noticiasRecentes.map((item) => <ArticleMini key={item.id} item={{...item, imagem_url:item.cover_image, categoria:item.categoria_nome, tempo_leitura:null}} href="/noticias/$slug" />)}
               {noticiasRecentes.length === 0 ? <p className="rounded-2xl border border-[var(--glass-border)] p-5 text-sm text-[var(--text-secondary)]">Novas notícias serão apresentadas aqui.</p> : null}
             </div>
@@ -145,7 +145,7 @@ function Home() {
         <SectionHeading eyebrow="Aprofundamento" title="Artigos" href="/artigos" linkLabel="Ver todos os artigos" />
         {artigosDaSecao.length ? <div className="mt-6 grid gap-5 lg:grid-cols-[1.55fr_1fr]">
           <ArticleFeature item={artigosDaSecao[0]} />
-          <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">{artigosDaSecao.slice(1,4).map((item)=><ArticleMini key={item.id} item={item}/>)}</div>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">{artigosDaSecao.slice(1,3).map((item)=><ArticleMini key={item.id} item={item}/>)}</div>
         </div> : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
       </section>
 
@@ -162,7 +162,7 @@ function Home() {
         </Link>
       </section>
 
-      {recomendados.length ? <section className="mx-auto max-w-7xl px-5 pb-12 md:px-8 md:pb-16"><SectionHeading eyebrow="Seleção editorial" title="Leituras recomendadas" href="/artigos" linkLabel="Explorar artigos" /><div className="mt-6 grid gap-4 md:grid-cols-3">{recomendados.map((item) => <ArticleCard key={item.id} item={item} />)}</div></section> : null}
+      <NewsletterSection />
 
       <section id="editorias" className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
         <SectionHeading eyebrow="Explore por assunto" title="Editorias" />
