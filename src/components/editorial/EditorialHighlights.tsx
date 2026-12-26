@@ -30,7 +30,7 @@ export function EditorialHighlights({
   return (
     <section
       aria-label={label}
-      className="mx-auto max-w-6xl px-4 pb-8 pt-[var(--header-clearance)] md:px-6"
+      className="mx-auto max-w-6xl px-4 pb-6 pt-[var(--header-clearance)] md:px-6"
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Link
@@ -67,7 +67,7 @@ export function EditorialHighlights({
           </div>
         </Link>
 
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-1 lg:gap-4">
+        <div className="grid grid-cols-2 gap-4 lg:grid-cols-1">
           {secondary.slice(0, 2).map((item) => (
             <Link
               key={item.href}
