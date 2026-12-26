@@ -98,6 +98,8 @@ function Page() {
           }))}
         />
 
+        <InvestigacaoCategoriasCard />
+
         <header className="mx-auto max-w-6xl px-6 pb-8 pt-8">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">
             Dossiês · Evidências · Análise
@@ -118,8 +120,6 @@ function Page() {
             />
           </div>
         </header>
-
-        <InvestigacaoCategoriasCard />
 
         {items.length === 0 ? (
           <div className="mx-6 mt-2 rounded-2xl border border-[#7f1d1d]/40 bg-[#180d11] p-8 text-center">
