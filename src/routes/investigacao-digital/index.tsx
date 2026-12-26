@@ -56,7 +56,7 @@ function Page() {
         <header className="relative isolate overflow-hidden rounded-3xl border border-[#7f1d1d]/80 bg-[#10090c] shadow-[0_24px_80px_rgba(127,29,29,.16)]">
           <ResponsiveSectionImage alt="Cadeado digital iluminado por circuitos vermelhos" desktopSrc="/images/sections/investigacao-digital-desktop.jpg" mobileSrc="/images/sections/investigacao-digital-mobile.jpg" width={1600} height={900} mobileWidth={900} mobileHeight={1200} loading="eager" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80" />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,8,12,.98)_0%,rgba(12,8,12,.88)_44%,rgba(15,7,10,.35)_100%)]" />
-          <div className="relative max-w-3xl p-7 md:p-12">
+          <div className="relative max-w-3xl px-7 pt-7 pb-5 md:px-12 md:pt-12 md:pb-8">
             <div className="inline-flex items-center gap-2 rounded-md border border-[#ef4444]/50 bg-[#450a0a]/75 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-[#fca5a5]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#ef4444]" />
               Área de investigação
@@ -71,7 +71,7 @@ function Page() {
               Investigações, descobertas e análises aprofundadas sobre os bastidores da tecnologia
               e do mundo digital. Informação sob análise. Nada de conclusões sem evidências.
             </p>
-            <nav aria-label="Subcategorias de investigação" className="mt-7 flex flex-wrap gap-2">
+            <nav aria-label="Subcategorias de investigação" className="mt-4 flex flex-wrap gap-2">
               {SUBCATEGORIAS_INVESTIGACAO.map((category) => (
                 <Link
                   key={category.slug}
@@ -97,7 +97,7 @@ function Page() {
         ) : (
           <>
             {featured && (
-              <section className="mt-6">
+              <section className="mt-2">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#f87171]">
                   <span className="h-2 w-2 rounded-full bg-[#ef4444]" />
                   Investigação em destaque
@@ -106,13 +106,13 @@ function Page() {
                   to="/investigacao-digital/$slug"
                   params={{ slug: featured.slug }}
                   search={{ pagina: 1 }}
-                  className="group mt-3 grid min-h-[230px] overflow-hidden rounded-2xl border border-[#7f1d1d]/55 bg-[#120d11] transition hover:border-[#ef4444]/70 md:min-h-[270px] md:grid-cols-[0.9fr_1.1fr]"
+                  className="group mt-2 grid min-h-[250px] overflow-hidden rounded-2xl border border-[#7f1d1d]/55 bg-[#120d11] transition hover:border-[#ef4444]/70 md:min-h-[270px] md:grid-cols-[0.35fr_0.65fr]"
                 >
                   {featured.imagem_url ? (
                     <img
                       src={featured.imagem_url}
                       alt={featured.imagem_alt || featured.titulo}
-                      className="h-40 w-full object-cover md:h-full md:min-h-[270px]"
+                      className="aspect-video w-full object-cover md:aspect-auto md:h-full md:min-h-[270px]"
                     />
                   ) : (
                     <img
@@ -121,7 +121,7 @@ function Page() {
             sizes="(max-width: 768px) 100vw, 1200px"
                       alt=""
                       aria-hidden="true"
-                      className="h-40 w-full object-cover md:h-full md:min-h-[270px]"
+                      className="aspect-video w-full object-cover md:aspect-auto md:h-full md:min-h-[270px]"
                     />
                   )}
                   <div className="flex flex-col justify-center p-5 md:p-7">
