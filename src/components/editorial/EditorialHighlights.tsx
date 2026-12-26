@@ -42,26 +42,26 @@ export function EditorialHighlights({
             <img
               src={featured.image}
               alt={featured.imageAlt || featured.title}
-              className="absolute inset-0 h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.035]"
               loading="eager"
             />
           ) : (
             <div className={`absolute inset-0 ${fallbackImage}`} />
           )}
-          <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/55 to-transparent" />
-          <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-            <span className="mb-2 inline-block rounded-full border border-[color:var(--primary-cyan)]/30 bg-[color:var(--primary-cyan)]/10 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)]">
+          <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/95 via-[var(--bg-primary)]/35 via-35% to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 max-w-[92%] p-4 md:max-w-[82%] md:p-6">
+            <span className="mb-2 inline-block rounded-full border border-[color:var(--primary-cyan)]/35 bg-[var(--bg-primary)]/45 px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-[var(--primary-cyan)] backdrop-blur-sm">
               {featured.category}
             </span>
-            <h2 className="line-clamp-3 font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-3xl">
+            <h2 className="line-clamp-2 font-display text-xl font-bold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-3xl">
               {featured.title}
             </h2>
             {featured.summary ? (
-              <p className="mt-2 line-clamp-2 max-w-2xl text-sm leading-6 text-white/80">
+              <p className="mt-1 line-clamp-1 max-w-xl text-xs leading-5 text-white/85 md:text-sm">
                 {featured.summary}
               </p>
             ) : null}
-            {featured.meta ? <p className="mt-3 text-xs text-white/65">{featured.meta}</p> : null}
+            {featured.meta ? <p className="mt-2 text-[10px] text-white/70 md:text-xs">{featured.meta}</p> : null}
           </div>
         </Link>
 
@@ -78,20 +78,20 @@ export function EditorialHighlights({
                   src={item.image}
                   alt={item.imageAlt || item.title}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover opacity-65 transition duration-500 group-hover:scale-105 group-hover:opacity-85"
+                  className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]"
                 />
               ) : (
                 <div className={`absolute inset-0 ${fallbackImage}`} />
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/45 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-3">
-                <span className="mb-1 inline-block rounded bg-[var(--bg-primary)]/55 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--secondary-jade)]">
+              <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)]/90 via-[var(--bg-primary)]/25 via-40% to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 max-w-[94%] p-3">
+                <span className="mb-1 inline-block rounded bg-[var(--bg-primary)]/45 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wider text-[var(--secondary-jade)] backdrop-blur-sm">
                   {item.category}
                 </span>
                 <h3 className="line-clamp-2 text-xs font-semibold leading-snug text-white transition-colors group-hover:text-[var(--primary-cyan)] md:text-sm">
                   {item.title}
                 </h3>
-                {item.meta ? <p className="mt-1 text-[10px] text-white/65">{item.meta}</p> : null}
+                {item.meta ? <p className="mt-1 text-[9px] text-white/70">{item.meta}</p> : null}
               </div>
             </Link>
           ))}
