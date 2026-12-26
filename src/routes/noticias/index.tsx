@@ -105,23 +105,23 @@ function NoticiasHome() {
       />
 
       {/* ÚLTIMAS NOTÍCIAS */}
-      <section className="mx-auto max-w-6xl px-4 py-6 md:px-6">
-        <header className="mb-6 border-b border-[var(--glass-border)] pb-6">
+      <section className="mx-auto max-w-6xl px-4 py-4 md:px-6">
+        <header className="mb-4 border-b border-[var(--glass-border)] pb-4">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">Atualizações do setor</p>
-          <h1 className="mt-3 font-display text-4xl font-bold text-white md:text-5xl">Notícias</h1>
-          <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] md:text-base">
+          <h1 className="mt-2 font-display text-4xl font-bold text-white md:text-5xl">Notícias</h1>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] md:text-base">
             Notícias de tecnologia, inteligência artificial, engenharia e segurança, com indicação das fontes originais.
           </p>
-          <div className="mt-6">
+          <div className="mt-3">
             <EditorialSearch value={busca} onChange={setBusca} placeholder="Buscar por título, assunto ou fonte..." label="Pesquisar notícias" />
           </div>
         </header>
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-3">
           <h2 className="font-display text-lg font-bold text-white">Mais notícias</h2>
           <span className="text-xs text-[var(--text-muted)]">{outras.length} notícias</span>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-4">
+        <div className="flex flex-wrap gap-2 mb-3">
           <button
             onClick={() => setCat("todas")}
             className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
@@ -148,9 +148,9 @@ function NoticiasHome() {
         </div>
 
         {outras.length === 0 ? (
-          <p className="text-[var(--text-muted)] text-sm py-16 text-center">Nenhuma notícia nesta categoria ainda.</p>
+          <p className="text-[var(--text-muted)] text-sm py-8 text-center">Nenhuma notícia nesta categoria ainda.</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {outras.map((n) => (
               <NewsCardPequeno key={n.slug} n={n} />
             ))}
