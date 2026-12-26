@@ -11,7 +11,6 @@ O agente deve resolver a categoria por **slug exato** e validar a relação com 
 | Investigação Digital (raiz) | `investigacao-digital` |
 | Submundo Digital | `submundo-digital` |
 | Arquivos Ocultos | `arquivos-ocultos` |
-| Teorias sob Investigação | `teorias-sob-investigacao` |
 | Laboratório Hacker | `laboratorio-hacker` |
 | Fronteiras da Tecnologia | `fronteiras-da-tecnologia` |
 
