@@ -60,7 +60,7 @@ export function Footer({ showNewsletter = true }: { showNewsletter?: boolean }) 
               <h3 className="mb-3 font-semibold text-[var(--text-primary)]">Navegação</h3>
               <ul className="space-y-2 break-words text-xs text-[var(--text-secondary)] sm:text-sm">
                 <li><Link to="/">Início</Link></li>
-                <li><Link to="/investigacao-digital">Investigação Digital</Link></li>
+                <li><Link to="/investigacao-digital" search={{ pagina: 1 }}>Investigação Digital</Link></li>
                 <li><Link to="/noticias">Notícias</Link></li>
                 <li><Link to="/servicos">Serviços DigitalTech</Link></li>
               </ul>
