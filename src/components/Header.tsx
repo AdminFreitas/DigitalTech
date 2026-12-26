@@ -267,7 +267,6 @@ export function Header() {
                     {[
                       ["Submundo Digital", "submundo-digital"],
                       ["Arquivos Ocultos", "arquivos-ocultos"],
-                      ["Teorias sob Investigação", "teorias-sob-investigacao"],
                       ["Laboratório Hacker", "laboratorio-hacker"],
                       ["Fronteiras da Tecnologia", "fronteiras-da-tecnologia"],
                     ].map(([label, slug]) => (
@@ -313,7 +312,6 @@ export function Header() {
               {[
                 ["Submundo Digital", "/categorias/submundo-digital"],
                 ["Arquivos Ocultos", "/categorias/arquivos-ocultos"],
-                ["Teorias sob Investigação", "/categorias/teorias-sob-investigacao"],
                 ["Laboratório Hacker", "/categorias/laboratorio-hacker"],
                 ["Fronteiras da Tecnologia", "/categorias/fronteiras-da-tecnologia"],
               ].map(([label, href]) => (
