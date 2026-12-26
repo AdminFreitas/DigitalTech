@@ -4,6 +4,7 @@ import { BookOpen, Compass, Menu as MenuIcon, Newspaper, Radar, Wrench } from "l
 import {
   GlassMenu,
   GlassMenuContent,
+  GlassMenuGroup,
   GlassMenuItem,
   GlassMenuSeparator,
   GlassMenuTrigger,
@@ -311,10 +312,9 @@ export function Header() {
                     >
                       {link.label}
                     </GlassMenuItem>
-                    <div
-                      role="group"
+                    <GlassMenuGroup
                       aria-label="Subcategorias de Investigação Digital"
-                      className="ml-5 flex flex-col border-l border-[var(--glass-border)] pl-2"
+                      className="ml-5 border-l border-[var(--glass-border)] pl-2"
                     >
                       {[
                         ["Submundo Digital", "/categorias/submundo-digital"],
@@ -332,7 +332,7 @@ export function Header() {
                           {label}
                         </GlassMenuItem>
                       ))}
-                    </div>
+                    </GlassMenuGroup>
                   </div>
                 ) : (
                   <GlassMenuItem
