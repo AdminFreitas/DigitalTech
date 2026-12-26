@@ -65,7 +65,7 @@ function ArtigosPage() {
   }, [artigos, busca, categoria, categorias]);
 
   const destaque = filtrados.find((item) => item.destaque) ?? filtrados[0];
-  const secundarias = filtrados.filter((item) => item.id !== destaque?.id).slice(0, 3);
+  const secundarias = filtrados.filter((item) => item.id !== destaque?.id).slice(0, 2);
   const idsHero = new Set([destaque?.id, ...secundarias.map((item) => item.id)]);
   const demais = filtrados.filter((item) => !idsHero.has(item.id));
   const totalPaginas = Math.max(1, Math.ceil(demais.length / porPagina));
