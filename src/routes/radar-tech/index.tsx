@@ -104,7 +104,7 @@ function RadarTechPage() {
       )}
 
       <section
-        className={`mx-auto max-w-6xl px-6 pb-8 ${result.ok && principal ? "pt-8" : "pt-[var(--header-clearance)]"}`}
+        className={`mx-auto max-w-6xl px-6 pb-6 ${result.ok && principal ? "pt-6" : "pt-[var(--header-clearance)]"}`}
       >
         <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--primary-cyan)]">
           Tecnologia em um Minuto
@@ -155,8 +155,8 @@ function RadarTechPage() {
         ) : (
           <>
             {demais.length > 0 && (
-              <section className="pt-10">
-                <div className="mb-5 flex items-end justify-between">
+              <section className="pt-6">
+                <div className="mb-4 flex items-end justify-between">
                   <div>
                     <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--primary-cyan)]">
                       Mais descobertas
@@ -167,7 +167,7 @@ function RadarTechPage() {
                   </div>
                   <span className="text-xs text-[var(--text-muted)]">{demais.length} sinais</span>
                 </div>
-                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {demais.map((item) => (
                     <RadarCard key={item.id} item={item} />
                   ))}
