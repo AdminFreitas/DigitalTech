@@ -245,15 +245,28 @@ function Home() {
       <NewsletterSection />
 
       <section className="mx-auto max-w-7xl px-5 pb-3 md:px-8">
-        <SectionHeading eyebrow="Comunidade" title="Fale com a redação" />
-        <div className="mt-3 grid gap-3">
-          <Link to="/contato" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45">
-            <p className="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-amber)]">Comunidade</p>
-            <h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Fale com a redação</h3>
-            <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Envie sugestões de pauta, dúvidas ou propostas de colaboração.</p>
-            <span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Entrar em contato →</span>
-          </Link>
-        </div>
+        <Link
+          to="/contato"
+          className="group grid overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/45 md:grid-cols-[1.05fr_.95fr]"
+        >
+          <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-10">
+            <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--accent-amber)]">Comunidade</p>
+            <h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl group-hover:text-[var(--primary-cyan)]">Fale com a redação</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--text-secondary)] md:text-base">Envie sugestões de pauta, dúvidas ou propostas de colaboração.</p>
+            <span className="mt-5 inline-flex rounded-lg border border-cyan-200/40 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100 transition group-hover:bg-cyan-300/20">Entrar em contato →</span>
+          </div>
+          <div className="relative min-h-[190px] overflow-hidden md:min-h-[250px]">
+            <ResponsiveSectionImage
+              alt="Análise de dados em telas de um notebook"
+              desktopSrc="/images/sections/ferramentas-digitais-original.webp"
+              mobileSrc="/images/sections/ferramentas-digitais-original.webp"
+              width={720}
+              height={404}
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-card)] via-[var(--bg-card)]/25 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[var(--bg-card)]/10 md:to-[var(--bg-card)]/20" />
+          </div>
+        </Link>
       </section>
     </main>
   );
