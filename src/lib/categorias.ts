@@ -51,7 +51,7 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
 
     const artigos = await sql`
       SELECT
-        a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao, a.imagem_url,
+        a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao, a.imagem_url, a.editoria_destaque,
         c.nome AS categoria, c.slug AS categoria_slug
       FROM artigos a
       JOIN categorias c ON c.id = a.categoria_id
