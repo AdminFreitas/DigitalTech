@@ -153,7 +153,7 @@ function CategoriaPage() {
       />
 
       <div className="mx-auto max-w-6xl px-6">
-        <header className="border-b border-[var(--glass-border)] pb-7 pt-8">
+        <header className="border-b border-[var(--glass-border)] pb-6 pt-6">
           <Link
             to="/"
             hash="categorias"
@@ -220,8 +220,8 @@ function CategoriaPage() {
           </div>
         </header>
 
-        <section className="pt-9">
-          <div className="mb-5 flex items-end justify-between">
+        <section className="pt-6">
+          <div className="mb-4 flex items-end justify-between">
             <div>
               <p className="text-[10px] font-bold uppercase tracking-[.2em] text-[var(--primary-cyan)]">
                 Arquivo
@@ -239,7 +239,7 @@ function CategoriaPage() {
                 : "Não há outras publicações além dos destaques."}
             </p>
           ) : (
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {demais.map((item: any) => (
                 <Link
                   key={item.id}
@@ -253,7 +253,7 @@ function CategoriaPage() {
                   ) : (
                     <div className="aspect-[16/9] w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.16),transparent_55%),#101a2c]" />
                   )}
-                  <div className="p-6">
+                  <div className="p-5">
                     <div className="text-[11px] uppercase tracking-[0.18em] text-[color:var(--primary-cyan)]">
                       {item.categoria || categoria.nome}
                     </div>
