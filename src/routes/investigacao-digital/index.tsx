@@ -97,7 +97,7 @@ function Page() {
         ) : (
           <>
             {featured && (
-              <section className="mt-12">
+              <section className="mt-6">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[.2em] text-[#f87171]">
                   <span className="h-2 w-2 rounded-full bg-[#ef4444]" />
                   Investigação em destaque
@@ -106,13 +106,13 @@ function Page() {
                   to="/investigacao-digital/$slug"
                   params={{ slug: featured.slug }}
                   search={{ pagina: 1 }}
-                  className="group mt-4 grid overflow-hidden rounded-2xl border border-[#7f1d1d]/55 bg-[#120d11] transition hover:border-[#ef4444]/70 md:grid-cols-2"
+                  className="group mt-3 grid min-h-[230px] overflow-hidden rounded-2xl border border-[#7f1d1d]/55 bg-[#120d11] transition hover:border-[#ef4444]/70 md:min-h-[270px] md:grid-cols-[0.9fr_1.1fr]"
                 >
                   {featured.imagem_url ? (
                     <img
                       src={featured.imagem_url}
                       alt={featured.imagem_alt || featured.titulo}
-                      className="h-full min-h-64 w-full object-cover"
+                      className="h-40 w-full object-cover md:h-full md:min-h-[270px]"
                     />
                   ) : (
                     <img
@@ -121,10 +121,10 @@ function Page() {
             sizes="(max-width: 768px) 100vw, 1200px"
                       alt=""
                       aria-hidden="true"
-                      className="h-full min-h-64 w-full object-cover"
+                      className="h-40 w-full object-cover md:h-full md:min-h-[270px]"
                     />
                   )}
-                  <div className="p-6 md:p-9">
+                  <div className="flex flex-col justify-center p-5 md:p-7">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#fbbf24]">
                       {featured.subcategoria}
                     </span>

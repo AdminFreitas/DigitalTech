@@ -8,6 +8,7 @@ export const getCategoriaPorSlug = createServerFn({ method: "GET" })
       SELECT id, nome, slug, descricao, cor, parent_id
       FROM categorias
       WHERE slug = ${slug} AND ativo = true
+        AND slug <> 'teorias-sob-investigacao'
       LIMIT 1
     `;
     return rows[0] ?? null;
@@ -20,6 +21,7 @@ export const getSubcategorias = createServerFn({ method: "GET" })
       SELECT id, nome, slug, descricao, cor
       FROM categorias
       WHERE parent_id = ${categoriaId} AND ativo = true
+        AND slug <> 'teorias-sob-investigacao'
       ORDER BY nome
     `;
     return rows;
@@ -42,8 +44,9 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
     if (categoria.parent_id === null) {
       const filhas = await sql`
         SELECT id FROM categorias WHERE parent_id = ${categoria.id} AND ativo = true
+          AND slug <> 'teorias-sob-investigacao'
       `;
-      categoriaIds = [categoria.id, ...filhas.map((f: any) => f.id)];
+      categoriaIds = [categoria.id, ...filhas.map((f) => f.id)];
     }
 
     const artigos = await sql`
@@ -77,7 +80,7 @@ export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
       const filhas = await sql`
         SELECT id FROM categorias WHERE parent_id = ${categoria.id} AND ativo = true
       `;
-      categoriaIds = [categoria.id, ...filhas.map((f: any) => f.id)];
+      categoriaIds = [categoria.id, ...filhas.map((f) => f.id)];
     }
 
     const noticias = await sql`
@@ -95,39 +98,43 @@ export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
     return { categoria, noticias };
   });
 export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(async () => {
-
   const raizes = await sql`
-  
     SELECT id, nome, slug, cor
-  
     FROM categorias
-  
     WHERE parent_id IS NULL AND ativo = true
-  
     ORDER BY nome
-  
   `;
-  
+
   const todasFilhas = await sql`
-  
     SELECT id, nome, slug, parent_id
-  
     FROM categorias
-  
     WHERE parent_id IS NOT NULL AND ativo = true
-  
+      AND slug <> 'teorias-sob-investigacao'
   `;
-  
-  return raizes.map((r: any) => {
-    const filhos = todasFilhas.filter((f: any) => f.parent_id === r.id);
+
+  const raizRows = raizes as Array<{
+    id: number;
+    nome: string;
+    slug: string;
+    cor: string | null;
+  }>;
+  const filhaRows = todasFilhas as Array<{
+    id: number;
+    nome: string;
+    slug: string;
+    parent_id: number;
+  }>;
+
+  return raizRows.map((r) => {
+    const filhos = filhaRows.filter((f) => f.parent_id === r.id);
     return {
       ...r,
-      filhosIds: [r.id, ...filhos.map((f: any) => f.id)],
+      filhosIds: [r.id, ...filhos.map((f) => f.id)],
       filhos,
     };
   });
-  
 });
+
 export const pesquisarCategorias = createServerFn({ method: "GET" })
   .validator((query: string) => query.trim().slice(0, 100))
   .handler(async ({ data: query }) => {
@@ -138,6 +145,7 @@ export const pesquisarCategorias = createServerFn({ method: "GET" })
       FROM categorias c
       LEFT JOIN categorias p ON p.id = c.parent_id
       WHERE c.ativo = true
+        AND c.slug <> 'teorias-sob-investigacao'
         AND (
           c.nome ILIKE ${term}
           OR c.slug ILIKE ${term}
@@ -149,7 +157,9 @@ export const pesquisarCategorias = createServerFn({ method: "GET" })
     `;
     return rows.map((row) => ({
       titulo: String(row.nome),
-      resumo: row.categoria_pai ? `${row.categoria_pai} · ${String(row.descricao ?? "Editorias e conteúdos relacionados.")}` : String(row.descricao ?? "Editorias e conteúdos relacionados."),
+      resumo: row.categoria_pai
+        ? `${row.categoria_pai} · ${String(row.descricao ?? "Editorias e conteúdos relacionados.")}`
+        : String(row.descricao ?? "Editorias e conteúdos relacionados."),
       url: "/categorias/" + String(row.slug),
     }));
   });
