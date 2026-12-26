@@ -100,7 +100,7 @@ function Page() {
 
         <InvestigacaoCategoriasCard />
 
-        <header className="mx-auto max-w-6xl px-6 pb-8 pt-8">
+        <header className="mx-auto max-w-6xl px-6 pb-6 pt-6">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">
             Dossiês · Evidências · Análise
           </p>
@@ -134,8 +134,8 @@ function Page() {
           </div>
         ) : (
           <>
-            <section className="mx-6 mt-12">
-              <div className="mb-5 flex items-center gap-3">
+            <section className="mx-6 mt-6">
+              <div className="mb-4 flex items-center gap-3">
                 <h2 className="font-display text-2xl font-bold text-white">Últimas investigações</h2>
                 <span className="h-px flex-1 bg-gradient-to-r from-[#7f1d1d]/70 to-transparent" />
               </div>
@@ -144,7 +144,7 @@ function Page() {
                   Não há outras investigações além dos destaques.
                 </p>
               ) : (
-                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   {demais.map((item) => (
                     <Link
                       key={item.id}
