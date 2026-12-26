@@ -96,7 +96,7 @@ function ArtigosPage() {
         <header className="border-b border-[var(--glass-border)] pb-7 pt-8 md:pt-10">
           <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">Biblioteca editorial</p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
-            <div><h2 className="font-display text-4xl font-bold md:text-5xl">Artigos</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] md:text-base">Guias, análises e explicações para entender a tecnologia além das manchetes.</p></div>
+            <div><h1 className="font-display text-4xl font-bold md:text-5xl">Artigos</h1><p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] md:text-base">Guias, análises e explicações para entender a tecnologia além das manchetes.</p></div>
             <span className="text-xs text-[var(--text-muted)]">{filtrados.length} publicação(ões)</span>
           </div>
           <div className="mt-6 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto]">
