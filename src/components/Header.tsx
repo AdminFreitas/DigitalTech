@@ -322,7 +322,7 @@ export function Header() {
                       ].map(([label, href]) => (
                         <GlassMenuItem
                           key={href}
-                          className="pl-5"
+                          className="pl-5 text-sm"
                           onSelect={() => navigateWithSweep(href, ref.current ?? document.body)}
                         >
                           {label}
