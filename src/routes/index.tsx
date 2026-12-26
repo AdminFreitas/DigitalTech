@@ -213,25 +213,6 @@ function ArticleMini({ item, href = "/artigos/$slug" }: { item: any; href?: stri
     </Link>
   );
 }
-function ArticleCard({ item }: { item: any }) {
-  return (
-    <Link to="/artigos/$slug" params={{ slug: item.slug }} className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition duration-300 hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45">
-      <div className="aspect-[16/9] overflow-hidden bg-[var(--bg-secondary)]">
-        {item.imagem_url ? <img src={item.imagem_url} alt={item.imagem_alt || item.titulo} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" /> : <div className="h-full w-full bg-[radial-gradient(circle_at_30%_20%,rgba(0,212,255,.18),transparent 55%),#101a2c]" />}
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-[var(--primary-cyan)]">{item.categoria}</p>
-        <h3 className="mt-2 font-display text-lg font-bold leading-snug group-hover:text-[var(--primary-cyan)]">{item.titulo}</h3>
-        {item.resumo ? <p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">{item.resumo}</p> : null}
-        <div className="mt-auto flex flex-wrap gap-3 pt-5 text-[11px] text-[var(--text-muted)]">
-          <time dateTime={dataISO(item.data_publicacao)}>{formatarData(dataISO(item.data_publicacao))}</time>
-          {item.tempo_leitura ? <span>{item.tempo_leitura} min de leitura</span> : null}
-        </div>
-      </div>
-    </Link>
-  );
-}
-
 function EmptySection({ title, text }: { title: string; text: string }) {
   return <section className="mx-auto max-w-7xl px-5 py-12 md:px-8"><h2 className="font-display text-2xl font-bold">{title}</h2><p className="mt-2 text-sm text-[var(--text-secondary)]">{text}</p></section>;
 }
