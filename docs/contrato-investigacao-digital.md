@@ -2,7 +2,7 @@
 
 ## 1. Identificação da editoria
 
-O site reutiliza as tabelas existentes `artigos` e `categorias`. Uma investigação é um registro em `artigos` cuja categoria é uma das cinco subcategorias filhas da categoria raiz `investigacao-digital`.
+O site reutiliza as tabelas existentes `artigos` e `categorias`. Uma investigação é um registro em `artigos` cuja categoria é uma das quatro subcategorias filhas da categoria raiz `investigacao-digital`.
 
 O agente deve resolver a categoria por **slug exato** e validar a relação com a categoria raiz. Não usar correspondência aproximada, nome parcial ou fallback para outra editoria.
 
@@ -11,7 +11,6 @@ O agente deve resolver a categoria por **slug exato** e validar a relação com 
 | Investigação Digital (raiz) | `investigacao-digital` |
 | Submundo Digital | `submundo-digital` |
 | Arquivos Ocultos | `arquivos-ocultos` |
-| Teorias sob Investigação | `teorias-sob-investigacao` |
 | Laboratório Hacker | `laboratorio-hacker` |
 | Fronteiras da Tecnologia | `fronteiras-da-tecnologia` |
 
