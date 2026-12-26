@@ -1,6 +1,6 @@
 /* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
 
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useState } from "react";
 import { formatarData } from "@/lib/content";
 import {
@@ -13,6 +13,8 @@ import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
 
 export const Route = createFileRoute("/categorias/$categoria")({
   loader: async ({ params }) => {
+    if (params.categoria === "teorias-sob-investigacao") throw notFound();
+
     const categoria = await getCategoriaPorSlug({ data: params.categoria });
     if (!categoria) {
       return { categoria: null, subcategorias: [], artigos: [], noticias: [] };
