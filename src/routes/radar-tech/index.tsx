@@ -76,8 +76,8 @@ function RadarTechPage() {
     return () => window.clearTimeout(timer);
   }, [busca, buscaParam, navigate]);
   const principal = result.ok ? result.items[0] : undefined;
-  const secundarias = result.ok ? result.items.slice(1, 4) : [];
-  const demais = result.ok ? result.items.slice(4) : [];
+  const secundarias = result.ok ? result.items.slice(1, 3) : [];
+  const demais = result.ok ? result.items.slice(3) : [];
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)]">
