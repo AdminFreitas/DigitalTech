@@ -20,7 +20,10 @@ export function InvestigacaoCategoriasCard() {
           <h2 className="mt-2 font-display text-2xl font-extrabold text-white md:text-3xl">
             Explore as editorias
           </h2>
-          <nav aria-label="Editorias de Investigação Digital" className="mt-5 grid max-w-4xl grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3">
+          <nav
+            aria-label="Editorias de Investigação Digital"
+            className="mt-5 grid max-w-4xl grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:gap-3"
+          >
             {SUBCATEGORIAS_INVESTIGACAO.map((category) => (
               <Link
                 key={category.slug}
