@@ -1,9 +1,13 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+/* eslint-disable prettier/prettier */
+
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { NewsCardPequeno } from "@/components/noticias/NewsCard";
 import type { Noticia } from "@/components/noticias/dados";
 import { formatarData } from "@/lib/content";
 import { getNoticias, getCategorias } from "@/lib/noticias";
+import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
+import { EditorialSearch } from "@/components/editorial/EditorialSearch";
 
 export const Route = createFileRoute("/noticias/")({
   head: () => ({
@@ -55,12 +59,19 @@ export const Route = createFileRoute("/noticias/")({
 function NoticiasHome() {
   const { noticias, categorias } = Route.useLoaderData();
   const [cat, setCat] = useState("todas");
+  const [busca, setBusca] = useState("");
+  const termo = busca.trim().toLocaleLowerCase("pt-BR");
 
   const destaquePrincipal = noticias.find((n) => n.destaque) ?? noticias[0];
   const destaquesSecundarios = noticias.filter((n) => n.slug !== destaquePrincipal?.slug).slice(0, 3);
 
   const outras = noticias
-    .filter((n) => n.slug !== destaquePrincipal?.slug && (cat === "todas" || n.categoria === cat))
+    .filter((n) => {
+      const categoriaOk = cat === "todas" || n.categoria === cat;
+      const buscaOk = !termo || [n.titulo, n.resumo, n.categoriaLabel, n.fonte]
+        .some((value) => String(value ?? "").toLocaleLowerCase("pt-BR").includes(termo));
+      return n.slug !== destaquePrincipal?.slug && categoriaOk && buscaOk;
+    })
     .sort((a, b) => b.dataISO.localeCompare(a.dataISO));
 
   if (!destaquePrincipal) {
@@ -73,74 +84,38 @@ function NoticiasHome() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-primary)]">
-      {/* HERO: 1 card grande + 3 menores (2 no mobile, o 3º só aparece em telas maiores) */}
-      <section className="mx-auto max-w-6xl px-4 md:px-6 pt-[var(--header-clearance)] pb-8">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-          <Link
-            to="/noticias/$slug"
-            params={{ slug: destaquePrincipal.slug }}
-            className="group relative lg:col-span-2 rounded-2xl overflow-hidden border border-[var(--glass-border)] bg-[var(--bg-card)] block min-h-[300px] lg:min-h-[440px]"
-          >
-            <img
-              src={destaquePrincipal.coverImage}
-              alt={destaquePrincipal.titulo}
-              className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-85 group-hover:scale-105 transition-all duration-500"
-              loading="eager"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/50 to-transparent" />
-            <div className="absolute bottom-0 left-0 right-0 p-5 md:p-6">
-              <span className="inline-block mb-2 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full text-[color:var(--primary-cyan)] bg-[color:var(--primary-cyan)]/10 border border-[color:var(--primary-cyan)]/30">
-                {destaquePrincipal.categoriaLabel}
-              </span>
-              <h1 className="font-display text-white font-bold text-xl md:text-3xl leading-snug group-hover:text-[color:var(--primary-cyan)] transition-colors">
-                {destaquePrincipal.titulo}
-              </h1>
-              <p className="mt-2 text-[var(--text-secondary)] text-sm md:text-base line-clamp-2 max-w-2xl">
-                {destaquePrincipal.resumo}
-              </p>
-              <div className="mt-3 flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                <span>{destaquePrincipal.fonte}</span>
-                <span>·</span>
-                <time dateTime={destaquePrincipal.dataISO}>{destaquePrincipal.data}</time>
-                <span>·</span>
-                <span>{destaquePrincipal.tempoLeitura} min</span>
-              </div>
-            </div>
-          </Link>
-
-          <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 lg:gap-4">
-            {destaquesSecundarios.map((n, i) => (
-              <Link
-                key={n.slug}
-                to="/noticias/$slug"
-                params={{ slug: n.slug }}
-                className={`group relative rounded-xl overflow-hidden border border-[var(--glass-border)] bg-[var(--bg-card)] block min-h-[140px] lg:min-h-0 lg:flex-1 ${
-                  i === 2 ? "hidden lg:block" : ""
-                }`}
-              >
-                <img
-                  src={n.coverImage}
-                  alt={n.titulo}
-                  className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-80 group-hover:scale-105 transition-all duration-500"
-                  loading="lazy"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-primary)] via-[var(--bg-primary)]/40 to-transparent" />
-                <div className="absolute bottom-0 left-0 right-0 p-3">
-                  <span className="inline-block mb-1 text-[9px] font-bold uppercase tracking-widest px-1.5 py-0.5 rounded text-[color:var(--secondary-jade)] bg-[color:var(--secondary-jade)]/10">
-                    {n.categoriaLabel}
-                  </span>
-                  <h3 className="text-white font-semibold text-xs md:text-sm leading-snug group-hover:text-[color:var(--primary-cyan)] transition-colors line-clamp-2">
-                    {n.titulo}
-                  </h3>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
+      <EditorialHighlights
+        label="Notícias em destaque"
+        featured={destaquePrincipal ? {
+          href: `/noticias/${destaquePrincipal.slug}`,
+          title: destaquePrincipal.titulo,
+          category: destaquePrincipal.categoriaLabel,
+          image: destaquePrincipal.coverImage,
+          summary: destaquePrincipal.resumo,
+          meta: [destaquePrincipal.fonte, destaquePrincipal.data, `${destaquePrincipal.tempoLeitura} min`].filter(Boolean).join(" · "),
+        } : null}
+        secondary={destaquesSecundarios.map((item) => ({
+          href: `/noticias/${item.slug}`,
+          title: item.titulo,
+          category: item.categoriaLabel,
+          image: item.coverImage,
+          summary: item.resumo,
+          meta: item.data,
+        }))}
+      />
 
       {/* ÚLTIMAS NOTÍCIAS */}
       <section className="mx-auto max-w-6xl px-4 md:px-6 py-10">
+        <header className="mb-7 border-b border-[var(--glass-border)] pb-7">
+          <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">Atualizações do setor</p>
+          <h1 className="mt-3 font-display text-4xl font-bold text-white md:text-5xl">Notícias</h1>
+          <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--text-secondary)] md:text-base">
+            Notícias de tecnologia, inteligência artificial, engenharia e segurança, com indicação das fontes originais.
+          </p>
+          <div className="mt-6">
+            <EditorialSearch value={busca} onChange={setBusca} placeholder="Buscar por título, assunto ou fonte..." label="Pesquisar notícias" />
+          </div>
+        </header>
         <div className="flex items-center justify-between mb-5">
           <h2 className="font-display text-lg font-bold text-white">Mais notícias</h2>
           <span className="text-xs text-[var(--text-muted)]">{outras.length} notícias</span>

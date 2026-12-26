@@ -8,10 +8,16 @@ import type {
 } from "@/types/radar";
 
 export const getRadarUpdates = createServerFn({ method: "GET" })
-  .validator((input: { limit?: number; offset?: number }) => input)
+  .validator((input: { limit?: number; offset?: number; query?: string }) => ({
+    ...input,
+    query: String(input.query ?? "")
+      .trim()
+      .slice(0, 100),
+  }))
   .handler(async ({ data }): Promise<RadarListResult> => {
     const limit = Number.isInteger(data.limit) ? Math.min(Math.max(Number(data.limit), 1), 50) : 12;
     const offset = Number.isInteger(data.offset) ? Math.max(Number(data.offset), 0) : 0;
+    const term = `%${data.query ?? ""}%`;
 
     try {
       const rows = await sql`
@@ -40,6 +46,12 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
           ), r.title) AS imagem_alt
         FROM radar_updates r
         WHERE r.status = 'aprovado'
+          AND (
+            ${data.query ?? ""} = ''
+            OR r.title ILIKE ${term}
+            OR r.resumo ILIKE ${term}
+            OR COALESCE(r.categoria, '') ILIKE ${term}
+          )
         ORDER BY r.data_atualizacao DESC, r.id DESC
         LIMIT ${limit + 1} OFFSET ${offset}
       `;

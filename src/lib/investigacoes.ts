@@ -28,18 +28,22 @@ export const SUBCATEGORIAS_INVESTIGACAO = [
 ] as const;
 
 export const getInvestigacoes = createServerFn({ method: "GET" })
-  .validator((value: { limit?: number; offset?: number; subcategoria?: string }) => {
-    const limit = Number(value.limit ?? 12);
-    const offset = Number(value.offset ?? 0);
+  .validator(
+    (value: { limit?: number; offset?: number; subcategoria?: string; query?: string }) => {
+      const limit = Number(value.limit ?? 12);
+      const offset = Number(value.offset ?? 0);
 
-    return {
-      limit: Number.isFinite(limit) ? Math.min(Math.max(Math.trunc(limit), 1), 30) : 12,
-      offset: Number.isFinite(offset) ? Math.max(Math.trunc(offset), 0) : 0,
-      subcategoria:
-        typeof value.subcategoria === "string" ? value.subcategoria.slice(0, 80) || null : null,
-    };
-  })
+      return {
+        limit: Number.isFinite(limit) ? Math.min(Math.max(Math.trunc(limit), 1), 30) : 12,
+        offset: Number.isFinite(offset) ? Math.max(Math.trunc(offset), 0) : 0,
+        subcategoria:
+          typeof value.subcategoria === "string" ? value.subcategoria.slice(0, 80) || null : null,
+        query: typeof value.query === "string" ? value.query.trim().slice(0, 100) : "",
+      };
+    },
+  )
   .handler(async ({ data }) => {
+    const term = `%${data.query}%`;
     const rows = await sql`
       SELECT
         a.id,
@@ -61,6 +65,13 @@ export const getInvestigacoes = createServerFn({ method: "GET" })
       WHERE a.status = 'publicado'
         AND p.slug = 'investigacao-digital'
         AND (${data.subcategoria}::text IS NULL OR c.slug = ${data.subcategoria})
+        AND (
+          ${data.query} = ''
+          OR a.titulo ILIKE ${term}
+          OR a.resumo ILIKE ${term}
+          OR a.conteudo_md ILIKE ${term}
+          OR c.nome ILIKE ${term}
+        )
       ORDER BY a.editoria_destaque DESC, a.data_publicacao DESC, a.id DESC
       LIMIT ${data.limit} OFFSET ${data.offset}
     `;
