@@ -56,8 +56,8 @@ function Page() {
   const [busca, setBusca] = useState(buscaParam);
   const featured = items.find((item) => item.editoria_destaque) ?? items[0] ?? null;
   const others = items.filter((item) => item.id !== featured?.id);
-  const secundarias = others.slice(0, 3);
-  const demais = others.slice(3);
+  const secundarias = others.slice(0, 2);
+  const demais = others.slice(2);
 
   useEffect(() => setBusca(buscaParam), [buscaParam]);
   useEffect(() => {
