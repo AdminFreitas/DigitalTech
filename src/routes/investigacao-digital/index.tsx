@@ -1,17 +1,21 @@
 /* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
 
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { getInvestigacoes, SUBCATEGORIAS_INVESTIGACAO } from "@/lib/investigacoes";
-import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
+import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
+import { EditorialSearch } from "@/components/editorial/EditorialSearch";
 
 export const Route = createFileRoute("/investigacao-digital/")({
-  validateSearch: (search: Record<string, unknown>) => ({
-    pagina: Math.max(1, Math.floor(Number(search.pagina) || 1)),
-  }),
-  loaderDeps: ({ search }) => ({ pagina: search.pagina }),
+  validateSearch: (search: Record<string, unknown>) => {
+    const pagina = Math.max(1, Math.floor(Number(search.pagina) || 1));
+    const busca = typeof search.busca === "string" ? search.busca.trim().slice(0, 100) : "";
+    return { pagina, ...(busca ? { busca } : {}) };
+  },
+  loaderDeps: ({ search }) => ({ pagina: search.pagina, busca: search.busca ?? "" }),
   loader: async ({ deps }) => {
     const rows = await getInvestigacoes({
-      data: { limit: 13, offset: (deps.pagina - 1) * 12 },
+      data: { limit: 13, offset: (deps.pagina - 1) * 12, query: deps.busca },
     });
 
     return {
@@ -47,46 +51,29 @@ export const Route = createFileRoute("/investigacao-digital/")({
 
 function Page() {
   const { items, hasMore, pagina } = Route.useLoaderData();
+  const { busca: buscaParam = "" } = Route.useSearch();
+  const navigate = useNavigate({ from: "/investigacao-digital" });
+  const [busca, setBusca] = useState(buscaParam);
   const featured = items.find((item) => item.editoria_destaque) ?? items[0] ?? null;
   const others = items.filter((item) => item.id !== featured?.id);
+  const secundarias = others.slice(0, 3);
+  const demais = others.slice(3);
+
+  useEffect(() => setBusca(buscaParam), [buscaParam]);
+  useEffect(() => {
+    const termo = busca.trim();
+    if (termo === buscaParam) return;
+    const timer = window.setTimeout(() => {
+      void navigate({
+        search: (previous) => ({ ...previous, busca: termo || undefined, pagina: 1 }),
+      });
+    }, 350);
+    return () => window.clearTimeout(timer);
+  }, [busca, buscaParam, navigate]);
 
   return (
-    <main className="min-h-screen bg-[var(--bg-primary)] px-6 pb-24 pt-28 text-[var(--text-primary)]">
+    <main className="min-h-screen bg-[var(--bg-primary)] pb-24 text-[var(--text-primary)]">
       <div className="mx-auto max-w-6xl">
-        <header className="relative isolate overflow-hidden rounded-3xl border border-[#7f1d1d]/80 bg-[#10090c] shadow-[0_24px_80px_rgba(127,29,29,.16)]">
-          <ResponsiveSectionImage alt="Cadeado digital iluminado por circuitos vermelhos" desktopSrc="/images/sections/investigacao-digital-desktop.jpg" mobileSrc="/images/sections/investigacao-digital-mobile.jpg" width={1600} height={900} mobileWidth={900} mobileHeight={1200} loading="eager" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover opacity-80" />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,8,12,.98)_0%,rgba(12,8,12,.88)_44%,rgba(15,7,10,.35)_100%)]" />
-          <div className="relative max-w-3xl px-7 pt-7 pb-5 md:px-12 md:pt-12 md:pb-8">
-            <div className="inline-flex items-center gap-2 rounded-md border border-[#ef4444]/50 bg-[#450a0a]/75 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-[#fca5a5]">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-[#ef4444]" />
-              Área de investigação
-            </div>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[.24em] text-[#fbbf24]">
-              Dossiês · Evidências · Análise
-            </p>
-            <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white md:text-5xl">
-              Investigação Digital
-            </h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-white/75 md:text-base">
-              Investigações, descobertas e análises aprofundadas sobre os bastidores da tecnologia
-              e do mundo digital. Informação sob análise. Nada de conclusões sem evidências.
-            </p>
-            <nav aria-label="Subcategorias de investigação" className="mt-4 flex flex-wrap gap-2">
-              {SUBCATEGORIAS_INVESTIGACAO.map((category) => (
-                <Link
-                  key={category.slug}
-                  to="/investigacao-digital/$slug"
-                  params={{ slug: category.slug }}
-                  search={{ pagina: 1 }}
-                  className="rounded-md border border-[#fbbf24]/30 bg-black/45 px-3 py-2 text-xs font-semibold text-[#fde68a] transition hover:border-[#fbbf24] hover:bg-[#7f1d1d]/50 hover:text-white"
-                >
-                  {category.nome}
-                </Link>
-              ))}
-            </nav>
-          </div>
-        </header>
-
         {items.length === 0 ? (
           <div className="mt-10 rounded-2xl border border-[#7f1d1d]/40 bg-[#180d11] p-8 text-center">
             <h2 className="font-semibold text-white">Novas investigações em preparação</h2>
@@ -96,41 +83,45 @@ function Page() {
           </div>
         ) : (
           <>
-            {featured && (
-              <section className="mt-4">
-                <Link
-                  to="/investigacao-digital/$slug"
-                  params={{ slug: featured.slug }}
-                  search={{ pagina: 1 }}
-                  className="group relative isolate block min-h-[230px] overflow-hidden rounded-3xl border border-[#991b1b]/75 bg-[#100609] shadow-[0_18px_60px_rgba(127,29,29,.18)] transition hover:border-[#ef4444] md:min-h-[270px]"
-                >
-                  <img
-                    src={featured.imagem_url || "/images/covers/investigacao-digital-cadeado-circuitos.webp"}
-                    alt={featured.imagem_alt || featured.titulo}
-                    className="absolute inset-0 -z-20 h-full w-full object-cover opacity-90 transition duration-700 group-hover:scale-[1.025]"
-                  />
-                  <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,5,9,.96)_0%,rgba(12,5,9,.84)_48%,rgba(20,3,8,.2)_100%)]" />
-                  <div className="relative flex min-h-[230px] flex-col justify-center p-7 md:min-h-[270px] md:p-10">
-                    <span className="inline-flex w-fit items-center gap-2 rounded border border-red-500/55 bg-red-950/80 px-3 py-1.5 text-[10px] font-black uppercase tracking-[.22em] text-red-200">
-                      <span className="h-2 w-2 animate-pulse rounded-full bg-red-500" />
-                      Investigação especial
-                    </span>
-                    <p className="mt-5 text-[11px] font-bold uppercase tracking-[.25em] text-amber-300">
-                      {featured.subcategoria} · Dossiê
-                    </p>
-                    <h2 className="mt-2 max-w-3xl font-display text-2xl font-extrabold leading-tight text-white md:text-4xl">
-                      {featured.titulo}
-                    </h2>
-                    <p className="mt-3 max-w-xl line-clamp-2 text-sm leading-relaxed text-white/75 md:text-base">
-                      {featured.resumo}
-                    </p>
-                    <span className="mt-5 inline-flex w-fit items-center gap-2 border-b border-amber-300/60 pb-1 text-sm font-bold text-amber-200 transition group-hover:text-white">
-                      Abrir dossiê <span aria-hidden="true">→</span>
-                    </span>
-                  </div>
-                </Link>
-              </section>
-            )}
+            <EditorialHighlights
+              label="Investigações em destaque"
+              featured={featured ? {
+                href: `/investigacao-digital/${featured.slug}?pagina=1`,
+                title: featured.titulo,
+                category: featured.subcategoria || "Investigação Digital",
+                image: featured.imagem_url || "/images/covers/investigacao-digital-cadeado-circuitos.webp",
+                imageAlt: featured.imagem_alt,
+                summary: featured.resumo,
+                meta: `Publicado em ${new Date(featured.data_publicacao).toLocaleDateString("pt-BR")}`,
+              } : null}
+              secondary={secundarias.map((item) => ({
+                href: `/investigacao-digital/${item.slug}?pagina=1`,
+                title: item.titulo,
+                category: item.subcategoria,
+                image: item.imagem_url || "/images/covers/investigacao-digital-cadeado-circuitos.webp",
+                imageAlt: item.imagem_alt,
+                summary: item.resumo,
+                meta: new Date(item.data_publicacao).toLocaleDateString("pt-BR"),
+              }))}
+            />
+            <header className="mx-auto max-w-6xl px-6 pb-8 pt-8">
+              <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--primary-cyan)]">Dossiês · Evidências · Análise</p>
+              <h1 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white md:text-5xl">Investigação Digital</h1>
+              <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] md:text-base">
+                Investigações, descobertas e análises aprofundadas sobre os bastidores da tecnologia e do mundo digital. Informação sob análise. Nada de conclusões sem evidências.
+              </p>
+              <div className="mt-6 max-w-2xl">
+                <EditorialSearch value={busca} onChange={setBusca} placeholder="Buscar por investigação, evidência ou subcategoria..." label="Pesquisar investigações" />
+              </div>
+              <nav aria-label="Subcategorias de investigação" className="mt-5 flex flex-wrap gap-2">
+                {SUBCATEGORIAS_INVESTIGACAO.map((category) => (
+                  <Link key={category.slug} to="/investigacao-digital/$slug" params={{ slug: category.slug }} search={{ pagina: 1 }} className="rounded-full border border-[var(--glass-border)] px-3 py-1.5 text-xs text-[var(--text-secondary)] transition hover:border-[var(--primary-cyan)]/50 hover:text-white">
+                    {category.nome}
+                  </Link>
+                ))}
+              </nav>
+            </header>
+
 
             <section className="mt-12">
               <div className="mb-5 flex items-center gap-3">
@@ -138,7 +129,7 @@ function Page() {
                 <span className="h-px flex-1 bg-gradient-to-r from-[#7f1d1d]/70 to-transparent" />
               </div>
               <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {others.map((item) => (
+                {demais.map((item) => (
                   <Link
                     key={item.id}
                     to="/investigacao-digital/$slug"
