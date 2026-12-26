@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { NewsCardPequeno } from "@/components/noticias/NewsCard";
 import type { Noticia } from "@/components/noticias/dados";
