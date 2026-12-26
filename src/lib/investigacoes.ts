@@ -40,7 +40,7 @@ export const getInvestigacoes = createServerFn({ method: "GET" })
           typeof value.subcategoria === "string" ? value.subcategoria.slice(0, 80) || null : null,
         query: typeof value.query === "string" ? value.query.trim().slice(0, 100) : "",
       };
-    }
+    },
   )
   .handler(async ({ data }) => {
     const term = `%${data.query}%`;
