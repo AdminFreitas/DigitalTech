@@ -6,7 +6,6 @@ import { getArtigos } from "@/lib/artigos";
 import { getNoticias } from "@/lib/noticias";
 import { getRadarUpdates } from "@/lib/radar";
 import { getInvestigacoes } from "@/lib/investigacoes";
-import { getCategoriasComFilhas } from "@/lib/categorias";
 import Shuffle from "@/components/Shuffle";
 import { RadarHomeSection } from "@/components/radar/RadarHomeSection";
 import { ResponsiveSectionImage } from "@/components/ResponsiveSectionImage";
@@ -28,14 +27,13 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "canonical", href: "https://www.digitaltech.digital/" }],
   }),
   loader: async () => {
-    const [artigos, noticias, radar, investigacoes, categorias] = await Promise.all([
+    const [artigos, noticias, radar, investigacoes] = await Promise.all([
       getArtigos(),
       getNoticias(),
       getRadarUpdates({ data: { limit: 30, offset: 0 } }),
       getInvestigacoes({ data: { limit: 30, offset: 0 } }),
-      getCategoriasComFilhas(),
     ]);
-    return { artigos, noticias, radar, investigacoes, categorias };
+    return { artigos, noticias, radar, investigacoes };
   },
   component: Home,
 });
@@ -46,7 +44,7 @@ function dataISO(value: unknown) {
 }
 
 function Home() {
-  const { artigos, noticias, radar, investigacoes, categorias } = Route.useLoaderData();
+  const { artigos, noticias, radar, investigacoes } = Route.useLoaderData();
   const publicacoes = [
     ...artigos.map((item) => ({
       id: "artigo-" + item.id,
@@ -136,7 +134,7 @@ function Home() {
         </div>
       </section>
 
-      <div className="-mt-[var(--header-clearance)]">
+      <div className="-mt-[var(--header-clearance)] pt-3">
         {destaque ? (
           <EditorialHighlights
             label="Últimas publicações de todas as editorias"
@@ -246,18 +244,29 @@ function Home() {
 
       <NewsletterSection />
 
-      <section id="editorias" className="mx-auto max-w-7xl px-5 pt-0 pb-3 md:px-8">
-        <SectionHeading eyebrow="Explore por assunto" title="Editorias" />
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {categorias.map((category) => <div key={category.id} className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5 transition hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45"><Link to="/categorias/$categoria" params={{ categoria: category.slug }} className="block"><div className="flex items-center justify-between"><h3 className="font-display text-lg font-bold group-hover:text-[var(--primary-cyan)]">{category.nome}</h3><span className="text-xl text-[var(--primary-cyan)]">↗</span></div></Link>{category.filhos?.length ? <div className="mt-4 flex flex-wrap gap-2">{category.filhos.map((child: any) => <Link key={child.slug} to="/categorias/$categoria" params={{ categoria: child.slug }} className="rounded-full bg-white/5 px-2.5 py-1 text-[10px] text-[var(--text-secondary)] hover:bg-cyan-300/10 hover:text-cyan-100">{child.nome}</Link>)}</div> : <p className="mt-3 text-xs text-[var(--text-muted)]">Artigos e notícias desta editoria</p>}</div>)}
-        </div>
-      </section>
       <section className="mx-auto max-w-7xl px-5 pb-3 md:px-8">
-        <SectionHeading eyebrow="Mais do DigitalTech" title="Explore outras áreas" />
-        <div className="mt-3 grid gap-3 md:grid-cols-3">
-          <Link to="/servicos" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--secondary-jade)]">Soluções</p><h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Serviços DigitalTech</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Conheça os serviços e soluções digitais disponíveis.</p><span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Conhecer serviços →</span></Link>
-          <Link to="/contato" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-amber)]">Comunidade</p><h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Fale com a redação</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Envie sugestões de pauta, dúvidas ou propostas de colaboração.</p><span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Entrar em contato →</span></Link>
-        </div>
+        <Link
+          to="/contato"
+          className="group grid overflow-hidden rounded-3xl border border-[var(--glass-border)] bg-[var(--bg-card)] transition hover:border-[var(--primary-cyan)]/45 md:grid-cols-[1.05fr_.95fr]"
+        >
+          <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-10">
+            <p className="text-[10px] font-bold uppercase tracking-[.24em] text-[var(--accent-amber)]">Comunidade</p>
+            <h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl group-hover:text-[var(--primary-cyan)]">Fale com a redação</h2>
+            <p className="mt-3 max-w-xl text-sm leading-6 text-[var(--text-secondary)] md:text-base">Envie sugestões de pauta, dúvidas ou propostas de colaboração.</p>
+            <span className="mt-5 inline-flex rounded-lg border border-cyan-200/40 bg-cyan-300/10 px-4 py-2.5 text-sm font-bold text-cyan-100 transition group-hover:bg-cyan-300/20">Entrar em contato →</span>
+          </div>
+          <div className="relative min-h-[190px] overflow-hidden md:min-h-[250px]">
+            <ResponsiveSectionImage
+              alt="Análise de dados em telas de um notebook"
+              desktopSrc="/images/sections/ferramentas-digitais-original.webp"
+              mobileSrc="/images/sections/ferramentas-digitais-original.webp"
+              width={720}
+              height={404}
+              className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[var(--bg-card)] via-[var(--bg-card)]/25 to-transparent md:bg-gradient-to-l md:from-transparent md:via-[var(--bg-card)]/10 md:to-[var(--bg-card)]/20" />
+          </div>
+        </Link>
       </section>
     </main>
   );
