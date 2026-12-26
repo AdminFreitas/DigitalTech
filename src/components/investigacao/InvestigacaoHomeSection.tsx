@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 
 export function InvestigacaoHomeSection() {
   return (
-    <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
+    <section className="mx-auto max-w-7xl px-5 pb-3 md:px-8">
       <Link
         to="/investigacao-digital"
         search={{ pagina: 1 }}

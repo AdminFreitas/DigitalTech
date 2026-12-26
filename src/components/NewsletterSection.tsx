@@ -84,8 +84,8 @@ export function NewsletterSection() {
       aria-labelledby="newsletter-title"
       className="border-b border-[var(--glass-border)]"
     >
-      <div className="mx-auto max-w-6xl px-6 py-10">
-        <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+      <div className="mx-auto max-w-6xl px-6 pt-0 pb-3">
+        <div className="grid gap-3 lg:grid-cols-2 lg:items-center">
           <div>
             <h2 id="newsletter-title" className="text-2xl font-bold text-[var(--text-primary)]">
               Fique por dentro das novidades

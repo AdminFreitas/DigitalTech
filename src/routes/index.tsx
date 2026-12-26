@@ -162,13 +162,14 @@ function Home() {
 
       <InvestigacaoHomeSection />
 
-      <section className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/40 py-8 md:py-10">
+      <section className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/40 pt-0 pb-3">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionHeading eyebrow="Acompanhe o setor" title="Notícias" href="/noticias" linkLabel="Ver todas as notícias" />
         </div>
         {noticiaDestaque ? (
           <EditorialHighlights
             label="Notícias em destaque"
+            compactSpacing
             featured={{
               href: `/noticias/${noticiaDestaque.slug}`,
               title: noticiaDestaque.titulo,
@@ -189,7 +190,7 @@ function Home() {
         ) : <p className="mx-auto max-w-7xl px-5 py-8 text-sm text-[var(--text-secondary)]">Nenhuma notícia publicada no momento.</p>}
       </section>
 
-      <section className="mx-auto max-w-7xl px-5 py-8 md:px-8 md:py-10">
+      <section className="mx-auto max-w-7xl px-5 pt-0 pb-3 md:px-8">
         <Link to="/servicos" className="group grid overflow-hidden rounded-3xl border border-cyan-300/25 bg-[#0b1425] transition hover:border-cyan-300/60 md:min-h-[270px] md:grid-cols-[1.05fr_.95fr]">
           <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-10">
             <p className="text-[10px] font-bold uppercase tracking-[.24em] text-cyan-200">Soluções digitais</p>
@@ -209,6 +210,7 @@ function Home() {
         {artigosDaSecao.length ? (
           <EditorialHighlights
             label="Artigos recentes em destaque"
+            compactSpacing
             featured={{
               href: `/artigos/${artigosDaSecao[0].slug}`,
               title: artigosDaSecao[0].titulo,
@@ -229,8 +231,8 @@ function Home() {
         ) : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
       </section>
 
-      <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radarDisponivel} /></div>
-      <section className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
+      <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radarDisponivel} compactSpacing /></div>
+      <section className="mx-auto max-w-7xl px-5 pb-3 md:px-8">
         <Link to="/ferramentas" className="group grid overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] transition hover:border-violet-300/60 md:grid-cols-[1.05fr_.95fr]">
           <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-9">
             <p className="text-[10px] font-bold uppercase tracking-[.24em] text-violet-200">Utilidade e produtividade</p><h2 className="mt-3 font-display text-2xl font-extrabold text-white md:text-3xl">Ferramentas Digitais</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-white/70">Acesse utilitários para produtividade, desenvolvimento, análise e tarefas técnicas.</p><span className="mt-5 inline-flex rounded-lg border border-violet-200/40 bg-violet-300/10 px-4 py-2.5 text-sm font-bold text-violet-100 transition group-hover:bg-violet-300/20">Explorar ferramentas →</span>
@@ -244,15 +246,15 @@ function Home() {
 
       <NewsletterSection />
 
-      <section id="editorias" className="mx-auto max-w-7xl px-5 py-12 md:px-8 md:py-16">
+      <section id="editorias" className="mx-auto max-w-7xl px-5 pt-0 pb-3 md:px-8">
         <SectionHeading eyebrow="Explore por assunto" title="Editorias" />
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {categorias.map((category) => <div key={category.id} className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-5 transition hover:-translate-y-1 hover:border-[var(--primary-cyan)]/45"><Link to="/categorias/$categoria" params={{ categoria: category.slug }} className="block"><div className="flex items-center justify-between"><h3 className="font-display text-lg font-bold group-hover:text-[var(--primary-cyan)]">{category.nome}</h3><span className="text-xl text-[var(--primary-cyan)]">↗</span></div></Link>{category.filhos?.length ? <div className="mt-4 flex flex-wrap gap-2">{category.filhos.map((child: any) => <Link key={child.slug} to="/categorias/$categoria" params={{ categoria: child.slug }} className="rounded-full bg-white/5 px-2.5 py-1 text-[10px] text-[var(--text-secondary)] hover:bg-cyan-300/10 hover:text-cyan-100">{child.nome}</Link>)}</div> : <p className="mt-3 text-xs text-[var(--text-muted)]">Artigos e notícias desta editoria</p>}</div>)}
         </div>
       </section>
-      <section className="mx-auto max-w-7xl px-5 pb-16 md:px-8">
+      <section className="mx-auto max-w-7xl px-5 pb-3 md:px-8">
         <SectionHeading eyebrow="Mais do DigitalTech" title="Explore outras áreas" />
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-3 grid gap-3 md:grid-cols-3">
           <Link to="/servicos" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--secondary-jade)]">Soluções</p><h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Serviços DigitalTech</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Conheça os serviços e soluções digitais disponíveis.</p><span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Conhecer serviços →</span></Link>
           <Link to="/contato" className="group rounded-2xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-6 hover:border-[var(--primary-cyan)]/45"><p className="text-[10px] font-bold uppercase tracking-widest text-[var(--accent-amber)]">Comunidade</p><h3 className="mt-3 font-display text-xl font-bold group-hover:text-[var(--primary-cyan)]">Fale com a redação</h3><p className="mt-2 text-sm leading-6 text-[var(--text-secondary)]">Envie sugestões de pauta, dúvidas ou propostas de colaboração.</p><span className="mt-5 block text-sm font-semibold text-[var(--primary-cyan)]">Entrar em contato →</span></Link>
         </div>
