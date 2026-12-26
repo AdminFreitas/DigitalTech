@@ -51,7 +51,7 @@ export const Route = createFileRoute("/investigacao-digital/")({
 function Page() {
   const { items, hasMore, pagina } = Route.useLoaderData();
   const { busca: buscaParam = "" } = Route.useSearch();
-  const navigate = useNavigate({ from: "/investigacao-digital" });
+  const navigate = useNavigate({ from: "/investigacao-digital/" });
   const [busca, setBusca] = useState(buscaParam);
   const featured = items.find((item) => item.editoria_destaque) ?? items[0] ?? null;
   const others = items.filter((item) => item.id !== featured?.id);
