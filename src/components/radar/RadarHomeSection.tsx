@@ -3,12 +3,18 @@ import type { RadarListResult } from "@/types/radar";
 import { EditorialHighlights } from "@/components/editorial/EditorialHighlights";
 import { formatarDataRadar, rotuloClassificacao, urlImagemSegura } from "@/lib/radar-format";
 
-export function RadarHomeSection({ result, compactSpacing = false }: { result: RadarListResult; compactSpacing?: boolean }) {
+export function RadarHomeSection({
+  result,
+  compactSpacing = false,
+}: {
+  result: RadarListResult;
+  compactSpacing?: boolean;
+}) {
   const [featured, ...others] = result.ok ? result.items : [];
 
   return (
     <section className={`mx-auto max-w-7xl px-5 md:px-8 ${compactSpacing ? "pt-0 pb-3" : "py-8 md:py-10"}`}>
-      <div className="mb-2 flex flex-wrap items-end justify-between gap-4">
+      <div className={`${compactSpacing ? "mb-0" : "mb-2"} flex flex-wrap items-end justify-between gap-4`}>
         <div>
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[color:var(--primary-cyan)]">
             Tendências e sinais
