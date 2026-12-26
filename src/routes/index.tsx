@@ -89,14 +89,18 @@ function Home() {
       metaExtra: "Radar Tech",
     })),
   ].sort((a, b) => {
-    const diferenca = new Date(b.dataPublicacao).getTime() - new Date(a.dataPublicacao).getTime();
+    const diferenca = new Date(String(b.dataPublicacao)).getTime() - new Date(String(a.dataPublicacao)).getTime();
     return diferenca || b.id.localeCompare(a.id);
   });
   const [destaque, ...restantes] = publicacoes;
   const secundarios = restantes.slice(0, 3);
-  const noticiaDestaque = noticias[0];
-  const noticiasRecentes = noticias.slice(1, 3);
-  const artigosDaSecao = artigos.slice(0, 3);
+  const idsDestaques = new Set(publicacoes.slice(0, 4).map((item) => item.id));
+  const noticiasDisponiveis = noticias.filter((item) => !idsDestaques.has("noticia-" + item.id));
+  const artigosDisponiveis = artigos.filter((item) => !idsDestaques.has("artigo-" + item.id));
+  const radarDisponivel = { ...radar, items: radar.ok ? radar.items.filter((item) => !idsDestaques.has("radar-" + item.id)) : [] };
+  const noticiaDestaque = noticiasDisponiveis[0];
+  const noticiasRecentes = noticiasDisponiveis.slice(1, 3);
+  const artigosDaSecao = artigosDisponiveis.slice(0, 3);
 
   return (
     <main className="min-h-screen bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -223,7 +227,7 @@ function Home() {
         ) : <p className="mt-6 text-sm text-[var(--text-secondary)]">Ainda não há artigos recentes publicados.</p>}
       </section>
 
-      <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radar} /></div>
+      <div className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/35"><RadarHomeSection result={radarDisponivel} /></div>
       <section className="mx-auto max-w-7xl px-5 pb-10 md:px-8">
         <Link to="/ferramentas" className="group grid overflow-hidden rounded-3xl border border-violet-300/25 bg-[radial-gradient(ellipse_at_80%_0%,rgba(139,92,246,.2),transparent_45%),linear-gradient(120deg,#17142b,#0b1020)] transition hover:border-violet-300/60 md:grid-cols-[1.05fr_.95fr]">
           <div className="relative z-10 flex flex-col items-start justify-center p-7 md:p-9">
