@@ -59,3 +59,21 @@ export const getArtigosRelacionados = createServerFn({ method: "GET" })
       LIMIT 3
     `;
   });
+
+/** Seleção enxuta de artigos recentes para os destaques da página inicial. */
+export const getArtigosHome = createServerFn({ method: "GET" }).handler(async () => {
+  return sql`
+    SELECT
+      a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao,
+      a.imagem_url, a.editoria_destaque, c.nome AS categoria
+    FROM artigos a
+    JOIN categorias c ON c.id = a.categoria_id
+    WHERE a.status = 'publicado'
+      AND NOT EXISTS (
+        SELECT 1 FROM categorias p
+        WHERE p.id = c.parent_id AND p.slug = 'investigacao-digital'
+      )
+    ORDER BY a.data_publicacao DESC, a.id DESC
+    LIMIT 6
+  `;
+});

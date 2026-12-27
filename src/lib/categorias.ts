@@ -28,75 +28,74 @@ export const getSubcategorias = createServerFn({ method: "GET" })
   });
 
 export const getArtigosPorCategoria = createServerFn({ method: "GET" })
-  .validator((slug: string) => slug)
-  .handler(async ({ data: slug }) => {
-    const categoriaRows = await sql`
-      SELECT id, nome, slug, parent_id
-      FROM categorias
-      WHERE slug = ${slug} AND ativo = true
-      LIMIT 1
-    `;
-    const categoria = categoriaRows[0];
-    if (!categoria) return { categoria: null, artigos: [] };
-
-    let categoriaIds: number[] = [categoria.id];
-
-    if (categoria.parent_id === null) {
-      const filhas = await sql`
-        SELECT id FROM categorias WHERE parent_id = ${categoria.id} AND ativo = true
-          AND slug <> 'teorias-sob-investigacao'
-      `;
-      categoriaIds = [categoria.id, ...filhas.map((f) => f.id)];
-    }
-
-    const artigos = await sql`
+  .validator((input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
+    categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
+    incluirFilhas: Boolean(input.incluirFilhas),
+    offset: Number.isFinite(Number(input.offset)) ? Math.max(0, Math.trunc(Number(input.offset))) : 0,
+    query: String(input.query ?? "").trim().slice(0, 100),
+  }))
+  .handler(async ({ data }) => {
+    if (!data.categoriaId) return { artigos: [], hasMore: false };
+    const term = `%${data.query.replace(/[\\%_]/g, "\\$&")}%`;
+    const rows = await sql`
       SELECT
         a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao, a.imagem_url, a.editoria_destaque,
         c.nome AS categoria, c.slug AS categoria_slug
       FROM artigos a
       JOIN categorias c ON c.id = a.categoria_id
-      WHERE a.status = 'publicado' AND a.categoria_id = ANY(${categoriaIds})
-      ORDER BY a.data_publicacao DESC
+      WHERE a.status = 'publicado'
+        AND (
+          a.categoria_id = ${data.categoriaId}
+          OR (${data.incluirFilhas} AND c.parent_id = ${data.categoriaId})
+        )
+        AND (
+          ${data.query} = ''
+          OR a.titulo ILIKE ${term}
+          OR COALESCE(a.resumo, '') ILIKE ${term}
+          OR c.nome ILIKE ${term}
+        )
+      ORDER BY a.data_publicacao DESC, a.id DESC
+      LIMIT 13 OFFSET ${data.offset}
     `;
-
-    return { categoria, artigos };
+    return { artigos: rows.slice(0, 12), hasMore: rows.length > 12 };
   });
 
 export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
-  .validator((slug: string) => slug)
-  .handler(async ({ data: slug }) => {
-    const categoriaRows = await sql`
-      SELECT id, nome, slug, parent_id
-      FROM categorias
-      WHERE slug = ${slug} AND ativo = true
-      LIMIT 1
-    `;
-    const categoria = categoriaRows[0];
-    if (!categoria) return { categoria: null, noticias: [] };
-
-    let categoriaIds: number[] = [categoria.id];
-
-    if (categoria.parent_id === null) {
-      const filhas = await sql`
-        SELECT id FROM categorias WHERE parent_id = ${categoria.id} AND ativo = true
-      `;
-      categoriaIds = [categoria.id, ...filhas.map((f) => f.id)];
-    }
-
-    const noticias = await sql`
+  .validator((input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
+    categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
+    incluirFilhas: Boolean(input.incluirFilhas),
+    offset: Number.isFinite(Number(input.offset)) ? Math.max(0, Math.trunc(Number(input.offset))) : 0,
+    query: String(input.query ?? "").trim().slice(0, 100),
+  }))
+  .handler(async ({ data }) => {
+    if (!data.categoriaId) return { noticias: [], hasMore: false };
+    const term = `%${data.query.replace(/[\\%_]/g, "\\$&")}%`;
+    const rows = await sql`
       SELECT n.id, n.titulo, n.slug, n.resumo, n.destaque, n.fonte,
              n.data_publicacao, n.tempo_leitura,
              c.nome as categoria_nome, c.slug as categoria_slug, c.cor as categoria_cor,
              i.url as cover_image
       FROM noticias n
-      LEFT JOIN categorias c ON n.categoria_id = c.id
+      JOIN categorias c ON c.id = n.categoria_id
       LEFT JOIN imagens i ON i.noticia_id = n.id AND i.principal = true
-      WHERE n.status = 'publicado' AND n.categoria_id = ANY(${categoriaIds})
-      ORDER BY n.data_publicacao DESC
+      WHERE n.status = 'publicado'
+        AND (
+          n.categoria_id = ${data.categoriaId}
+          OR (${data.incluirFilhas} AND c.parent_id = ${data.categoriaId})
+        )
+        AND (
+          ${data.query} = ''
+          OR n.titulo ILIKE ${term}
+          OR COALESCE(n.resumo, '') ILIKE ${term}
+          OR COALESCE(n.fonte, '') ILIKE ${term}
+          OR c.nome ILIKE ${term}
+        )
+      ORDER BY n.data_publicacao DESC, n.id DESC
+      LIMIT 13 OFFSET ${data.offset}
     `;
-
-    return { categoria, noticias };
+    return { noticias: rows.slice(0, 12), hasMore: rows.length > 12 };
   });
+
 export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(async () => {
   const raizes = await sql`
     SELECT id, nome, slug, cor
