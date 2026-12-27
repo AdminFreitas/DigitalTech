@@ -39,12 +39,8 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
     (input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
       categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
       incluirFilhas: Boolean(input.incluirFilhas),
-      offset: Number.isFinite(Number(input.offset))
-        ? Math.max(0, Math.trunc(Number(input.offset)))
-        : 0,
-      query: String(input.query ?? "")
-        .trim()
-        .slice(0, 100),
+      offset: normalizeCategoryOffset(input.offset),
+      query: normalizeCategoryQuery(input.query),
     }),
   )
   .handler(async ({ data }) => {
@@ -79,17 +75,13 @@ export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
     (input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
       categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
       incluirFilhas: Boolean(input.incluirFilhas),
-      offset: Number.isFinite(Number(input.offset))
-        ? Math.max(0, Math.trunc(Number(input.offset)))
-        : 0,
-      query: String(input.query ?? "")
-        .trim()
-        .slice(0, 100),
+      offset: normalizeCategoryOffset(input.offset),
+      query: normalizeCategoryQuery(input.query),
     }),
   )
   .handler(async ({ data }) => {
     if (!data.categoriaId) return { noticias: [], hasMore: false };
-    const term = `%${data.query.replace(/[\\%_]/g, "\\$&")}%`;
+    const term = buildCategoryLikePattern(data.query);
     const rows = await sql`
       SELECT n.id, n.titulo, n.slug, n.resumo, n.destaque, n.fonte,
              n.data_publicacao, n.tempo_leitura,
