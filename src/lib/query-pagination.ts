@@ -7,7 +7,9 @@ export function normalizeCategoryOffset(value: unknown): number {
 }
 
 export function normalizeCategoryQuery(value: unknown): string {
-  return String(value ?? "").trim().slice(0, 100);
+  return String(value ?? "")
+    .trim()
+    .slice(0, 100);
 }
 
 export function buildCategoryLikePattern(query: string): string {
