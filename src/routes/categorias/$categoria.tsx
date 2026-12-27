@@ -26,7 +26,7 @@ export const Route = createFileRoute("/categorias/$categoria")({
         ? getSubcategorias({ data: categoria.id })
         : Promise.resolve([]),
       getArtigosPorCategoria({
-        data: { categoriaId: categoriaAtual.id, incluirFilhas: categoriaAtual.parent_id === null, offset: 0 },
+        data: { categoriaId: categoria.id, incluirFilhas: categoria.parent_id === null, offset: 0 },
       }),
     ]);
 
@@ -119,7 +119,7 @@ function CategoriaPage() {
               query: busca,
             },
           });
-          if (atual !== requisicao.current) return;
+          if (!live || atual !== requisicao.current) return;
           setNoticias(resultado.noticias);
           setHasMore(resultado.hasMore);
         }
@@ -142,8 +142,8 @@ function CategoriaPage() {
       if (aba === "artigos") {
         const resultado = await getArtigosPorCategoria({
           data: {
-            categoriaId: categoriaAtual.id,
-            incluirFilhas: categoriaAtual.parent_id === null,
+            categoriaId: categoria.id,
+            incluirFilhas: categoria.parent_id === null,
             offset: artigos.length,
             query: busca,
           },
@@ -154,8 +154,8 @@ function CategoriaPage() {
       } else {
         const resultado = await getNoticiasPorCategoria({
           data: {
-            categoriaId: categoriaAtual.id,
-            incluirFilhas: categoriaAtual.parent_id === null,
+            categoriaId: categoria.id,
+            incluirFilhas: categoria.parent_id === null,
             offset: noticias.length,
             query: busca,
           },
