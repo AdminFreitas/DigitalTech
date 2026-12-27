@@ -1,5 +1,12 @@
 import { createServerFn } from "@tanstack/react-start";
 import { sql } from "./db";
+import {
+  buildCategoryLikePattern,
+  CATEGORY_FETCH_SIZE,
+  normalizeCategoryOffset,
+  normalizeCategoryQuery,
+  splitCategoryPage,
+} from "./query-pagination";
 
 export const getCategoriaPorSlug = createServerFn({ method: "GET" })
   .validator((slug: string) => slug)
@@ -42,7 +49,7 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
   )
   .handler(async ({ data }) => {
     if (!data.categoriaId) return { artigos: [], hasMore: false };
-    const term = `%${data.query.replace(/[\\%_]/g, "\\$&")}%`;
+    const term = buildCategoryLikePattern(data.query);
     const rows = await sql`
       SELECT
         a.id, a.titulo, a.slug, a.resumo, a.tempo_leitura, a.data_publicacao, a.imagem_url, a.editoria_destaque,
@@ -61,9 +68,10 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
           OR c.nome ILIKE ${term}
         )
       ORDER BY a.data_publicacao DESC, a.id DESC
-      LIMIT 13 OFFSET ${data.offset}
+      LIMIT ${CATEGORY_FETCH_SIZE} OFFSET ${data.offset}
     `;
-    return { artigos: rows.slice(0, 12), hasMore: rows.length > 12 };
+    const page = splitCategoryPage(rows);
+    return { artigos: page.items, hasMore: page.hasMore };
   });
 
 export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
@@ -103,9 +111,10 @@ export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
           OR c.nome ILIKE ${term}
         )
       ORDER BY n.data_publicacao DESC, n.id DESC
-      LIMIT 13 OFFSET ${data.offset}
+      LIMIT ${CATEGORY_FETCH_SIZE} OFFSET ${data.offset}
     `;
-    return { noticias: rows.slice(0, 12), hasMore: rows.length > 12 };
+    const page = splitCategoryPage(rows);
+    return { noticias: page.items, hasMore: page.hasMore };
   });
 
 export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(async () => {

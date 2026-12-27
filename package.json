@@ -12,7 +12,8 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:queries": "node --experimental-strip-types --test tests/query-pagination.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
