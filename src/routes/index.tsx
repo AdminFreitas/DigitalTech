@@ -1,4 +1,4 @@
-/* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
+/* eslint-disable prettier/prettier */
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { formatarData } from "@/lib/content";

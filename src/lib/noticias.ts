@@ -36,12 +36,13 @@ export const getNoticiaPorSlug = createServerFn({ method: "GET" })
     `;
     return rows[0] ?? null;
   });
-  
+
 /** Seleção enxuta de notícias recentes para os destaques da página inicial. */
 export const getNoticiasHome = createServerFn({ method: "GET" }).handler(async () => {
   return sql`
-    SELECT n.id, n.titulo, n.slug, n.resumo, n.destaque, n.fonte,
-           n.data_publicacao, n.tempo_leitura,
+    SELECT
+      n.id, n.titulo, n.slug, n.resumo, n.destaque, n.fonte,
+      n.data_publicacao, n.tempo_leitura,
            c.nome as categoria_nome, c.slug as categoria_slug,
            i.url as cover_image
     FROM noticias n

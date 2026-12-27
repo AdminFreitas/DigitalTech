@@ -28,12 +28,18 @@ export const getSubcategorias = createServerFn({ method: "GET" })
   });
 
 export const getArtigosPorCategoria = createServerFn({ method: "GET" })
-  .validator((input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
-    categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
-    incluirFilhas: Boolean(input.incluirFilhas),
-    offset: Number.isFinite(Number(input.offset)) ? Math.max(0, Math.trunc(Number(input.offset))) : 0,
-    query: String(input.query ?? "").trim().slice(0, 100),
-  }))
+  .validator(
+    (input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
+      categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
+      incluirFilhas: Boolean(input.incluirFilhas),
+      offset: Number.isFinite(Number(input.offset))
+        ? Math.max(0, Math.trunc(Number(input.offset)))
+        : 0,
+      query: String(input.query ?? "")
+        .trim()
+        .slice(0, 100),
+    }),
+  )
   .handler(async ({ data }) => {
     if (!data.categoriaId) return { artigos: [], hasMore: false };
     const term = `%${data.query.replace(/[\\%_]/g, "\\$&")}%`;
@@ -61,12 +67,18 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
   });
 
 export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
-  .validator((input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
-    categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
-    incluirFilhas: Boolean(input.incluirFilhas),
-    offset: Number.isFinite(Number(input.offset)) ? Math.max(0, Math.trunc(Number(input.offset))) : 0,
-    query: String(input.query ?? "").trim().slice(0, 100),
-  }))
+  .validator(
+    (input: { categoriaId: number; incluirFilhas?: boolean; offset?: number; query?: string }) => ({
+      categoriaId: Math.max(0, Math.trunc(Number(input.categoriaId) || 0)),
+      incluirFilhas: Boolean(input.incluirFilhas),
+      offset: Number.isFinite(Number(input.offset))
+        ? Math.max(0, Math.trunc(Number(input.offset)))
+        : 0,
+      query: String(input.query ?? "")
+        .trim()
+        .slice(0, 100),
+    }),
+  )
   .handler(async ({ data }) => {
     if (!data.categoriaId) return { noticias: [], hasMore: false };
     const term = `%${data.query.replace(/[\\%_]/g, "\\$&")}%`;

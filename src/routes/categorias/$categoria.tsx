@@ -26,7 +26,7 @@ export const Route = createFileRoute("/categorias/$categoria")({
         ? getSubcategorias({ data: categoria.id })
         : Promise.resolve([]),
       getArtigosPorCategoria({
-        data: { categoriaId: categoria.id, incluirFilhas: categoria.parent_id === null, offset: 0 },
+        data: { categoriaId: categoriaAtual.id, incluirFilhas: categoriaAtual.parent_id === null, offset: 0 },
       }),
     ]);
 
@@ -85,13 +85,15 @@ function CategoriaPage() {
   const requisicao = useRef(0);
 
   useEffect(() => {
-    if (!categoria) return;
+    const categoriaAtual = categoria;
+    if (!categoriaAtual) return;
     if (primeiraExecucao.current) {
       primeiraExecucao.current = false;
       return;
     }
 
     const atual = ++requisicao.current;
+    let live = true;
     setHasMore(false);
     const timer = window.setTimeout(async () => {
       setCarregando(true);
@@ -99,20 +101,20 @@ function CategoriaPage() {
         if (aba === "artigos") {
           const resultado = await getArtigosPorCategoria({
             data: {
-              categoriaId: categoria.id,
-              incluirFilhas: categoria.parent_id === null,
+              categoriaId: categoriaAtual.id,
+              incluirFilhas: categoriaAtual.parent_id === null,
               offset: 0,
               query: busca,
             },
           });
-          if (atual !== requisicao.current) return;
+          if (!live || atual !== requisicao.current) return;
           setArtigos(resultado.artigos);
           setHasMore(resultado.hasMore);
         } else {
           const resultado = await getNoticiasPorCategoria({
             data: {
-              categoriaId: categoria.id,
-              incluirFilhas: categoria.parent_id === null,
+              categoriaId: categoriaAtual.id,
+              incluirFilhas: categoriaAtual.parent_id === null,
               offset: 0,
               query: busca,
             },
@@ -122,15 +124,15 @@ function CategoriaPage() {
           setHasMore(resultado.hasMore);
         }
       } finally {
-        if (atual === requisicao.current) setCarregando(false);
+        if (live && atual === requisicao.current) setCarregando(false);
       }
     }, busca ? 300 : 0);
 
     return () => {
+      live = false;
       window.clearTimeout(timer);
-      requisicao.current++;
     };
-  }, [aba, busca, categoria?.id, categoria?.parent_id]);
+  }, [aba, busca, categoria]);
 
   async function carregarMais() {
     if (!categoria || carregando || !hasMore) return;
@@ -140,8 +142,8 @@ function CategoriaPage() {
       if (aba === "artigos") {
         const resultado = await getArtigosPorCategoria({
           data: {
-            categoriaId: categoria.id,
-            incluirFilhas: categoria.parent_id === null,
+            categoriaId: categoriaAtual.id,
+            incluirFilhas: categoriaAtual.parent_id === null,
             offset: artigos.length,
             query: busca,
           },
@@ -152,8 +154,8 @@ function CategoriaPage() {
       } else {
         const resultado = await getNoticiasPorCategoria({
           data: {
-            categoriaId: categoria.id,
-            incluirFilhas: categoria.parent_id === null,
+            categoriaId: categoriaAtual.id,
+            incluirFilhas: categoriaAtual.parent_id === null,
             offset: noticias.length,
             query: busca,
           },
