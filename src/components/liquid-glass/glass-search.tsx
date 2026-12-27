@@ -295,24 +295,36 @@ export function GlassSearch({
   useEffect(() => {
     if (!active) {
       setRemote({})
+      setWaiting(0)
       return
     }
     const asked = layersRef.current.filter((l) => l.search && (!layer || l.value === layer))
-    if (!asked.length) return
+    if (query.trim().length < 2 || !asked.length) {
+      setRemote({})
+      setWaiting(0)
+      return
+    }
+
     const abort = new AbortController()
     let live = true
-    setWaiting(asked.length)
-    for (const l of asked) {
-      Promise.resolve()
-        .then(() => l.search!(query, abort.signal))
-        .then(
-          (items) => live && setRemote((before) => ({ ...before, [l.value]: items })),
-          () => {},
-        )
-        .finally(() => live && setWaiting((n) => n - 1))
-    }
+    setRemote({})
+    const timeout = setTimeout(() => {
+      if (!live) return
+      setWaiting(asked.length)
+      for (const l of asked) {
+        Promise.resolve()
+          .then(() => l.search!(query, abort.signal))
+          .then(
+            (items) => live && setRemote((before) => ({ ...before, [l.value]: items })),
+            () => {},
+          )
+          .finally(() => live && setWaiting((n) => n - 1))
+      }
+    }, 350)
+
     return () => {
       live = false
+      clearTimeout(timeout)
       abort.abort()
       setWaiting(0)
     }

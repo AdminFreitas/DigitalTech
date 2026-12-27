@@ -1,7 +1,7 @@
 /* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
 
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { formatarData } from "@/lib/content";
 import {
   getCategoriaPorSlug,
@@ -18,22 +18,24 @@ export const Route = createFileRoute("/categorias/$categoria")({
 
     const categoria = await getCategoriaPorSlug({ data: params.categoria });
     if (!categoria) {
-      return { categoria: null, subcategorias: [], artigos: [], noticias: [] };
+      return { categoria: null, subcategorias: [], artigos: [], artigosHasMore: false, noticias: [] };
     }
 
-    const [subcategorias, artigosResult, noticiasResult] = await Promise.all([
+    const [subcategorias, artigosResult] = await Promise.all([
       categoria.parent_id === null
         ? getSubcategorias({ data: categoria.id })
         : Promise.resolve([]),
-      getArtigosPorCategoria({ data: params.categoria }),
-      getNoticiasPorCategoria({ data: params.categoria }),
+      getArtigosPorCategoria({
+        data: { categoriaId: categoria.id, incluirFilhas: categoria.parent_id === null, offset: 0 },
+      }),
     ]);
 
     return {
       categoria,
       subcategorias,
       artigos: artigosResult.artigos,
-      noticias: noticiasResult.noticias,
+      artigosHasMore: artigosResult.hasMore,
+      noticias: [],
     };
   },
   head: ({ loaderData }) => {
@@ -67,9 +69,105 @@ export const Route = createFileRoute("/categorias/$categoria")({
 });
 
 function CategoriaPage() {
-  const { categoria, subcategorias, artigos, noticias } = Route.useLoaderData();
+  const {
+    categoria,
+    subcategorias,
+    artigos: artigosIniciais,
+    artigosHasMore: artigosIniciaisHasMore,
+  } = Route.useLoaderData();
   const [aba, setAba] = useState<"artigos" | "noticias">("artigos");
+  const [artigos, setArtigos] = useState(artigosIniciais);
+  const [noticias, setNoticias] = useState<any[]>([]);
+  const [hasMore, setHasMore] = useState(artigosIniciaisHasMore);
+  const [carregando, setCarregando] = useState(false);
   const [busca, setBusca] = useState("");
+  const primeiraExecucao = useRef(true);
+  const requisicao = useRef(0);
+
+  useEffect(() => {
+    const categoriaAtual = categoria;
+    if (!categoriaAtual) return;
+    if (primeiraExecucao.current) {
+      primeiraExecucao.current = false;
+      return;
+    }
+
+    const atual = ++requisicao.current;
+    let live = true;
+    setHasMore(false);
+    const timer = window.setTimeout(async () => {
+      setCarregando(true);
+      try {
+        if (aba === "artigos") {
+          const resultado = await getArtigosPorCategoria({
+            data: {
+              categoriaId: categoriaAtual.id,
+              incluirFilhas: categoriaAtual.parent_id === null,
+              offset: 0,
+              query: busca,
+            },
+          });
+          if (!live || atual !== requisicao.current) return;
+          setArtigos(resultado.artigos);
+          setHasMore(resultado.hasMore);
+        } else {
+          const resultado = await getNoticiasPorCategoria({
+            data: {
+              categoriaId: categoriaAtual.id,
+              incluirFilhas: categoriaAtual.parent_id === null,
+              offset: 0,
+              query: busca,
+            },
+          });
+          if (!live || atual !== requisicao.current) return;
+          setNoticias(resultado.noticias);
+          setHasMore(resultado.hasMore);
+        }
+      } finally {
+        if (live && atual === requisicao.current) setCarregando(false);
+      }
+    }, busca ? 300 : 0);
+
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [aba, busca, categoria]);
+
+  async function carregarMais() {
+    if (!categoria || carregando || !hasMore) return;
+    const atual = ++requisicao.current;
+    setCarregando(true);
+    try {
+      if (aba === "artigos") {
+        const resultado = await getArtigosPorCategoria({
+          data: {
+            categoriaId: categoria.id,
+            incluirFilhas: categoria.parent_id === null,
+            offset: artigos.length,
+            query: busca,
+          },
+        });
+        if (atual !== requisicao.current) return;
+        setArtigos((atuais) => [...atuais, ...resultado.artigos]);
+        setHasMore(resultado.hasMore);
+      } else {
+        const resultado = await getNoticiasPorCategoria({
+          data: {
+            categoriaId: categoria.id,
+            incluirFilhas: categoria.parent_id === null,
+            offset: noticias.length,
+            query: busca,
+          },
+        });
+        if (atual !== requisicao.current) return;
+        setNoticias((atuais) => [...atuais, ...resultado.noticias]);
+        setHasMore(resultado.hasMore);
+      }
+    } finally {
+      if (atual === requisicao.current) setCarregando(false);
+    }
+  }
 
   if (!categoria) {
     return (
@@ -205,7 +303,7 @@ function CategoriaPage() {
                   : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
-              Artigos ({artigos.length})
+              Artigos
             </button>
             <button
               onClick={() => setAba("noticias")}
@@ -215,7 +313,7 @@ function CategoriaPage() {
                   : "border-transparent text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               }`}
             >
-              Notícias ({noticias.length})
+              Notícias
             </button>
           </div>
         </header>
@@ -232,7 +330,9 @@ function CategoriaPage() {
             </div>
             <span className="text-xs text-[var(--text-muted)]">{demais.length} publicação(ões)</span>
           </div>
-          {demais.length === 0 ? (
+          {carregando && demais.length === 0 ? (
+            <p className="py-8 text-[15px] text-[var(--text-secondary)]">Carregando publicações...</p>
+          ) : demais.length === 0 ? (
             <p className="py-8 text-[15px] text-[var(--text-secondary)]">
               {filtrados.length === 0
                 ? `Nenhum conteúdo encontrado em ${categoria.nome}.`
@@ -277,6 +377,18 @@ function CategoriaPage() {
               ))}
             </div>
           )}
+          {hasMore ? (
+            <div className="mt-5 flex justify-center">
+              <button
+                type="button"
+                onClick={carregarMais}
+                disabled={carregando}
+                className="rounded-xl border border-[var(--glass-border)] px-5 py-2.5 text-sm font-semibold text-[var(--text-primary)] transition hover:border-[var(--primary-cyan)]/60 disabled:cursor-wait disabled:opacity-50"
+              >
+                {carregando ? "Carregando..." : "Carregar mais publicações"}
+              </button>
+            </div>
+          ) : null}
         </section>
       </div>
     </main>

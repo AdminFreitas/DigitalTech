@@ -1,9 +1,9 @@
-/* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
+/* eslint-disable prettier/prettier */
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { formatarData } from "@/lib/content";
-import { getArtigos } from "@/lib/artigos";
-import { getNoticias } from "@/lib/noticias";
+import { getArtigosHome } from "@/lib/artigos";
+import { getNoticiasHome } from "@/lib/noticias";
 import { getRadarUpdates } from "@/lib/radar";
 import { getInvestigacoes } from "@/lib/investigacoes";
 import Shuffle from "@/components/Shuffle";
@@ -28,10 +28,10 @@ export const Route = createFileRoute("/")({
   }),
   loader: async () => {
     const [artigos, noticias, radar, investigacoes] = await Promise.all([
-      getArtigos(),
-      getNoticias(),
-      getRadarUpdates({ data: { limit: 30, offset: 0 } }),
-      getInvestigacoes({ data: { limit: 30, offset: 0 } }),
+      getArtigosHome(),
+      getNoticiasHome(),
+      getRadarUpdates({ data: { limit: 6, offset: 0 } }),
+      getInvestigacoes({ data: { limit: 6, offset: 0 } }),
     ]);
     return { artigos, noticias, radar, investigacoes };
   },
