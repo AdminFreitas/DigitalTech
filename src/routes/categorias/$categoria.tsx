@@ -92,6 +92,7 @@ function CategoriaPage() {
     }
 
     const atual = ++requisicao.current;
+    setHasMore(false);
     const timer = window.setTimeout(async () => {
       setCarregando(true);
       try {
