@@ -18,7 +18,12 @@ export const getNoticias = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const getCategorias = createServerFn({ method: "GET" }).handler(async () => {
-  const rows = await sql`SELECT id, nome, slug, cor FROM categorias WHERE ativo = true ORDER BY nome`;
+  const rows = await sql`
+    SELECT id, nome, slug, cor
+    FROM categorias
+    WHERE ativo = true
+    ORDER BY nome
+  `;
   return rows;
 });
 
@@ -43,8 +48,8 @@ export const getNoticiasHome = createServerFn({ method: "GET" }).handler(async (
     SELECT
       n.id, n.titulo, n.slug, n.resumo, n.destaque, n.fonte,
       n.data_publicacao, n.tempo_leitura,
-           c.nome as categoria_nome, c.slug as categoria_slug,
-           i.url as cover_image
+      c.nome as categoria_nome, c.slug as categoria_slug,
+      i.url as cover_image
     FROM noticias n
     LEFT JOIN categorias c ON n.categoria_id = c.id
     LEFT JOIN imagens i ON i.noticia_id = n.id AND i.principal = true
