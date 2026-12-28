@@ -89,13 +89,18 @@ export function getContentSnapshot(): ContentSnapshot {
 }
 
 export function hasContentSnapshot(): boolean {
+  const investigationCount = snapshot.articles.filter(
+    (item) => item.categoria_pai_slug === "investigacao-digital",
+  ).length;
+  const regularArticleCount = snapshot.articles.length - investigationCount;
+
   return Boolean(
     snapshot.generatedAt &&
-    snapshot.articles.length +
-      snapshot.news.length +
-      snapshot.categories.length +
-      snapshot.radar.length >
-      0,
+      regularArticleCount > 0 &&
+      snapshot.news.length > 0 &&
+      snapshot.categories.length > 0 &&
+      snapshot.radar.length > 0 &&
+      investigationCount > 0,
   );
 }
 
