@@ -98,3 +98,43 @@ async function assertSnapshotPreserved(databaseError) {
     await rm(directory, { recursive: true, force: true });
   }
 }
+
+test("rejeita snapshot sem Radar ou sem investigações publicadas e preserva a versão anterior", async () => {
+  const directory = await mkdtemp(join(tmpdir(), "digitaltech-snapshot-incomplete-"));
+  const snapshotPath = join(directory, "content-snapshot.json");
+  const previous = {
+    schemaVersion: 1,
+    generatedAt: "2026-12-27T12:00:00.000Z",
+    articles: [{ slug: "artigo-existente" }],
+    news: [{ slug: "noticia-existente" }],
+    categories: [{ slug: "tecnologia" }],
+    radar: [{ id: "1" }],
+  };
+  const previousContent = JSON.stringify(previous, null, 2) + "\\n";
+  await writeFile(snapshotPath, previousContent, "utf8");
+
+  const sqlClient = async (strings) => {
+    const query = strings.join("");
+    if (query.includes("FROM artigos a")) {
+      return [{ id: 163, categoria_pai_slug: "investigacao-digital" }];
+    }
+    if (query.includes("FROM noticias n")) return [{ id: 358 }];
+    if (query.includes("FROM categorias")) return [{ id: 1 }];
+    if (query.includes("FROM radar_updates")) return [];
+    throw new Error("Consulta SQL não reconhecida no teste.");
+  };
+
+  try {
+    await assert.rejects(
+      refreshSnapshot({
+        databaseUrl: "postgresql://ci:ci@127.0.0.1:5432/digitaltech",
+        snapshotPath,
+        sqlClient,
+      }),
+      /conjunto editorial incompleto/,
+    );
+    assert.equal(await readFile(snapshotPath, "utf8"), previousContent);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
