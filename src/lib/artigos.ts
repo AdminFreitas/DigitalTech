@@ -46,7 +46,7 @@ function artigoMarkdownPorSlug(slug: string) {
     categoria_slug: item.category
       .toLocaleLowerCase("pt-BR")
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-")
       .replace(/^-|-$/g, ""),
     categoria_pai: null,
@@ -75,7 +75,7 @@ function artigosMarkdown() {
       categoria_slug: item.category
         .toLocaleLowerCase("pt-BR")
         .normalize("NFD")
-        .replace(/[\\u0300-\\u036f]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, ""),
     }));
@@ -135,7 +135,7 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
         categoria_slug: markdownArticle.category
           .toLocaleLowerCase("pt-BR")
           .normalize("NFD")
-          .replace(/[\\u0300-\\u036f]/g, "")
+          .replace(/[\u0300-\u036f]/g, "")
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, ""),
         categoria_pai: null,
@@ -185,7 +185,7 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
         categoria_slug: markdownArticle.category
           .toLocaleLowerCase("pt-BR")
           .normalize("NFD")
-          .replace(/[\\u0300-\\u036f]/g, "")
+          .replace(/[\u0300-\u036f]/g, "")
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, ""),
         categoria_pai: null,

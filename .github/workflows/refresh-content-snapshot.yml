@@ -51,11 +51,12 @@ jobs:
             src/lib/db.ts src/lib/content.ts src/lib/content-snapshot.ts \
             src/lib/artigos.ts src/lib/noticias.ts src/lib/categorias.ts \
             src/lib/investigacoes.ts src/lib/radar.ts src/lib/pesquisa.ts \
+            'src/routes/sitemap[.]xml.ts' \
             scripts/refresh-content-snapshot.mjs tests/content-snapshot.test.mjs
           if ! git diff --quiet; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add .github/workflows/lint.yml .github/workflows/refresh-content-snapshot.yml package.json tsconfig.json src/data/content-snapshot.json src/lib/db.ts src/lib/content.ts src/lib/content-snapshot.ts src/lib/artigos.ts src/lib/noticias.ts src/lib/categorias.ts src/lib/investigacoes.ts src/lib/radar.ts src/lib/pesquisa.ts scripts/refresh-content-snapshot.mjs tests/content-snapshot.test.mjs
+            git add .github/workflows/lint.yml .github/workflows/refresh-content-snapshot.yml package.json tsconfig.json src/data/content-snapshot.json src/lib/db.ts src/lib/content.ts src/lib/content-snapshot.ts src/lib/artigos.ts src/lib/noticias.ts src/lib/categorias.ts src/lib/investigacoes.ts src/lib/radar.ts src/lib/pesquisa.ts 'src/routes/sitemap[.]xml.ts' scripts/refresh-content-snapshot.mjs tests/content-snapshot.test.mjs
             git commit -m "Formata implementação do fallback persistente"
             git push origin "HEAD:${TARGET_BRANCH}"
           fi
