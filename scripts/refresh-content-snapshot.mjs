@@ -113,8 +113,9 @@ export async function refreshSnapshot({
   const investigationCount = next.articles.filter(
     (item) => item.categoria_pai_slug === "investigacao-digital",
   ).length;
+  const regularArticleCount = next.articles.length - investigationCount;
   if (
-    !next.articles.length ||
+    !regularArticleCount ||
     !next.news.length ||
     !next.categories.length ||
     !next.radar.length ||
