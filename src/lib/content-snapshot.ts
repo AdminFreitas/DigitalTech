@@ -142,11 +142,7 @@ export function isCompleteContentSnapshot(value: unknown): value is ContentSnaps
       hasDate(item, "data_publicacao"),
   );
   const validCategories = candidate.categories.filter(
-    (item) =>
-      item &&
-      item.id != null &&
-      hasText(item, "nome") &&
-      hasText(item, "slug"),
+    (item) => item && item.id != null && hasText(item, "nome") && hasText(item, "slug"),
   );
   const validRadar = candidate.radar.filter(
     (item) =>
