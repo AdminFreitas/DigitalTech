@@ -5,7 +5,6 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SNAPSHOT_PATH = resolve(ROOT, "src/data/content-snapshot.json");
-const TEMP_PATH = SNAPSHOT_PATH + ".tmp";
 const MAX_SNAPSHOT_BYTES = 20 * 1024 * 1024;
 
 export function isValidSnapshot(value) {
@@ -104,13 +103,14 @@ export async function buildSnapshot(sql) {
 export async function refreshSnapshot({
   databaseUrl = process.env.DATABASE_URL,
   snapshotPath = SNAPSHOT_PATH,
+  sqlClient,
 } = {}) {
   if (!databaseUrl) {
     throw new Error("DATABASE_URL não está configurada; o snapshot anterior foi preservado.");
   }
 
-  const sql = neon(databaseUrl);
-  const next = await buildSnapshot(sql);
+  const client = sqlClient ?? neon(databaseUrl);
+  const next = await buildSnapshot(client);
 
   if (!next.articles.length || !next.news.length || !next.categories.length) {
     throw new Error("Consulta retornou conjunto editorial incompleto; snapshot anterior preservado.");
