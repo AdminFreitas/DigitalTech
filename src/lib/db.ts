@@ -1,10 +1,11 @@
 import { neon } from "@neondatabase/serverless";
 
-if (!process.env.DATABASE_URL) {
-  throw new Error("DATABASE_URL nao encontrada no .env");
-}
-
-const rawSql = neon(process.env.DATABASE_URL);
+// A ausência de DATABASE_URL não pode impedir a inicialização do servidor.
+// As funções de conteúdo tratam a falha da consulta e recorrem ao snapshot versionado.
+const rawSql = neon(
+  process.env.DATABASE_URL ??
+    "postgresql://missing:missing@127.0.0.1:5432/digitaltech_unconfigured",
+);
 
 type CacheEntry = {
   expiresAt: number;
@@ -16,8 +17,6 @@ const inFlight = new Map<string, Promise<unknown>>();
 const READ_CACHE_TTL_MS = 300_000;
 const MAX_CACHE_ENTRIES = 256;
 
-// Cacheia somente SELECTs determinísticos. Consultas com lock, relógio,
-// sequência, aleatoriedade ou funções de estado sempre vão direto ao Neon.
 const NON_CACHEABLE_SQL =
   /\b(for\s+(?:update|share)|nextval|currval|setval|now\s*\(|clock_timestamp|statement_timestamp|transaction_timestamp|random\s*\(|pg_advisory|txid_current)\b/i;
 
@@ -44,9 +43,7 @@ export const sql = new Proxy(rawSql, {
 
     const now = Date.now();
     const cached = resultCache.get(key);
-    if (cached && cached.expiresAt > now) {
-      return Promise.resolve(cached.value);
-    }
+    if (cached && cached.expiresAt > now) return Promise.resolve(cached.value);
     if (cached) resultCache.delete(key);
 
     const pending = inFlight.get(key);
@@ -55,25 +52,17 @@ export const sql = new Proxy(rawSql, {
     const request = Promise.resolve(Reflect.apply(target, thisArg, args))
       .then((value: unknown) => {
         const savedAt = Date.now();
-
         for (const [entryKey, entry] of resultCache) {
           if (entry.expiresAt <= savedAt) resultCache.delete(entryKey);
         }
-
         if (resultCache.size >= MAX_CACHE_ENTRIES) {
           const oldestKey = resultCache.keys().next().value;
           if (typeof oldestKey === "string") resultCache.delete(oldestKey);
         }
-
-        resultCache.set(key, {
-          expiresAt: savedAt + READ_CACHE_TTL_MS,
-          value,
-        });
+        resultCache.set(key, { expiresAt: savedAt + READ_CACHE_TTL_MS, value });
         return value;
       })
-      .finally(() => {
-        inFlight.delete(key);
-      });
+      .finally(() => inFlight.delete(key));
 
     inFlight.set(key, request);
     return request;
