@@ -104,19 +104,72 @@ export function isCompleteContentSnapshot(value: unknown): value is ContentSnaps
     return false;
   }
 
-  const investigations = candidate.articles.filter(
-    (item) => item?.categoria_pai_slug === "investigacao-digital",
+  const hasText = (item: unknown, key: string) => {
+    if (!item || typeof item !== "object") return false;
+    const value = (item as Record<string, unknown>)[key];
+    return typeof value === "string" && value.trim().length > 0;
+  };
+  const hasDate = (item: unknown, key: string) => {
+    if (!item || typeof item !== "object") return false;
+    const value = (item as Record<string, unknown>)[key];
+    return (
+      (typeof value === "string" || value instanceof Date) &&
+      !Number.isNaN(Date.parse(value))
+    );
+  };
+
+  const validArticles = candidate.articles.filter(
+    (item) =>
+      item &&
+      item.id != null &&
+      hasText(item, "titulo") &&
+      hasText(item, "slug") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_publicacao") &&
+      item.categoria_id != null &&
+      hasText(item, "categoria") &&
+      hasText(item, "categoria_slug") &&
+      (item.categoria_pai_slug == null || typeof item.categoria_pai_slug === "string"),
   );
-  const regularArticles = candidate.articles.filter(
-    (item) => item?.categoria_pai_slug !== "investigacao-digital",
+  const validNews = candidate.news.filter(
+    (item) =>
+      item &&
+      item.id != null &&
+      hasText(item, "titulo") &&
+      hasText(item, "slug") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_publicacao"),
   );
+  const validCategories = candidate.categories.filter(
+    (item) =>
+      item &&
+      item.id != null &&
+      hasText(item, "nome") &&
+      hasText(item, "slug"),
+  );
+  const validRadar = candidate.radar.filter(
+    (item) =>
+      item &&
+      hasText(item, "id") &&
+      hasText(item, "title") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_atualizacao"),
+  );
+  const investigations = validArticles.filter(
+    (item) => item.categoria_pai_slug === "investigacao-digital",
+  );
+  const regularArticles = validArticles.length - investigations.length;
 
   return (
-    regularArticles.length > 0 &&
+    validArticles.length === candidate.articles.length &&
+    validNews.length === candidate.news.length &&
+    validCategories.length === candidate.categories.length &&
+    validRadar.length === candidate.radar.length &&
+    regularArticles > 0 &&
     investigations.length > 0 &&
-    candidate.news.length > 0 &&
-    candidate.categories.length > 0 &&
-    candidate.radar.length > 0
+    validNews.length > 0 &&
+    validCategories.length > 0 &&
+    validRadar.length > 0
   );
 }
 
