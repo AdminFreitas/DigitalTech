@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Test persistent content snapshot
+        run: npm run test:snapshot
+
       - name: Build application
         run: npm run build
 

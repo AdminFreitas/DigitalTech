@@ -2,6 +2,13 @@ import { createServerFn } from "@tanstack/react-start";
 import { sql } from "@/lib/db";
 import { listarArtigosParaBusca } from "@/lib/content";
 import { FERRAMENTAS } from "@/lib/ferramentas-lista";
+import {
+  getSnapshotArticles,
+  getSnapshotNews,
+  getSnapshotRadar,
+  hasContentSnapshot,
+  snapshotMatches,
+} from "@/lib/content-snapshot";
 
 export type TipoResultado = "Artigo" | "Ferramenta" | "Notícia" | "Radar Tech";
 
@@ -86,6 +93,25 @@ export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
   .handler(async ({ data: query }) => {
     const termos = normalizar(query).split(/\s+/).filter(Boolean);
     if (termos.length === 0) return [];
+    const fromSnapshot = () =>
+      getSnapshotArticles()
+        .filter((item) =>
+          snapshotMatches(query, [
+            item.titulo,
+            item.resumo,
+            item.categoria,
+            item.conteudo_md,
+            item.conteudo_html,
+          ]),
+        )
+        .slice(0, 12)
+        .map((item) => ({
+          tipo: "Artigo" as const,
+          titulo: item.titulo,
+          resumo: item.resumo,
+          url: "/artigos/" + item.slug,
+        }));
+    if (hasContentSnapshot()) return fromSnapshot();
 
     try {
       const rows = await sql`
@@ -126,8 +152,8 @@ export const pesquisarArtigosBanco = createServerFn({ method: "GET" })
         url: "/artigos/" + String(row.slug ?? ""),
       }));
     } catch (error) {
-      console.error("Falha na pesquisa de artigos publicados:", error);
-      return [];
+      console.error("Falha na pesquisa de artigos publicados; usando snapshot persistente:", error);
+      return fromSnapshot();
     }
   });
 
@@ -137,6 +163,26 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
   .handler(async ({ data: query }) => {
     const termos = normalizar(query).split(/\s+/).filter(Boolean);
     if (termos.length === 0) return [];
+    const fromSnapshot = () =>
+      getSnapshotNews()
+        .filter((item) =>
+          snapshotMatches(query, [
+            item.titulo,
+            item.resumo,
+            item.categoria_nome,
+            item.conteudo_md,
+            item.conteudo_html,
+            item.fonte,
+          ]),
+        )
+        .slice(0, 12)
+        .map((item) => ({
+          tipo: "Notícia" as const,
+          titulo: item.titulo,
+          resumo: item.resumo,
+          url: "/noticias/" + item.slug,
+        }));
+    if (hasContentSnapshot()) return fromSnapshot();
 
     try {
       const rows = await sql`
@@ -176,8 +222,11 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
         url: "/noticias/" + String(row.slug ?? ""),
       }));
     } catch (error) {
-      console.error("Falha na pesquisa de notícias publicadas:", error);
-      return [];
+      console.error(
+        "Falha na pesquisa de notícias publicadas; usando snapshot persistente:",
+        error,
+      );
+      return fromSnapshot();
     }
   });
 
@@ -187,6 +236,25 @@ export const pesquisarRadar = createServerFn({ method: "GET" })
   .handler(async ({ data: query }) => {
     const termos = normalizar(query).split(/\s+/).filter(Boolean);
     if (termos.length === 0) return [];
+    const fromSnapshot = () =>
+      getSnapshotRadar()
+        .filter((item) =>
+          snapshotMatches(query, [
+            item.title,
+            item.resumo,
+            item.categoria,
+            item.topic,
+            item.descricao,
+          ]),
+        )
+        .slice(0, 8)
+        .map((item) => ({
+          tipo: "Radar Tech" as const,
+          titulo: item.title,
+          resumo: item.resumo,
+          url: "/radar-tech/" + item.id,
+        }));
+    if (hasContentSnapshot()) return fromSnapshot();
 
     try {
       const rows = await sql`
@@ -213,7 +281,7 @@ export const pesquisarRadar = createServerFn({ method: "GET" })
         url: "/radar-tech/" + row.id,
       }));
     } catch (error) {
-      console.error("Falha na pesquisa do Radar Tech:", error);
-      return [];
+      console.error("Falha na pesquisa do Radar Tech; usando snapshot persistente:", error);
+      return fromSnapshot();
     }
   });

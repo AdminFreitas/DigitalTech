@@ -12,7 +12,8 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:snapshot": "node --test tests/content-snapshot.test.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

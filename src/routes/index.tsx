@@ -27,13 +27,39 @@ export const Route = createFileRoute("/")({
     links: [{ rel: "canonical", href: "https://www.digitaltech.digital/" }],
   }),
   loader: async () => {
-    const [artigos, noticias, radar, investigacoes] = await Promise.all([
-      getArtigos(),
-      getNoticias(),
-      getRadarUpdates({ data: { limit: 30, offset: 0 } }),
-      getInvestigacoes({ data: { limit: 30, offset: 0 } }),
-    ]);
-    return { artigos, noticias, radar, investigacoes };
+    // Cada editoria falha de forma independente: uma consulta indisponível
+    // nunca deve impedir a renderização da página inicial.
+    const [artigosResult, noticiasResult, radarResult, investigacoesResult] =
+      await Promise.allSettled([
+        getArtigos(),
+        getNoticias(),
+        getRadarUpdates({ data: { limit: 30, offset: 0 } }),
+        getInvestigacoes({ data: { limit: 30, offset: 0 } }),
+      ]);
+
+    if (artigosResult.status === "rejected") {
+      console.error("Falha ao carregar artigos na Home:", artigosResult.reason);
+    }
+    if (noticiasResult.status === "rejected") {
+      console.error("Falha ao carregar notícias na Home:", noticiasResult.reason);
+    }
+    if (radarResult.status === "rejected") {
+      console.error("Falha ao carregar Radar Tech na Home:", radarResult.reason);
+    }
+    if (investigacoesResult.status === "rejected") {
+      console.error("Falha ao carregar investigações na Home:", investigacoesResult.reason);
+    }
+
+    return {
+      artigos: artigosResult.status === "fulfilled" ? artigosResult.value : [],
+      noticias: noticiasResult.status === "fulfilled" ? noticiasResult.value : [],
+      radar:
+        radarResult.status === "fulfilled"
+          ? radarResult.value
+          : { ok: true as const, items: [], hasMore: false },
+      investigacoes:
+        investigacoesResult.status === "fulfilled" ? investigacoesResult.value : [],
+    };
   },
   component: Home,
 });
