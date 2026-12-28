@@ -21,17 +21,68 @@ export function isValidSnapshot(value) {
     return false;
   }
 
-  const investigationCount = value.articles.filter(
-    (item) => item?.categoria_pai_slug === "investigacao-digital",
+  const hasText = (item, key) =>
+    typeof item?.[key] === "string" && item[key].trim().length > 0;
+  const hasDate = (item, key) =>
+    (typeof item?.[key] === "string" || item?.[key] instanceof Date) &&
+    !Number.isNaN(Date.parse(item[key]));
+
+  const validArticles = value.articles.filter(
+    (item) =>
+      item &&
+      typeof item === "object" &&
+      item.id != null &&
+      hasText(item, "titulo") &&
+      hasText(item, "slug") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_publicacao") &&
+      item.categoria_id != null &&
+      hasText(item, "categoria") &&
+      hasText(item, "categoria_slug") &&
+      (item.categoria_pai_slug == null || typeof item.categoria_pai_slug === "string"),
+  );
+  const validNews = value.news.filter(
+    (item) =>
+      item &&
+      typeof item === "object" &&
+      item.id != null &&
+      hasText(item, "titulo") &&
+      hasText(item, "slug") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_publicacao"),
+  );
+  const validCategories = value.categories.filter(
+    (item) =>
+      item &&
+      typeof item === "object" &&
+      item.id != null &&
+      hasText(item, "nome") &&
+      hasText(item, "slug"),
+  );
+  const validRadar = value.radar.filter(
+    (item) =>
+      item &&
+      typeof item === "object" &&
+      hasText(item, "id") &&
+      hasText(item, "title") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_atualizacao"),
+  );
+  const investigationCount = validArticles.filter(
+    (item) => item.categoria_pai_slug === "investigacao-digital",
   ).length;
-  const regularArticleCount = value.articles.length - investigationCount;
+  const regularArticleCount = validArticles.length - investigationCount;
 
   return (
+    validArticles.length === value.articles.length &&
+    validNews.length === value.news.length &&
+    validCategories.length === value.categories.length &&
+    validRadar.length === value.radar.length &&
     regularArticleCount > 0 &&
     investigationCount > 0 &&
-    value.news.length > 0 &&
-    value.categories.length > 0 &&
-    value.radar.length > 0
+    validNews.length > 0 &&
+    validCategories.length > 0 &&
+    validRadar.length > 0
   );
 }
 
