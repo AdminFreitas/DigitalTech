@@ -6,7 +6,7 @@ import type {
   RadarUpdateDetail,
   RadarUpdateSummary,
 } from "@/types/radar";
-import { getSnapshotRadar, snapshotMatches } from "./content-snapshot";
+import { getSnapshotRadar, hasContentSnapshot, snapshotMatches } from "./content-snapshot";
 
 export const getRadarUpdates = createServerFn({ method: "GET" })
   .validator((input: { limit?: number; offset?: number; query?: string }) => ({
@@ -17,6 +17,21 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
     const limit = Number.isInteger(data.limit) ? Math.min(Math.max(Number(data.limit), 1), 50) : 12;
     const offset = Number.isInteger(data.offset) ? Math.max(Number(data.offset), 0) : 0;
     const term = `%${data.query ?? ""}%`;
+    const fromSnapshot = (): RadarListResult => {
+      const items = getSnapshotRadar()
+        .filter((item) => snapshotMatches(data.query ?? "", [item.title, item.resumo, item.categoria]))
+        .sort(
+          (a, b) =>
+            new Date(b.data_atualizacao).getTime() - new Date(a.data_atualizacao).getTime() ||
+            Number(b.id) - Number(a.id),
+        );
+      return {
+        ok: true,
+        items: items.slice(offset, offset + limit) as RadarUpdateSummary[],
+        hasMore: items.length > offset + limit,
+      };
+    };
+    if (hasContentSnapshot()) return fromSnapshot();
 
     try {
       const rows = await sql`
@@ -57,14 +72,7 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
       };
     } catch (error) {
       console.error("Falha ao consultar Radar Tech; usando snapshot persistente:", error);
-      const items = getSnapshotRadar()
-        .filter((item) => snapshotMatches(data.query ?? "", [item.title, item.resumo, item.categoria]))
-        .sort((a, b) => new Date(b.data_atualizacao).getTime() - new Date(a.data_atualizacao).getTime() || Number(b.id) - Number(a.id));
-      return {
-        ok: true,
-        items: items.slice(offset, offset + limit) as RadarUpdateSummary[],
-        hasMore: items.length > offset + limit,
-      };
+      return fromSnapshot();
     }
   });
 
@@ -75,6 +83,11 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
     if (!/^\d+$/.test(data) || !Number.isSafeInteger(id) || id <= 0) {
       return { ok: true, item: null };
     }
+
+    const fromSnapshot = () => {
+      return fromSnapshot();
+    };
+    if (hasContentSnapshot()) return fromSnapshot();
 
     try {
       const rows = await sql`

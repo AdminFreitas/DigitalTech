@@ -116,7 +116,32 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
       return rows[0] ?? null;
     } catch (error) {
       console.error("Falha ao consultar artigo individual; usando snapshot persistente:", error);
-      return (getSnapshotArticles().find((item) => item.slug === slug) ?? null) as never;
+      const snapshotArticle = getSnapshotArticles().find((item) => item.slug === slug);
+      if (snapshotArticle) return snapshotArticle as never;
+      const markdownArticle = buscarArtigo(slug);
+      if (!markdownArticle) return null;
+      return {
+        id: "markdown-" + markdownArticle.slug,
+        titulo: markdownArticle.title,
+        slug: markdownArticle.slug,
+        resumo: markdownArticle.excerpt,
+        tempo_leitura: markdownArticle.readTime,
+        data_publicacao: markdownArticle.date,
+        imagem_url: markdownArticle.image || null,
+        imagem_alt: markdownArticle.imageAlt || markdownArticle.title,
+        imagem_fonte: null,
+        imagem_autor: markdownArticle.imageAuthor || null,
+        imagem_link: markdownArticle.imageAuthorLink || null,
+        editoria_destaque: false,
+        atualizado_em: null,
+        categoria_id: 0,
+        categoria: markdownArticle.category,
+        categoria_slug: markdownArticle.category.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+        categoria_pai: null,
+        categoria_pai_slug: null,
+        conteudo_html: markdownArticle.html,
+        conteudo_md: markdownArticle.searchText,
+      } as never;
     }
   });
 
