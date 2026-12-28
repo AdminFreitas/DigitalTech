@@ -110,9 +110,18 @@ export async function refreshSnapshot({
   const client = sqlClient ?? neon(databaseUrl);
   const next = await buildSnapshot(client);
 
-  if (!next.articles.length || !next.news.length || !next.categories.length) {
+  const investigationCount = next.articles.filter(
+    (item) => item.categoria_pai_slug === "investigacao-digital",
+  ).length;
+  if (
+    !next.articles.length ||
+    !next.news.length ||
+    !next.categories.length ||
+    !next.radar.length ||
+    !investigationCount
+  ) {
     throw new Error(
-      "Consulta retornou conjunto editorial incompleto; snapshot anterior preservado.",
+      "Consulta retornou conjunto editorial incompleto (artigos, notícias, categorias, Radar ou investigações); snapshot anterior preservado.",
     );
   }
 
