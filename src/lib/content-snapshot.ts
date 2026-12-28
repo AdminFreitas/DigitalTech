@@ -114,7 +114,7 @@ export function isCompleteContentSnapshot(value: unknown): value is ContentSnaps
     const value = (item as Record<string, unknown>)[key];
     return (
       (typeof value === "string" || value instanceof Date) &&
-      !Number.isNaN(Date.parse(value))
+      !Number.isNaN(Date.parse(String(value)))
     );
   };
 
