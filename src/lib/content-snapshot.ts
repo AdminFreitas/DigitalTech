@@ -91,7 +91,11 @@ export function getContentSnapshot(): ContentSnapshot {
 export function hasContentSnapshot(): boolean {
   return Boolean(
     snapshot.generatedAt &&
-    snapshot.articles.length + snapshot.news.length + snapshot.categories.length + snapshot.radar.length > 0,
+    snapshot.articles.length +
+      snapshot.news.length +
+      snapshot.categories.length +
+      snapshot.radar.length >
+      0,
   );
 }
 
@@ -115,6 +119,8 @@ export function snapshotMatches(value: string, fields: unknown[]): boolean {
   const needle = value.trim().toLocaleLowerCase("pt-BR");
   if (!needle) return true;
   return fields.some((field) =>
-    String(field ?? "").toLocaleLowerCase("pt-BR").includes(needle),
+    String(field ?? "")
+      .toLocaleLowerCase("pt-BR")
+      .includes(needle),
   );
 }

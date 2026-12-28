@@ -6,17 +6,20 @@ export const SUBCATEGORIAS_INVESTIGACAO = [
   {
     nome: "Submundo Digital",
     slug: "submundo-digital",
-    descricao: "Análises documentadas sobre ecossistemas digitais obscuros, riscos e infraestrutura pública.",
+    descricao:
+      "Análises documentadas sobre ecossistemas digitais obscuros, riscos e infraestrutura pública.",
   },
   {
     nome: "Arquivos Ocultos",
     slug: "arquivos-ocultos",
-    descricao: "Documentos, registros históricos e evidências digitais recuperadas de fontes públicas.",
+    descricao:
+      "Documentos, registros históricos e evidências digitais recuperadas de fontes públicas.",
   },
   {
     nome: "Laboratório Hacker",
     slug: "laboratorio-hacker",
-    descricao: "Pesquisa técnica, segurança, vulnerabilidades e experimentos em ambientes autorizados.",
+    descricao:
+      "Pesquisa técnica, segurança, vulnerabilidades e experimentos em ambientes autorizados.",
   },
   {
     nome: "Fronteiras da Tecnologia",
@@ -29,11 +32,28 @@ function snapshotInvestigations() {
   return getSnapshotArticles().filter((item) => item.categoria_pai_slug === "investigacao-digital");
 }
 
-function investigationsFromSnapshot(data: { limit: number; offset: number; subcategoria: string | null; query: string }) {
+function investigationsFromSnapshot(data: {
+  limit: number;
+  offset: number;
+  subcategoria: string | null;
+  query: string;
+}) {
   return snapshotInvestigations()
     .filter((item) => !data.subcategoria || item.categoria_slug === data.subcategoria)
-    .filter((item) => snapshotMatches(data.query, [item.titulo, item.resumo, item.conteudo_md, item.conteudo_html, item.categoria]))
-    .sort((a, b) => new Date(b.data_publicacao).getTime() - new Date(a.data_publicacao).getTime() || Number(b.id) - Number(a.id))
+    .filter((item) =>
+      snapshotMatches(data.query, [
+        item.titulo,
+        item.resumo,
+        item.conteudo_md,
+        item.conteudo_html,
+        item.categoria,
+      ]),
+    )
+    .sort(
+      (a, b) =>
+        new Date(b.data_publicacao).getTime() - new Date(a.data_publicacao).getTime() ||
+        Number(b.id) - Number(a.id),
+    )
     .slice(data.offset, data.offset + data.limit)
     .map(toInvestigation);
 }
@@ -57,16 +77,19 @@ function toInvestigation(item: ReturnType<typeof snapshotInvestigations>[number]
 }
 
 export const getInvestigacoes = createServerFn({ method: "GET" })
-  .validator((value: { limit?: number; offset?: number; subcategoria?: string; query?: string }) => {
-    const limit = Number(value.limit ?? 12);
-    const offset = Number(value.offset ?? 0);
-    return {
-      limit: Number.isFinite(limit) ? Math.min(Math.max(Math.trunc(limit), 1), 30) : 12,
-      offset: Number.isFinite(offset) ? Math.max(Math.trunc(offset), 0) : 0,
-      subcategoria: typeof value.subcategoria === "string" ? value.subcategoria.slice(0, 80) || null : null,
-      query: typeof value.query === "string" ? value.query.trim().slice(0, 100) : "",
-    };
-  })
+  .validator(
+    (value: { limit?: number; offset?: number; subcategoria?: string; query?: string }) => {
+      const limit = Number(value.limit ?? 12);
+      const offset = Number(value.offset ?? 0);
+      return {
+        limit: Number.isFinite(limit) ? Math.min(Math.max(Math.trunc(limit), 1), 30) : 12,
+        offset: Number.isFinite(offset) ? Math.max(Math.trunc(offset), 0) : 0,
+        subcategoria:
+          typeof value.subcategoria === "string" ? value.subcategoria.slice(0, 80) || null : null,
+        query: typeof value.query === "string" ? value.query.trim().slice(0, 100) : "",
+      };
+    },
+  )
   .handler(async ({ data }) => {
     if (hasContentSnapshot()) return investigationsFromSnapshot(data);
     const term = `%${data.query}%`;
@@ -120,12 +143,22 @@ export const getInvestigacaoPorSlug = createServerFn({ method: "GET" })
       const item = snapshotInvestigations().find((entry) => entry.slug === slug);
       if (!item) return null;
       return {
-        id: Number(item.id), titulo: item.titulo, slug: item.slug, resumo: item.resumo,
-        subtitulo: item.subtitulo ?? null, conteudo_md: item.conteudo_md ?? "",
-        data_publicacao: item.data_publicacao, atualizado_em: item.atualizado_em ?? null,
-        tempo_leitura: item.tempo_leitura, imagem_url: item.imagem_url, imagem_alt: item.imagem_alt,
-        editoria_destaque: item.editoria_destaque, fontes: item.fontes ?? [], evidencias: item.evidencias ?? [],
-        subcategoria: item.categoria, subcategoria_slug: item.categoria_slug,
+        id: Number(item.id),
+        titulo: item.titulo,
+        slug: item.slug,
+        resumo: item.resumo,
+        subtitulo: item.subtitulo ?? null,
+        conteudo_md: item.conteudo_md ?? "",
+        data_publicacao: item.data_publicacao,
+        atualizado_em: item.atualizado_em ?? null,
+        tempo_leitura: item.tempo_leitura,
+        imagem_url: item.imagem_url,
+        imagem_alt: item.imagem_alt,
+        editoria_destaque: item.editoria_destaque,
+        fontes: item.fontes ?? [],
+        evidencias: item.evidencias ?? [],
+        subcategoria: item.categoria,
+        subcategoria_slug: item.categoria_slug,
       };
     };
     if (hasContentSnapshot()) return fromSnapshot() as never;
@@ -146,7 +179,10 @@ export const getInvestigacaoPorSlug = createServerFn({ method: "GET" })
       `;
       return rows[0] ?? null;
     } catch (error) {
-      console.error("Falha ao consultar investigação individual; usando snapshot persistente:", error);
+      console.error(
+        "Falha ao consultar investigação individual; usando snapshot persistente:",
+        error,
+      );
       return fromSnapshot() as never;
     }
   });
@@ -157,9 +193,22 @@ export const pesquisarInvestigacoes = createServerFn({ method: "GET" })
     if (query.length < 2) return [];
     const fromSnapshot = () =>
       snapshotInvestigations()
-        .filter((item) => snapshotMatches(query, [item.titulo, item.resumo, item.conteudo_md, item.conteudo_html, item.categoria]))
+        .filter((item) =>
+          snapshotMatches(query, [
+            item.titulo,
+            item.resumo,
+            item.conteudo_md,
+            item.conteudo_html,
+            item.categoria,
+          ]),
+        )
         .slice(0, 8)
-        .map((item) => ({ titulo: item.titulo, resumo: item.resumo, url: "/investigacao-digital/" + item.slug, subcategoria: item.categoria }));
+        .map((item) => ({
+          titulo: item.titulo,
+          resumo: item.resumo,
+          url: "/investigacao-digital/" + item.slug,
+          subcategoria: item.categoria,
+        }));
     if (hasContentSnapshot()) return fromSnapshot();
     const term = `%${query.replace(/[\\%_]/g, "\\$&")}%`;
     try {

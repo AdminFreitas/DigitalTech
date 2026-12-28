@@ -12,9 +12,7 @@ export function isValidSnapshot(value) {
     value &&
     value.schemaVersion === 1 &&
     typeof value.generatedAt === "string" &&
-    ["articles", "news", "categories", "radar"].every(
-      (key) => Array.isArray(value[key]),
-    ),
+    ["articles", "news", "categories", "radar"].every((key) => Array.isArray(value[key])),
   );
 }
 
@@ -113,7 +111,9 @@ export async function refreshSnapshot({
   const next = await buildSnapshot(client);
 
   if (!next.articles.length || !next.news.length || !next.categories.length) {
-    throw new Error("Consulta retornou conjunto editorial incompleto; snapshot anterior preservado.");
+    throw new Error(
+      "Consulta retornou conjunto editorial incompleto; snapshot anterior preservado.",
+    );
   }
 
   const serialized = JSON.stringify(next, null, 2) + "\n";

@@ -26,14 +26,24 @@ export const getNoticias = createServerFn({ method: "GET" }).handler(async () =>
 
 export const getCategorias = createServerFn({ method: "GET" }).handler(async () => {
   if (hasContentSnapshot()) {
-    return getSnapshotCategories().map(({ id, nome, slug, cor }) => ({ id, nome, slug, cor })) as never;
+    return getSnapshotCategories().map(({ id, nome, slug, cor }) => ({
+      id,
+      nome,
+      slug,
+      cor,
+    })) as never;
   }
 
   try {
     return await sql`SELECT id, nome, slug, cor FROM categorias WHERE ativo = true ORDER BY nome`;
   } catch (error) {
     console.error("Falha ao consultar categorias; usando snapshot persistente:", error);
-    return getSnapshotCategories().map(({ id, nome, slug, cor }) => ({ id, nome, slug, cor })) as never;
+    return getSnapshotCategories().map(({ id, nome, slug, cor }) => ({
+      id,
+      nome,
+      slug,
+      cor,
+    })) as never;
   }
 });
 

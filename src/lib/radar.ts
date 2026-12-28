@@ -11,7 +11,9 @@ import { getSnapshotRadar, hasContentSnapshot, snapshotMatches } from "./content
 export const getRadarUpdates = createServerFn({ method: "GET" })
   .validator((input: { limit?: number; offset?: number; query?: string }) => ({
     ...input,
-    query: String(input.query ?? "").trim().slice(0, 100),
+    query: String(input.query ?? "")
+      .trim()
+      .slice(0, 100),
   }))
   .handler(async ({ data }): Promise<RadarListResult> => {
     const limit = Number.isInteger(data.limit) ? Math.min(Math.max(Number(data.limit), 1), 50) : 12;
@@ -19,7 +21,9 @@ export const getRadarUpdates = createServerFn({ method: "GET" })
     const term = `%${data.query ?? ""}%`;
     const fromSnapshot = (): RadarListResult => {
       const items = getSnapshotRadar()
-        .filter((item) => snapshotMatches(data.query ?? "", [item.title, item.resumo, item.categoria]))
+        .filter((item) =>
+          snapshotMatches(data.query ?? "", [item.title, item.resumo, item.categoria]),
+        )
         .sort(
           (a, b) =>
             new Date(b.data_atualizacao).getTime() - new Date(a.data_atualizacao).getTime() ||
@@ -115,7 +119,10 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
       `;
       return { ok: true, item: (rows[0] as RadarUpdateDetail | undefined) ?? null };
     } catch (error) {
-      console.error("Falha ao consultar detalhe do Radar Tech; usando snapshot persistente:", error);
+      console.error(
+        "Falha ao consultar detalhe do Radar Tech; usando snapshot persistente:",
+        error,
+      );
       const item = getSnapshotRadar().find((entry) => Number(entry.id) === id);
       return { ok: true, item: (item as unknown as RadarUpdateDetail | undefined) ?? null };
     }

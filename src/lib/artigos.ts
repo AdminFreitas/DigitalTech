@@ -25,21 +25,28 @@ function artigosDoSnapshot() {
 }
 
 function artigosMarkdown() {
-  return listarArtigos().slice(0, 120).map((item) => ({
-    id: "markdown-" + item.slug,
-    titulo: item.title,
-    slug: item.slug,
-    resumo: item.excerpt,
-    tempo_leitura: item.readTime,
-    data_publicacao: item.date,
-    imagem_url: item.image || null,
-    imagem_alt: item.imageAlt || item.title,
-    editoria_destaque: false,
-    atualizado_em: null,
-    categoria_id: 0,
-    categoria: item.category,
-    categoria_slug: item.category.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
-  }));
+  return listarArtigos()
+    .slice(0, 120)
+    .map((item) => ({
+      id: "markdown-" + item.slug,
+      titulo: item.title,
+      slug: item.slug,
+      resumo: item.excerpt,
+      tempo_leitura: item.readTime,
+      data_publicacao: item.date,
+      imagem_url: item.image || null,
+      imagem_alt: item.imageAlt || item.title,
+      editoria_destaque: false,
+      atualizado_em: null,
+      categoria_id: 0,
+      categoria: item.category,
+      categoria_slug: item.category
+        .toLocaleLowerCase("pt-BR")
+        .normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "")
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, ""),
+    }));
 }
 
 export const getArtigos = createServerFn({ method: "GET" }).handler(async () => {
@@ -63,7 +70,9 @@ export const getArtigos = createServerFn({ method: "GET" }).handler(async () => 
     `;
   } catch (error) {
     console.error("Falha ao consultar artigos; usando snapshot persistente:", error);
-    return getSnapshotArticles().length ? (artigosDoSnapshot() as never) : (artigosMarkdown() as never);
+    return getSnapshotArticles().length
+      ? (artigosDoSnapshot() as never)
+      : (artigosMarkdown() as never);
   }
 });
 
@@ -91,7 +100,12 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
         atualizado_em: null,
         categoria_id: 0,
         categoria: markdownArticle.category,
-        categoria_slug: markdownArticle.category.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+        categoria_slug: markdownArticle.category
+          .toLocaleLowerCase("pt-BR")
+          .normalize("NFD")
+          .replace(/[\\u0300-\\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, ""),
         categoria_pai: null,
         categoria_pai_slug: null,
         conteudo_html: markdownArticle.html,
@@ -136,7 +150,12 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
         atualizado_em: null,
         categoria_id: 0,
         categoria: markdownArticle.category,
-        categoria_slug: markdownArticle.category.toLocaleLowerCase("pt-BR").normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""),
+        categoria_slug: markdownArticle.category
+          .toLocaleLowerCase("pt-BR")
+          .normalize("NFD")
+          .replace(/[\\u0300-\\u036f]/g, "")
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, ""),
         categoria_pai: null,
         categoria_pai_slug: null,
         conteudo_html: markdownArticle.html,
@@ -148,20 +167,30 @@ export const getArtigoPorSlug = createServerFn({ method: "GET" })
 export const getArtigosRelacionados = createServerFn({ method: "GET" })
   .validator((data: { categoriaId: number; slug: string }) => ({
     categoriaId: Math.max(0, Math.trunc(Number(data.categoriaId) || 0)),
-    slug: String(data.slug ?? "").trim().slice(0, 180),
+    slug: String(data.slug ?? "")
+      .trim()
+      .slice(0, 180),
   }))
   .handler(async ({ data }) => {
     if (!data.categoriaId || !data.slug) return [];
     if (hasContentSnapshot()) {
       return getSnapshotArticles()
         .filter((item) => Number(item.categoria_id) === data.categoriaId && item.slug !== data.slug)
-        .sort((a, b) => Number(Boolean(b.editoria_destaque)) - Number(Boolean(a.editoria_destaque)) ||
-          new Date(b.data_publicacao).getTime() - new Date(a.data_publicacao).getTime())
+        .sort(
+          (a, b) =>
+            Number(Boolean(b.editoria_destaque)) - Number(Boolean(a.editoria_destaque)) ||
+            new Date(b.data_publicacao).getTime() - new Date(a.data_publicacao).getTime(),
+        )
         .slice(0, 3)
         .map((item) => ({
-          id: item.id, titulo: item.titulo, slug: item.slug, resumo: item.resumo,
-          imagem_url: item.imagem_url, data_publicacao: item.data_publicacao,
-          tempo_leitura: item.tempo_leitura, categoria: item.categoria,
+          id: item.id,
+          titulo: item.titulo,
+          slug: item.slug,
+          resumo: item.resumo,
+          imagem_url: item.imagem_url,
+          data_publicacao: item.data_publicacao,
+          tempo_leitura: item.tempo_leitura,
+          categoria: item.categoria,
         })) as never;
     }
     try {
@@ -180,13 +209,21 @@ export const getArtigosRelacionados = createServerFn({ method: "GET" })
       console.error("Falha ao consultar artigos relacionados; usando snapshot persistente:", error);
       return getSnapshotArticles()
         .filter((item) => Number(item.categoria_id) === data.categoriaId && item.slug !== data.slug)
-        .sort((a, b) => Number(Boolean(b.editoria_destaque)) - Number(Boolean(a.editoria_destaque)) ||
-          new Date(b.data_publicacao).getTime() - new Date(a.data_publicacao).getTime())
+        .sort(
+          (a, b) =>
+            Number(Boolean(b.editoria_destaque)) - Number(Boolean(a.editoria_destaque)) ||
+            new Date(b.data_publicacao).getTime() - new Date(a.data_publicacao).getTime(),
+        )
         .slice(0, 3)
         .map((item) => ({
-          id: item.id, titulo: item.titulo, slug: item.slug, resumo: item.resumo,
-          imagem_url: item.imagem_url, data_publicacao: item.data_publicacao,
-          tempo_leitura: item.tempo_leitura, categoria: item.categoria,
+          id: item.id,
+          titulo: item.titulo,
+          slug: item.slug,
+          resumo: item.resumo,
+          imagem_url: item.imagem_url,
+          data_publicacao: item.data_publicacao,
+          tempo_leitura: item.tempo_leitura,
+          categoria: item.categoria,
         })) as never;
     }
   });

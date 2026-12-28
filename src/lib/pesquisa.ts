@@ -222,7 +222,10 @@ export const pesquisarNoticiasBanco = createServerFn({ method: "GET" })
         url: "/noticias/" + String(row.slug ?? ""),
       }));
     } catch (error) {
-      console.error("Falha na pesquisa de notícias publicadas; usando snapshot persistente:", error);
+      console.error(
+        "Falha na pesquisa de notícias publicadas; usando snapshot persistente:",
+        error,
+      );
       return fromSnapshot();
     }
   });

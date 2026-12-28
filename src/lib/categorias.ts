@@ -84,7 +84,12 @@ function categoriasComFilhasSnapshot() {
       const filhos = categories
         .filter((item) => Number(item.parent_id) === Number(root.id))
         .map(({ id, nome, slug, descricao, cor, parent_id }) => ({
-          id, nome, slug, descricao, cor, parent_id,
+          id,
+          nome,
+          slug,
+          descricao,
+          cor,
+          parent_id,
         }));
       return {
         ...root,
@@ -106,7 +111,7 @@ function pesquisarCategoriasSnapshot(query: string) {
         titulo: item.nome,
         resumo: parent
           ? `${parent.nome} · ${item.descricao ?? "Editorias e conteúdos relacionados."}`
-          : item.descricao ?? "Editorias e conteúdos relacionados.",
+          : (item.descricao ?? "Editorias e conteúdos relacionados."),
         url: "/categorias/" + item.slug,
       };
     });
@@ -181,7 +186,10 @@ export const getArtigosPorCategoria = createServerFn({ method: "GET" })
       `;
       return { categoria, artigos };
     } catch (error) {
-      console.error("Falha ao consultar artigos por categoria; usando snapshot persistente:", error);
+      console.error(
+        "Falha ao consultar artigos por categoria; usando snapshot persistente:",
+        error,
+      );
       return artigosCategoriaSnapshot(slug) as never;
     }
   });
@@ -219,7 +227,10 @@ export const getNoticiasPorCategoria = createServerFn({ method: "GET" })
       `;
       return { categoria, noticias };
     } catch (error) {
-      console.error("Falha ao consultar notícias por categoria; usando snapshot persistente:", error);
+      console.error(
+        "Falha ao consultar notícias por categoria; usando snapshot persistente:",
+        error,
+      );
       return noticiasCategoriaSnapshot(slug) as never;
     }
   });
@@ -239,8 +250,18 @@ export const getCategoriasComFilhas = createServerFn({ method: "GET" }).handler(
       WHERE parent_id IS NOT NULL AND ativo = true
         AND slug <> 'teorias-sob-investigacao'
     `;
-    const raizRows = raizes as Array<{ id: number; nome: string; slug: string; cor: string | null }>;
-    const filhaRows = todasFilhas as Array<{ id: number; nome: string; slug: string; parent_id: number }>;
+    const raizRows = raizes as Array<{
+      id: number;
+      nome: string;
+      slug: string;
+      cor: string | null;
+    }>;
+    const filhaRows = todasFilhas as Array<{
+      id: number;
+      nome: string;
+      slug: string;
+      parent_id: number;
+    }>;
     return raizRows.map((root) => {
       const filhos = filhaRows.filter((child) => child.parent_id === root.id);
       return { ...root, filhosIds: [root.id, ...filhos.map((child) => child.id)], filhos };
