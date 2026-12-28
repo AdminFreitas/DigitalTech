@@ -39,7 +39,8 @@ export function isValidSnapshot(value) {
       item.categoria_id != null &&
       hasText(item, "categoria") &&
       hasText(item, "categoria_slug") &&
-      (item.categoria_pai_slug == null || typeof item.categoria_pai_slug === "string"),
+      Object.prototype.hasOwnProperty.call(item, "categoria_pai_slug") &&
+      (item.categoria_pai_slug === null || typeof item.categoria_pai_slug === "string"),
   );
   const validNews = value.news.filter(
     (item) =>
