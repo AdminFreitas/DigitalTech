@@ -119,6 +119,12 @@ test("rejeita cada conjunto editorial ausente e preserva a versão anterior", as
       "investigações",
       (datasets) => (datasets.articles = [datasets.articles[0]]),
     ],
+    [
+      "classificação editorial",
+      (datasets) => {
+        delete datasets.articles[1].categoria_pai_slug;
+      },
+    ],
   ];
 
   for (const [missing, makeMissing] of cases) {
