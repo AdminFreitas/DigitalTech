@@ -74,7 +74,7 @@ export function InvestigacaoHomeSection({
                   loading="lazy"
                   className="aspect-video w-full object-cover"
                 />
-)}
+              ) : null}
               <div className="p-4">
                 <p className="text-[10px] font-bold uppercase tracking-wider text-[#fbbf24]">
                   {item.subcategoria || "Investigação Digital"}
