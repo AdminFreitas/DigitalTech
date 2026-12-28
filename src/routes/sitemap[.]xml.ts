@@ -46,7 +46,9 @@ function addSnapshotEntries(entries: SitemapEntry[]) {
   for (const article of getSnapshotArticles()) {
     const isInvestigation = article.categoria_pai_slug === "investigacao-digital";
     entries.push({
-      path: (isInvestigation ? "/investigacao-digital/" : "/artigos/") + encodeURIComponent(article.slug),
+      path:
+        (isInvestigation ? "/investigacao-digital/" : "/artigos/") +
+        encodeURIComponent(article.slug),
       lastmod: dateOnly(article.atualizado_em ?? article.data_publicacao),
       changefreq: "monthly",
       priority: "0.7",
