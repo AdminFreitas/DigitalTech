@@ -2,7 +2,7 @@ name: Atualizar snapshot público de conteúdo
 
 on:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "27 */4 * * *"
   workflow_dispatch:
   pull_request:
     branches: [main]

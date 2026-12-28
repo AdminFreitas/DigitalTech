@@ -89,7 +89,11 @@ export const getRadarUpdateById = createServerFn({ method: "GET" })
     }
 
     const fromSnapshot = () => {
-      return fromSnapshot();
+      const item = getSnapshotRadar().find((entry) => Number(entry.id) === id);
+      return {
+        ok: true,
+        item: (item as unknown as RadarUpdateDetail | undefined) ?? null,
+      };
     };
     if (hasContentSnapshot()) return fromSnapshot();
 

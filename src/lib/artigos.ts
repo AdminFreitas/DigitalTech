@@ -24,6 +24,38 @@ function artigosDoSnapshot() {
     }));
 }
 
+function artigoMarkdownPorSlug(slug: string) {
+  const item = buscarArtigo(slug);
+  if (!item) return null;
+  return {
+    id: "markdown-" + item.slug,
+    titulo: item.title,
+    slug: item.slug,
+    resumo: item.excerpt,
+    tempo_leitura: item.readTime,
+    data_publicacao: item.date,
+    imagem_url: item.image || null,
+    imagem_alt: item.imageAlt || item.title,
+    imagem_fonte: null,
+    imagem_autor: item.imageAuthor || null,
+    imagem_link: item.imageAuthorLink || null,
+    editoria_destaque: false,
+    atualizado_em: null,
+    categoria_id: 0,
+    categoria: item.category,
+    categoria_slug: item.category
+      .toLocaleLowerCase("pt-BR")
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, ""),
+    categoria_pai: null,
+    categoria_pai_slug: null,
+    conteudo_html: item.html,
+    conteudo_md: item.searchText,
+  };
+}
+
 function artigosMarkdown() {
   return listarArtigos()
     .slice(0, 120)
