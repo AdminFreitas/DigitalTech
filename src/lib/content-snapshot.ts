@@ -129,7 +129,8 @@ export function isCompleteContentSnapshot(value: unknown): value is ContentSnaps
       item.categoria_id != null &&
       hasText(item, "categoria") &&
       hasText(item, "categoria_slug") &&
-      (item.categoria_pai_slug == null || typeof item.categoria_pai_slug === "string"),
+      Object.prototype.hasOwnProperty.call(item, "categoria_pai_slug") &&
+      (item.categoria_pai_slug === null || typeof item.categoria_pai_slug === "string"),
   );
   const validNews = candidate.news.filter(
     (item) =>
