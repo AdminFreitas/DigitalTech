@@ -88,20 +88,40 @@ export function getContentSnapshot(): ContentSnapshot {
   return snapshot;
 }
 
-export function hasContentSnapshot(): boolean {
-  const investigationCount = snapshot.articles.filter(
-    (item) => item.categoria_pai_slug === "investigacao-digital",
-  ).length;
-  const regularArticleCount = snapshot.articles.length - investigationCount;
+export function isCompleteContentSnapshot(value: unknown): value is ContentSnapshot {
+  if (!value || typeof value !== "object") return false;
 
-  return Boolean(
-    snapshot.generatedAt &&
-      regularArticleCount > 0 &&
-      snapshot.news.length > 0 &&
-      snapshot.categories.length > 0 &&
-      snapshot.radar.length > 0 &&
-      investigationCount > 0,
+  const candidate = value as Partial<ContentSnapshot>;
+  if (
+    candidate.schemaVersion !== 1 ||
+    typeof candidate.generatedAt !== "string" ||
+    Number.isNaN(Date.parse(candidate.generatedAt)) ||
+    !Array.isArray(candidate.articles) ||
+    !Array.isArray(candidate.news) ||
+    !Array.isArray(candidate.categories) ||
+    !Array.isArray(candidate.radar)
+  ) {
+    return false;
+  }
+
+  const investigations = candidate.articles.filter(
+    (item) => item?.categoria_pai_slug === "investigacao-digital",
   );
+  const regularArticles = candidate.articles.filter(
+    (item) => item?.categoria_pai_slug !== "investigacao-digital",
+  );
+
+  return (
+    regularArticles.length > 0 &&
+    investigations.length > 0 &&
+    candidate.news.length > 0 &&
+    candidate.categories.length > 0 &&
+    candidate.radar.length > 0
+  );
+}
+
+export function hasContentSnapshot(): boolean {
+  return isCompleteContentSnapshot(snapshot);
 }
 
 export function getSnapshotArticles(): SnapshotArticle[] {
@@ -123,6 +143,7 @@ export function getSnapshotRadar(): SnapshotRadar[] {
 export function snapshotMatches(value: string, fields: unknown[]): boolean {
   const needle = value.trim().toLocaleLowerCase("pt-BR");
   if (!needle) return true;
+
   return fields.some((field) =>
     String(field ?? "")
       .toLocaleLowerCase("pt-BR")
