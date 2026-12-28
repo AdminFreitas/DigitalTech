@@ -8,11 +8,30 @@ const SNAPSHOT_PATH = resolve(ROOT, "src/data/content-snapshot.json");
 const MAX_SNAPSHOT_BYTES = 20 * 1024 * 1024;
 
 export function isValidSnapshot(value) {
-  return Boolean(
-    value &&
-    value.schemaVersion === 1 &&
-    typeof value.generatedAt === "string" &&
-    ["articles", "news", "categories", "radar"].every((key) => Array.isArray(value[key])),
+  if (
+    !value ||
+    value.schemaVersion !== 1 ||
+    typeof value.generatedAt !== "string" ||
+    Number.isNaN(Date.parse(value.generatedAt)) ||
+    !Array.isArray(value.articles) ||
+    !Array.isArray(value.news) ||
+    !Array.isArray(value.categories) ||
+    !Array.isArray(value.radar)
+  ) {
+    return false;
+  }
+
+  const investigationCount = value.articles.filter(
+    (item) => item?.categoria_pai_slug === "investigacao-digital",
+  ).length;
+  const regularArticleCount = value.articles.length - investigationCount;
+
+  return (
+    regularArticleCount > 0 &&
+    investigationCount > 0 &&
+    value.news.length > 0 &&
+    value.categories.length > 0 &&
+    value.radar.length > 0
   );
 }
 
@@ -110,17 +129,7 @@ export async function refreshSnapshot({
   const client = sqlClient ?? neon(databaseUrl);
   const next = await buildSnapshot(client);
 
-  const investigationCount = next.articles.filter(
-    (item) => item.categoria_pai_slug === "investigacao-digital",
-  ).length;
-  const regularArticleCount = next.articles.length - investigationCount;
-  if (
-    !regularArticleCount ||
-    !next.news.length ||
-    !next.categories.length ||
-    !next.radar.length ||
-    !investigationCount
-  ) {
+  if (!isValidSnapshot(next)) {
     throw new Error(
       "Consulta retornou conjunto editorial incompleto (artigos, notícias, categorias, Radar ou investigações); snapshot anterior preservado.",
     );
