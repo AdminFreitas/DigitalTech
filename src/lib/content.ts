@@ -16,6 +16,10 @@ export interface ArtigoMeta {
   date: string;
   readTime: string;
   published: boolean;
+  image?: string;
+  imageAlt?: string;
+  imageAuthor?: string;
+  imageAuthorLink?: string;
 }
 
 export interface Artigo extends ArtigoMeta {
@@ -60,6 +64,10 @@ const todosArtigos: Artigo[] = Object.entries(rawFiles)
       date: (data.date as string) || "",
       readTime: (data.readTime as string) || "",
       published: data.published !== false,
+      image: (data.image as string) || "",
+      imageAlt: (data.imageAlt as string) || "",
+      imageAuthor: (data.imageAuthor as string) || "",
+      imageAuthorLink: (data.imageAuthorLink as string) || "",
       html: marked(content) as string,
       searchText: content,
     };

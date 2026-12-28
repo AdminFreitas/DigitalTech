@@ -1,8 +1,10 @@
 import { createServerFn } from "@tanstack/react-start";
 import { sql } from "./db";
-import { getSnapshotCategories, getSnapshotNews } from "./content-snapshot";
+import { getSnapshotCategories, getSnapshotNews, hasContentSnapshot } from "./content-snapshot";
 
 export const getNoticias = createServerFn({ method: "GET" }).handler(async () => {
+  if (hasContentSnapshot()) return getSnapshotNews().slice(0, 20) as never;
+
   try {
     return await sql`
       SELECT n.id, n.titulo, n.slug, n.resumo, n.meta_title, n.meta_description, n.imagem_alt, n.destaque, n.fonte,
@@ -23,6 +25,10 @@ export const getNoticias = createServerFn({ method: "GET" }).handler(async () =>
 });
 
 export const getCategorias = createServerFn({ method: "GET" }).handler(async () => {
+  if (hasContentSnapshot()) {
+    return getSnapshotCategories().map(({ id, nome, slug, cor }) => ({ id, nome, slug, cor })) as never;
+  }
+
   try {
     return await sql`SELECT id, nome, slug, cor FROM categorias WHERE ativo = true ORDER BY nome`;
   } catch (error) {
@@ -34,6 +40,10 @@ export const getCategorias = createServerFn({ method: "GET" }).handler(async () 
 export const getNoticiaPorSlug = createServerFn({ method: "GET" })
   .validator((slug: string) => slug.trim().slice(0, 180))
   .handler(async ({ data: slug }) => {
+    if (hasContentSnapshot()) {
+      return (getSnapshotNews().find((item) => item.slug === slug) ?? null) as never;
+    }
+
     try {
       const rows = await sql`
         SELECT n.*, c.nome as categoria_nome, c.slug as categoria_slug,
