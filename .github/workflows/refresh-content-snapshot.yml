@@ -4,12 +4,6 @@ on:
   schedule:
     - cron: "27 */4 * * *"
   workflow_dispatch:
-  pull_request:
-    branches: [main]
-    paths:
-      - "scripts/refresh-content-snapshot.mjs"
-      - ".github/workflows/refresh-content-snapshot.yml"
-      - "src/data/content-snapshot.json"
 
 permissions:
   contents: write
