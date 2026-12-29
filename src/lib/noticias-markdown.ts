@@ -55,7 +55,7 @@ function toRow(path: string, raw: string): NewsMarkdownRow {
     data_publicacao: meta.date || "",
     tempo_leitura: Number(meta.readTime || 0),
     conteudo_md: body,
-    conteudo_html: marked(body) as string,
+    conteudo_html: marked.parse(body, { async: false }) as string,
     categoria_nome: meta.category || "",
     categoria_slug: meta.categorySlug || "",
     imagem_alt: meta.imageAlt || title,
