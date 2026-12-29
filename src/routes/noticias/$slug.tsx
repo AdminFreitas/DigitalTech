@@ -56,7 +56,8 @@ export const Route = createFileRoute("/noticias/$slug")({
     return {
       meta: [
         { title: `${noticia.metaTitle || noticia.titulo} — DIGITALTECH` },
-        { name: "author", content: "DigitalTech" },\n        ...(noticia.metaDescription || noticia.resumo ? [{ name: "description", content: noticia.metaDescription || noticia.resumo }] : []),
+        { name: "author", content: "DigitalTech" },
+        ...(noticia.metaDescription || noticia.resumo ? [{ name: "description", content: noticia.metaDescription || noticia.resumo }] : []),
         { property: "og:type", content: "article" },
         { property: "og:title", content: noticia.metaTitle || noticia.titulo },
         ...(noticia.metaDescription || noticia.resumo ? [{ property: "og:description", content: noticia.metaDescription || noticia.resumo }] : []),
@@ -126,17 +127,23 @@ function NoticiaPage() {
 
         <div className="mt-3">
           <div className="mb-2 flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-[color:var(--primary-cyan)] bg-[color:var(--primary-cyan)]/10">
-              {noticia.categoriaLabel}
-            </span>
+            {noticia.categoriaLabel ? (
+              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full text-[color:var(--primary-cyan)] bg-[color:var(--primary-cyan)]/10">
+                {noticia.categoriaLabel}
+              </span>
+            ) : null}
             <span className="text-xs text-[var(--text-muted)]">{noticia.tempoLeitura} min</span>
           </div>
           <h1 className="font-display text-3xl font-bold text-white leading-tight">
             {noticia.titulo}
           </h1>
-          <time dateTime={noticia.dataISO} className="mt-2 block text-sm text-[var(--text-muted)]">
-            {noticia.data}
-          </time>
+          {noticia.dataISO ? (
+            <time dateTime={noticia.dataISO} className="mt-2 block text-sm text-[var(--text-muted)]">
+              {noticia.data}
+            </time>
+          ) : (
+            <span className="mt-2 block text-sm text-[var(--text-muted)]">Data não informada</span>
+          )}
         </div>
 
         {noticia.coverImage && (
@@ -149,19 +156,22 @@ function NoticiaPage() {
           </div>
         )}
 
-        <div className="mt-5 rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-4">
-          <p className="text-[var(--text-primary)] text-lg leading-relaxed font-medium">
-            {noticia.resumo}
-          </p>
-        </div>
+        {noticia.resumo ? (
+          <div className="mt-5 rounded-xl border border-[var(--glass-border)] bg-[var(--bg-card)] p-4">
+            <p className="text-[var(--text-primary)] text-lg leading-relaxed font-medium">
+              {noticia.resumo}
+            </p>
+          </div>
+        ) : null}
 
         <div
           className="prose prose-invert max-w-none mt-5 text-[var(--text-primary)] [&_h2]:mb-3 [&_h2]:mt-7 [&_h3]:mb-2 [&_h3]:mt-5 [&_p]:my-3 [&_ul]:my-3 [&_ol]:my-3 [&_li]:my-1 [&_img]:my-5"
           dangerouslySetInnerHTML={{ __html: corpoHtml }}
         />
 
-        <p className="mt-4 text-sm text-[var(--text-muted)]">
-          Fonte original:{" "}
+        {(noticia.fonte || noticia.fonteUrl) ? (
+          <p className="mt-4 text-sm text-[var(--text-muted)]">
+            Fonte original:{" "}
           {noticia.fonteUrl ? (
             <a href={noticia.fonteUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] font-medium underline">
               {noticia.fonte || noticia.fonteUrl}
@@ -169,7 +179,8 @@ function NoticiaPage() {
           ) : (
             <span className="text-[var(--text-secondary)] font-medium">{noticia.fonte}</span>
           )}
-        </p>
+          </p>
+        ) : null}
 
         {relacionadas.length > 0 && (
           <section className="mt-8">
