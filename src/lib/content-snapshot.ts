@@ -36,6 +36,7 @@ export interface SnapshotNews {
   imagem_alt?: string | null;
   destaque?: boolean;
   fonte?: string | null;
+  url_fonte?: string | null;
   data_publicacao: string | Date;
   tempo_leitura?: number | string | null;
   conteudo_md?: string | null;
