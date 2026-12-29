@@ -8,10 +8,11 @@ import { getNoticiaPorSlug, getNoticias } from "@/lib/noticias";
 type NoticiaRow = NonNullable<Awaited<ReturnType<typeof getNoticiaPorSlug>>>;
 
 function paraNoticia(n: NoticiaRow): Noticia {
-  const dataISO =
-    n.data_publicacao instanceof Date
+  const dataISO = n.data_publicacao
+    ? n.data_publicacao instanceof Date
       ? n.data_publicacao.toISOString().slice(0, 10)
-      : String(n.data_publicacao).slice(0, 10);
+      : String(n.data_publicacao).slice(0, 10)
+    : "";
   return {
     slug: n.slug,
     titulo: n.titulo,
@@ -25,7 +26,7 @@ function paraNoticia(n: NoticiaRow): Noticia {
     categoriaLabel: n.categoria_nome ?? "",
     fonte: n.fonte ?? "",
     fonteUrl: n.url_fonte ?? "",
-    data: formatarData(dataISO),
+    data: dataISO ? formatarData(dataISO) : "Data não informada",
     dataISO,
     destaque: Boolean(n.destaque),
     coverImage: n.cover_image ?? "",
@@ -55,10 +56,10 @@ export const Route = createFileRoute("/noticias/$slug")({
     return {
       meta: [
         { title: `${noticia.metaTitle || noticia.titulo} — DIGITALTECH` },
-        { name: "description", content: noticia.metaDescription || noticia.resumo },
+        { name: "author", content: "DigitalTech" },\n        ...(noticia.metaDescription || noticia.resumo ? [{ name: "description", content: noticia.metaDescription || noticia.resumo }] : []),
         { property: "og:type", content: "article" },
         { property: "og:title", content: noticia.metaTitle || noticia.titulo },
-        { property: "og:description", content: noticia.metaDescription || noticia.resumo },
+        ...(noticia.metaDescription || noticia.resumo ? [{ property: "og:description", content: noticia.metaDescription || noticia.resumo }] : []),
         { property: "og:image", content: noticia.coverImage },
         { property: "og:url", content: url },
         { property: "og:site_name", content: "DIGITALTECH" },
@@ -98,9 +99,9 @@ function NoticiaPage() {
     "@context": "https://schema.org",
     "@type": "NewsArticle",
     headline: noticia.metaTitle || noticia.titulo,
-    description: noticia.metaDescription || noticia.resumo,
+    description: noticia.metaDescription || noticia.resumo || undefined,
     image: noticia.coverImage ? [noticia.coverImage] : [],
-    datePublished: noticia.dataISO,
+    datePublished: noticia.dataISO || undefined,
     author: { "@type": "Organization", name: "DigitalTech", url: "https://www.digitaltech.digital/sobre" },
     publisher: { "@type": "Organization", name: "DIGITALTECH" },
     mainEntityOfPage: `https://www.digitaltech.digital/noticias/${noticia.slug}`,
