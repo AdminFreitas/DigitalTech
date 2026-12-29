@@ -24,6 +24,7 @@ function paraNoticia(n: NoticiaRow): Noticia {
     categoria: n.categoria_slug ?? "",
     categoriaLabel: n.categoria_nome ?? "",
     fonte: n.fonte ?? "",
+    fonteUrl: n.url_fonte ?? "",
     data: formatarData(dataISO),
     dataISO,
     destaque: Boolean(n.destaque),
@@ -64,7 +65,10 @@ export const Route = createFileRoute("/noticias/$slug")({
         { name: "twitter:card", content: "summary_large_image" },
         { name: "twitter:title", content: noticia.metaTitle || noticia.titulo },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "alternate", type: "text/markdown", href: \`https://www.digitaltech.digital/md/noticias/\${noticia.slug}\` },
+      ],
     };
   },
   component: NoticiaPage,
@@ -97,7 +101,11 @@ function NoticiaPage() {
     description: noticia.metaDescription || noticia.resumo,
     image: noticia.coverImage ? [noticia.coverImage] : [],
     datePublished: noticia.dataISO,
+    author: { "@type": "Organization", name: "DigitalTech", url: "https://www.digitaltech.digital/sobre" },
     publisher: { "@type": "Organization", name: "DIGITALTECH" },
+    mainEntityOfPage: \`https://www.digitaltech.digital/noticias/\${noticia.slug}\`,
+    inLanguage: "pt-BR",
+    isBasedOn: noticia.fonteUrl || undefined,
   };
 
   const corpoHtml = noticia.conteudoHtml
@@ -153,7 +161,13 @@ function NoticiaPage() {
 
         <p className="mt-4 text-sm text-[var(--text-muted)]">
           Fonte original:{" "}
-          <span className="text-[var(--text-secondary)] font-medium">{noticia.fonte}</span>
+          {noticia.fonteUrl ? (
+            <a href={noticia.fonteUrl} target="_blank" rel="noopener noreferrer" className="text-[var(--text-secondary)] font-medium underline">
+              {noticia.fonte || noticia.fonteUrl}
+            </a>
+          ) : (
+            <span className="text-[var(--text-secondary)] font-medium">{noticia.fonte}</span>
+          )}
         </p>
 
         {relacionadas.length > 0 && (
