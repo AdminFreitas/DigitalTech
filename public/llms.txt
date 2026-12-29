@@ -2,12 +2,12 @@
 
 > Portal brasileiro independente sobre tecnologia: IA, engenharia de software, dados e cibersegurança.
 
-Author: Michel Freitas
+Publisher: DigitalTech
 Site: https://www.digitaltech.digital/
 Language: pt-BR
 License: Conteúdo proprietário. Indexação para busca permitida. Reprodução requer atribuição e link canônico.
 
-## Áreas de conteúdo
+## Versões Markdown\n- Artigos: https://www.digitaltech.digital/md/artigos/<slug>\n- Notícias: https://www.digitaltech.digital/md/noticias/<slug>\n\n## Áreas de conteúdo
 - Inteligência Artificial (LLMs, RAG, agentes)
 - Engenharia de Software (Python, TypeScript, arquitetura)
 - Dados (PostgreSQL, streaming, ETL)
