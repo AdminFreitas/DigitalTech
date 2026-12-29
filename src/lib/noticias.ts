@@ -1,6 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { sql } from "./db";
 import { getSnapshotCategories, getSnapshotNews, hasContentSnapshot } from "./content-snapshot";
+import { buscarNoticiaMarkdown, listarNoticiasMarkdown } from "./noticias-markdown";
 
 export const getNoticias = createServerFn({ method: "GET" }).handler(async () => {
   if (hasContentSnapshot()) return getSnapshotNews().slice(0, 20) as never;
@@ -20,7 +21,7 @@ export const getNoticias = createServerFn({ method: "GET" }).handler(async () =>
     `;
   } catch (error) {
     console.error("Falha ao consultar notícias; usando snapshot persistente:", error);
-    return getSnapshotNews().slice(0, 20) as never;
+    return getSnapshotNews().length ? (getSnapshotNews().slice(0, 20) as never) : (listarNoticiasMarkdown().slice(0, 20) as never);
   }
 });
 
@@ -51,7 +52,7 @@ export const getNoticiaPorSlug = createServerFn({ method: "GET" })
   .validator((slug: string) => slug.trim().slice(0, 180))
   .handler(async ({ data: slug }) => {
     if (hasContentSnapshot()) {
-      return (getSnapshotNews().find((item) => item.slug === slug) ?? null) as never;
+      return (getSnapshotNews().find((item) => item.slug === slug) ?? buscarNoticiaMarkdown(slug)) as never;
     }
 
     try {
@@ -64,9 +65,9 @@ export const getNoticiaPorSlug = createServerFn({ method: "GET" })
         WHERE n.slug = ${slug} AND n.status = 'publicado'
         LIMIT 1
       `;
-      return rows[0] ?? null;
+      return rows[0] ?? buscarNoticiaMarkdown(slug);
     } catch (error) {
       console.error("Falha ao consultar notícia individual; usando snapshot persistente:", error);
-      return (getSnapshotNews().find((item) => item.slug === slug) ?? null) as never;
+      return (getSnapshotNews().find((item) => item.slug === slug) ?? buscarNoticiaMarkdown(slug)) as never;
     }
   });

@@ -60,6 +60,7 @@ import { Route as RadarTechIndexRouteImport } from './routes/radar-tech/index'
 import { Route as RadarTechIdRouteImport } from './routes/radar-tech/$id'
 import { Route as RadarIndexRouteImport } from './routes/radar/index'
 import { Route as RadarIdRouteImport } from './routes/radar/$id'
+import { Route as MdTipoSlugRouteImport } from './routes/md/$tipo.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -329,6 +330,11 @@ const RadarIdRoute = RadarIdRouteImport.update({
   path: '/radar/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MdTipoSlugRoute = MdTipoSlugRouteImport.update({
+  id: '/md/$tipo/$slug',
+  path: '/md/$tipo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -375,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
   '/radar/$id': typeof RadarIdRoute
+  '/md/$tipo/$slug': typeof MdTipoSlugRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
   '/investigacao-digital/': typeof InvestigacaoDigitalIndexRoute
@@ -427,6 +434,7 @@ export interface FileRoutesByTo {
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
   '/radar/$id': typeof RadarIdRoute
+  '/md/$tipo/$slug': typeof MdTipoSlugRoute
   '/artigos': typeof ArtigosIndexRoute
   '/ferramentas': typeof FerramentasIndexRoute
   '/investigacao-digital': typeof InvestigacaoDigitalIndexRoute
@@ -481,6 +489,7 @@ export interface FileRoutesById {
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
   '/radar/$id': typeof RadarIdRoute
+  '/md/$tipo/$slug': typeof MdTipoSlugRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
   '/investigacao-digital/': typeof InvestigacaoDigitalIndexRoute
@@ -536,6 +545,7 @@ export interface FileRouteTypes {
     | '/noticias/$slug'
     | '/radar-tech/$id'
     | '/radar/$id'
+    | '/md/$tipo/$slug'
     | '/artigos/'
     | '/ferramentas/'
     | '/investigacao-digital/'
@@ -588,6 +598,7 @@ export interface FileRouteTypes {
     | '/noticias/$slug'
     | '/radar-tech/$id'
     | '/radar/$id'
+    | '/md/$tipo/$slug'
     | '/artigos'
     | '/ferramentas'
     | '/investigacao-digital'
@@ -641,6 +652,7 @@ export interface FileRouteTypes {
     | '/noticias/$slug'
     | '/radar-tech/$id'
     | '/radar/$id'
+    | '/md/$tipo/$slug'
     | '/artigos/'
     | '/ferramentas/'
     | '/investigacao-digital/'
@@ -1122,6 +1134,7 @@ const rootRouteChildren: RootRouteChildren = {
   NoticiasSlugRoute: NoticiasSlugRoute,
   RadarTechIdRoute: RadarTechIdRoute,
   RadarIdRoute: RadarIdRoute,
+  MdTipoSlugRoute: MdTipoSlugRoute,
   ArtigosIndexRoute: ArtigosIndexRoute,
   InvestigacaoDigitalIndexRoute: InvestigacaoDigitalIndexRoute,
   NoticiasIndexRoute: NoticiasIndexRoute,

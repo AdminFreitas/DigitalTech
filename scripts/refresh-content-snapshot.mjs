@@ -116,7 +116,7 @@ export async function buildSnapshot(sql) {
     sql`
       SELECT
         n.id, n.titulo, n.slug, n.resumo, n.meta_title, n.meta_description,
-        n.imagem_alt, n.destaque, n.fonte, n.data_publicacao, n.tempo_leitura,
+        n.imagem_alt, n.destaque, n.fonte, n.url_fonte, n.data_publicacao, n.tempo_leitura,
         n.conteudo_md, n.conteudo_html, n.categoria_id,
         c.nome AS categoria_nome, c.slug AS categoria_slug, c.cor AS categoria_cor,
         i.url AS cover_image
