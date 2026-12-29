@@ -382,7 +382,6 @@ export interface FileRoutesByFullPath {
   '/radar-tech/$id': typeof RadarTechIdRoute
   '/radar/$id': typeof RadarIdRoute
   '/md/$tipo/$slug': typeof MdTipoSlugRoute
-  '/md/$tipo/$slug': typeof MdTipoSlugRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
   '/investigacao-digital/': typeof InvestigacaoDigitalIndexRoute
@@ -435,6 +434,7 @@ export interface FileRoutesByTo {
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
   '/radar/$id': typeof RadarIdRoute
+  '/md/$tipo/$slug': typeof MdTipoSlugRoute
   '/artigos': typeof ArtigosIndexRoute
   '/ferramentas': typeof FerramentasIndexRoute
   '/investigacao-digital': typeof InvestigacaoDigitalIndexRoute
@@ -489,6 +489,7 @@ export interface FileRoutesById {
   '/noticias/$slug': typeof NoticiasSlugRoute
   '/radar-tech/$id': typeof RadarTechIdRoute
   '/radar/$id': typeof RadarIdRoute
+  '/md/$tipo/$slug': typeof MdTipoSlugRoute
   '/artigos/': typeof ArtigosIndexRoute
   '/ferramentas/': typeof FerramentasIndexRoute
   '/investigacao-digital/': typeof InvestigacaoDigitalIndexRoute
