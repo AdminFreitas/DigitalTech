@@ -67,7 +67,7 @@ export const Route = createFileRoute("/noticias/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
-        { rel: "alternate", type: "text/markdown", href: \`https://www.digitaltech.digital/md/noticias/\${noticia.slug}\` },
+        { rel: "alternate", type: "text/markdown", href: `https://www.digitaltech.digital/md/noticias/${noticia.slug}` },
       ],
     };
   },
@@ -103,7 +103,7 @@ function NoticiaPage() {
     datePublished: noticia.dataISO,
     author: { "@type": "Organization", name: "DigitalTech", url: "https://www.digitaltech.digital/sobre" },
     publisher: { "@type": "Organization", name: "DIGITALTECH" },
-    mainEntityOfPage: \`https://www.digitaltech.digital/noticias/\${noticia.slug}\`,
+    mainEntityOfPage: `https://www.digitaltech.digital/noticias/${noticia.slug}`,
     inLanguage: "pt-BR",
     isBasedOn: noticia.fonteUrl || undefined,
   };
