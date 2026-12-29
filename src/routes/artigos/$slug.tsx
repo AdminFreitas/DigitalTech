@@ -105,7 +105,10 @@ export const Route = createFileRoute("/artigos/$slug")({
         { property: "article:section", content: article.category },
         { name: "twitter:card", content: "summary_large_image" },
       ],
-      links: [{ rel: "canonical", href: url }],
+      links: [
+        { rel: "canonical", href: url },
+        { rel: "alternate", type: "text/markdown", href: \`https://www.digitaltech.digital/md/artigos/\${params.slug}\` },
+      ],
       scripts: [
         {
           type: "application/ld+json",
@@ -119,6 +122,8 @@ export const Route = createFileRoute("/artigos/$slug")({
             mainEntityOfPage: url,
             image: article.imageUrl ? [article.imageUrl] : undefined,
             articleSection: article.category,
+            inLanguage: "pt-BR",
+            author: { "@type": "Organization", name: "DigitalTech", url: "https://www.digitaltech.digital/sobre" },
             publisher: {
               "@type": "Organization",
               name: "DigitalTech",
