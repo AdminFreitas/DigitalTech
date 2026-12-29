@@ -94,7 +94,8 @@ export const Route = createFileRoute("/artigos/$slug")({
     return {
       meta: [
         { title: `${article.title} — DigitalTech` },
-        { name: "author", content: "DigitalTech" },\n        { name: "description", content: article.excerpt },
+        { name: "author", content: "DigitalTech" },
+        { name: "description", content: article.excerpt },
         { property: "og:type", content: "article" },
         { property: "og:title", content: article.title },
         { property: "og:description", content: article.excerpt },
