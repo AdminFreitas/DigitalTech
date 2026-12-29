@@ -107,7 +107,7 @@ export const Route = createFileRoute("/artigos/$slug")({
       ],
       links: [
         { rel: "canonical", href: url },
-        { rel: "alternate", type: "text/markdown", href: \`https://www.digitaltech.digital/md/artigos/\${params.slug}\` },
+        { rel: "alternate", type: "text/markdown", href: `https://www.digitaltech.digital/md/artigos/${params.slug}` },
       ],
       scripts: [
         {
