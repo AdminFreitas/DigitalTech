@@ -13,6 +13,7 @@ export type Noticia = {
   categoriaLabel: string;
 
   fonte: string;
+  fonteUrl?: string;
   data: string;
   dataISO: string;
 
