@@ -1,4 +1,4 @@
-/* eslint-disable prettier/prettier, @typescript-eslint/no-explicit-any */
+/* eslint-disable prettier/prettier */
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { formatarData } from "@/lib/content";
@@ -184,7 +184,7 @@ function Home() {
         ) : <EmptySection title="Publicações em preparação" text="As publicações aparecerão nesta área assim que forem publicadas." />}
       </div>
 
-      <InvestigacaoHomeSection />
+      <InvestigacaoHomeSection investigations={investigacoes} />
 
       <section className="border-y border-[var(--glass-border)] bg-[var(--bg-secondary)]/40 pt-0 pb-3">
         <div className="mx-auto max-w-7xl px-5 md:px-8">

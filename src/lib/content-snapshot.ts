@@ -88,15 +88,90 @@ export function getContentSnapshot(): ContentSnapshot {
   return snapshot;
 }
 
-export function hasContentSnapshot(): boolean {
-  return Boolean(
-    snapshot.generatedAt &&
-    snapshot.articles.length +
-      snapshot.news.length +
-      snapshot.categories.length +
-      snapshot.radar.length >
-      0,
+export function isCompleteContentSnapshot(value: unknown): value is ContentSnapshot {
+  if (!value || typeof value !== "object") return false;
+
+  const candidate = value as Partial<ContentSnapshot>;
+  if (
+    candidate.schemaVersion !== 1 ||
+    typeof candidate.generatedAt !== "string" ||
+    Number.isNaN(Date.parse(candidate.generatedAt)) ||
+    !Array.isArray(candidate.articles) ||
+    !Array.isArray(candidate.news) ||
+    !Array.isArray(candidate.categories) ||
+    !Array.isArray(candidate.radar)
+  ) {
+    return false;
+  }
+
+  const hasText = (item: unknown, key: string) => {
+    if (!item || typeof item !== "object") return false;
+    const value = (item as Record<string, unknown>)[key];
+    return typeof value === "string" && value.trim().length > 0;
+  };
+  const hasDate = (item: unknown, key: string) => {
+    if (!item || typeof item !== "object") return false;
+    const value = (item as Record<string, unknown>)[key];
+    return (
+      (typeof value === "string" || value instanceof Date) &&
+      !Number.isNaN(Date.parse(String(value)))
+    );
+  };
+
+  const validArticles = candidate.articles.filter(
+    (item) =>
+      item &&
+      item.id != null &&
+      hasText(item, "titulo") &&
+      hasText(item, "slug") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_publicacao") &&
+      item.categoria_id != null &&
+      hasText(item, "categoria") &&
+      hasText(item, "categoria_slug") &&
+      Object.prototype.hasOwnProperty.call(item, "categoria_pai_slug") &&
+      (item.categoria_pai_slug === null || typeof item.categoria_pai_slug === "string"),
   );
+  const validNews = candidate.news.filter(
+    (item) =>
+      item &&
+      item.id != null &&
+      hasText(item, "titulo") &&
+      hasText(item, "slug") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_publicacao"),
+  );
+  const validCategories = candidate.categories.filter(
+    (item) => item && item.id != null && hasText(item, "nome") && hasText(item, "slug"),
+  );
+  const validRadar = candidate.radar.filter(
+    (item) =>
+      item &&
+      hasText(item, "id") &&
+      hasText(item, "title") &&
+      hasText(item, "resumo") &&
+      hasDate(item, "data_atualizacao"),
+  );
+  const investigations = validArticles.filter(
+    (item) => item.categoria_pai_slug === "investigacao-digital",
+  );
+  const regularArticles = validArticles.length - investigations.length;
+
+  return (
+    validArticles.length === candidate.articles.length &&
+    validNews.length === candidate.news.length &&
+    validCategories.length === candidate.categories.length &&
+    validRadar.length === candidate.radar.length &&
+    regularArticles > 0 &&
+    investigations.length > 0 &&
+    validNews.length > 0 &&
+    validCategories.length > 0 &&
+    validRadar.length > 0
+  );
+}
+
+export function hasContentSnapshot(): boolean {
+  return isCompleteContentSnapshot(snapshot);
 }
 
 export function getSnapshotArticles(): SnapshotArticle[] {
@@ -118,6 +193,7 @@ export function getSnapshotRadar(): SnapshotRadar[] {
 export function snapshotMatches(value: string, fields: unknown[]): boolean {
   const needle = value.trim().toLocaleLowerCase("pt-BR");
   if (!needle) return true;
+
   return fields.some((field) =>
     String(field ?? "")
       .toLocaleLowerCase("pt-BR")

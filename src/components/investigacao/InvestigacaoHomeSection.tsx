@@ -1,6 +1,24 @@
 import { Link } from "@tanstack/react-router";
 
-export function InvestigacaoHomeSection() {
+type InvestigacaoHomeItem = {
+  id: number;
+  titulo: string;
+  slug: string;
+  resumo: string;
+  data_publicacao: string | Date;
+  imagem_url: string | null;
+  imagem_alt: string | null;
+  subcategoria: string;
+  editoria_destaque: boolean;
+};
+
+export function InvestigacaoHomeSection({
+  investigations,
+}: {
+  investigations: InvestigacaoHomeItem[];
+}) {
+  const items = investigations.slice(0, 3);
+
   return (
     <section className="mx-auto max-w-7xl px-5 pb-3 md:px-8">
       <Link
@@ -38,6 +56,46 @@ export function InvestigacaoHomeSection() {
           </div>
         </div>
       </Link>
+
+      {items.length > 0 ? (
+        <div className="mt-4 grid gap-3 md:grid-cols-3">
+          {items.map((item) => (
+            <Link
+              key={item.id}
+              to="/investigacao-digital/$slug"
+              params={{ slug: item.slug }}
+              search={{ pagina: 1 }}
+              className="group overflow-hidden rounded-2xl border border-[#6b202b]/45 bg-[#120d11] transition hover:-translate-y-1 hover:border-[#ef4444]/65"
+            >
+              {item.imagem_url ? (
+                <img
+                  src={item.imagem_url}
+                  alt={item.imagem_alt || item.titulo}
+                  loading="lazy"
+                  className="aspect-video w-full object-cover"
+                />
+              ) : null}
+              <div className="p-4">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-[#fbbf24]">
+                  {item.subcategoria || "Investigação Digital"}
+                </p>
+                <h3 className="mt-1 font-semibold text-white group-hover:text-[#fca5a5]">
+                  {item.titulo}
+                </h3>
+                <p className="mt-1 line-clamp-3 text-sm text-white/60">{item.resumo}</p>
+                <time className="mt-3 block text-xs text-white/40">
+                  {new Date(item.data_publicacao).toLocaleDateString("pt-BR")}
+                </time>
+              </div>
+            </Link>
+          ))}
+        </div>
+      ) : (
+        <p className="mt-3 rounded-xl border border-[#6b202b]/35 bg-[#120d11] p-4 text-sm text-white/60">
+          As investigações publicadas serão exibidas aqui assim que os dados originais estiverem
+          disponíveis.
+        </p>
+      )}
     </section>
   );
 }
